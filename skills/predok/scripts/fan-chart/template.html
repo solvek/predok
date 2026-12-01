@@ -54,6 +54,7 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 .links a{font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--border);color:var(--accent);text-decoration:none}
 .links a:hover{background:var(--chip)}
 .links a.scan{border-color:var(--accent)}
+.links .off{font-size:12px;padding:3px 9px;border-radius:6px;border:1px dashed var(--border);color:var(--muted)}
 .empty{font-size:13px;color:var(--ink2);padding:6px 0 12px}
 </style>
 </head>
@@ -82,7 +83,8 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 <p class="foot" id="foot"></p>
 </main>
 <script>
-const SRC=__SRC__,CIT=__CIT__,HAS_SRC=Object.keys(CIT).length>0,BASE=__DATA__,FORKS=__FORKS__.sort((a,b)=>a.n-b.n),SHOW=__SHOW__,DATE='__DATE__',T=__I18N__,TITLE=__TITLE__;
+const BASE=__DATA__,FORKS=__FORKS__.sort((a,b)=>a.n-b.n),SHOW=__SHOW__,DATE='__DATE__',T=__I18N__,TITLE=__TITLE__;
+const SRC=__SRC__,CIT=__CIT__,HAS_SRC=Object.keys(CIT).length>0;
 const sel={};let D=[],V=[],by={},live=[],root=1,mode='chain',view='fan';
 function gen(n){return Math.floor(Math.log2(n))}
 function above(k,n){if(k<=n)return false;while(k>n)k=Math.floor(k/2);return k===n}
@@ -174,7 +176,7 @@ let evF='all';const expanded={};
 function setF(f){evF=f;evidence()}
 function hasScan(w){return (CIT[w.cid]||{links:[]}).links.some(x=>x[2])}
 function card(w){const c=CIT[w.cid];if(!c)return'';const chips=w.own.map(x=>`<span class="chip">${esc(x)}</span>`).concat(w.kid.map(x=>`<span class="chip kid" title="${esc(T.kidTitle)}">${esc(T.kidChip)}: ${esc(x)}</span>`)).join('');
-const links=c.links.map(([l,u,sc])=>`<a${sc?' class="scan"':''} href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
+const links=c.links.map(([l,u,sc])=>u?`<a${sc?' class="scan"':''} href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`:`<span class="off">${esc(l)}</span>`).join('');
 return `<div class="cit"><div class="chips">${chips}</div><div class="s">${esc(c.src)}${c.loc?' · '+(/^\d/.test(c.loc)?esc(T.sheet)+' ':'')+esc(c.loc):''}</div><div class="n${expanded[w.cid]?'':' clip'}" onclick="expanded['${esc(w.cid)}']=!expanded['${esc(w.cid)}'];evidence()" title="${esc(T.expand)}">${esc(c.note)}</div>${links?`<div class="links">${links}</div>`:''}</div>`}
 function evidence(){const p=by[root],box=document.getElementById('ev');if(!p||!HAS_SRC){box.innerHTML='';return}
 const all=(SRC[p.id]||[]).slice().sort((a,b)=>String((CIT[a.cid]||{}).d||'9999').localeCompare(String((CIT[b.cid]||{}).d||'9999')));

@@ -26,7 +26,8 @@
 //   Why  = { cid, own: string[], kid: string[] }  a citation of the person and why: `own` — her own records (labels such as
 //          "birth 1822", "parentage", "name"), `kid` — names of children whose records name her as a parent
 //   Cit  = { src, loc?, links: [label, url, 1 | 0][], note, d? }  source title, locator (a bare number is shown as a sheet),
-//          links (1 marks a scan), the note, and the record date for sorting
+//          links (1 marks a scan; an empty url is shown as a label without a link, e.g. a scan not online), the note,
+//          and the record date for sorting
 //   Without `src` / `cit` the page has no "Sources" panel.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
