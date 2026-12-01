@@ -160,8 +160,8 @@ URL `https://api.predok.ai/mcp`. Instrukcja krok po kroku (po angielsku):
 
 ## Logowanie do Predok
 
-Serwer MCP korzysta z OAuth: logujesz się kontem Google. Odczyt jest liczony w
-kredytach, z darmowym limitem ([cennik](https://predok.ai/en/pricing)).
+Serwer MCP korzysta z OAuth: logujesz się kontem Google. Wyszukiwanie i odczyt są liczone w
+jednostkach (units); zasady: <https://predok.ai/en/w/units>.
 
 - **Claude Code:** `/mcp` → `plugin:predok-plugin:predok` (lub `predok`, jeśli
   serwer dodano bezpośrednio) → **Authenticate**, zaloguj się w przeglądarce i

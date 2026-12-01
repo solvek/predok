@@ -159,8 +159,8 @@ URL `https://api.predok.ai/mcp`. Step-by-step guide:
 
 ## Signing in to Predok
 
-The MCP server uses OAuth: you sign in with a Google account. Reading is
-counted in credits, with a free allowance ([pricing](https://predok.ai/en/pricing)).
+The MCP server uses OAuth: you sign in with a Google account. Searching and
+reading are counted in units; the rules are at <https://predok.ai/en/w/units>.
 
 - **Claude Code:** `/mcp` → `plugin:predok-plugin:predok` (or `predok` if you
   added the server directly) → **Authenticate**, sign in in the browser and

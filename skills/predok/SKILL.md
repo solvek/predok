@@ -154,10 +154,81 @@ It holds the research scope, working rules and how to report Predok errors.
 - Never overwrite existing instructions; offer to add the missing sections
   instead. If the user declines, do not ask again.
 
+## Units
+
+Predok counts searching and reading in **units**. Everything about them (the
+limit, what a call costs, when the limit renews, how units are earned or given)
+changes on the server, so this file holds no numbers and no rules of units.
+Take them from the server's reply or from `https://predok.ai/w/units.md` (the
+rules, written for agents). Always call them "units".
+
+**A call was refused for units.** The reply is an error result whose text says
+what the server did, and whose `structuredContent` has `refusal` (`reason` is
+`points`, `retry` is `false`) and a state block (`points`: `limit_left`,
+`saved`, `renews_at`, `awards_enabled`, `page`). The text is in Ukrainian or
+English.
+
+- Do not repeat the call, do not call another paid tool to get the same
+  answer, and do not look for a way around the limit (another account, a
+  cache, a web search passed off as a Predok search). The refused call did
+  nothing and cost nothing; repeating it changes nothing.
+- Tell the person, in their language and in your own words: what was refused
+  and why, what is left (the monthly limit and what they have saved), when the
+  limit renews, and that the free things keep working (the manual,
+  dictionaries, the profile). Give the units page: the `page` link of the reply.
+- Say how to earn units only if the reply itself says so (`awards_enabled` is
+  `true` and the text has it). If it does not, say nothing about earning: not
+  from memory, not as a guess.
+- Then go on with what costs nothing: the manual, online resources, archives,
+  `elsewhere`. Say that Predok was not checked for this question.
+
+**A warning of a low balance.** A successful paid reply may carry, at the end
+of its text, a line saying how many units are left, and `warning: true` in the
+state block. Finish the answer the person asked for, then tell them the balance
+is low, with the renewal date and the units page. Do not stop the work and do
+not refuse calls yourself: only the server refuses.
+
+**The person asks about units** (balance, why a call was refused, how they are
+earned): call the free `units` tool. Its `structuredContent.points` is the
+state block; `days` is the last 30 days. Answer from that and give the units
+page. For the rules, fetch `https://predok.ai/w/units.md`. Both are free and
+work with an empty balance.
+
+## Imennyk: indexing archival files
+
+Imennyk is a separate open tool that turns scans of an archival file (a metric
+book, a revision list…) into a **bank**: a local database of the people,
+events and ties read from the scans, with doubts marked. A bank can be sent to
+Predok, where its people become searchable records, each resting on its source.
+It helps when a line stops at a file that Predok does not index yet.
+
+- **Install** (Claude Code): `/plugin marketplace add solvek/imennyk`, then
+  `/plugin install imennyk@imennyk`. Other agents take the folder
+  `skills/imennyk/` from `https://github.com/solvek/imennyk`. It needs only
+  Node.js 24. Its own skill then guides the work; do not run the indexing
+  from this file.
+- **When to suggest it.** When the research stops at a file that is not in
+  Predok (`sources` shows a gap, or the manual points to an archive file the
+  person can get scans of), recommend indexing that file with Imennyk and
+  sending the bank to Predok: it fills the gap for them and for everyone after
+  them. It is a suggestion; do not press.
+- **Units.** Never promise units for a bank. Whether units are given for
+  accepted banks is decided by the server: say it only if a server reply
+  (`awards_enabled` in the state block, the text of a refusal, the units page)
+  says so, and then say what it says, not more.
+- **Predok opens the intake.** Banks are accepted only when Predok has opened
+  the intake. If the server answers that uploads are disabled
+  (`uploads_disabled`) or that the intake is closed, say so as it is: the bank
+  stays with the person, nothing is lost, and it can be sent when the intake
+  opens. Do not try another way to send it. Before sending, show the person
+  the consent text the server gives and wait for their yes; never accept it for
+  them.
+- Do not put living people into a bank that is sent.
+
 ## MCP server
 
 `https://api.predok.ai/mcp` (Streamable HTTP), OAuth sign-in with a Google
-account. Reading is counted in credits, with a free allowance.
+account. Searching and reading are counted in units; see "Units" below.
 
 Only the user can sign in, in a browser. Never ask for a password, token or
 code. Setup steps for every client are in `https://predok.ai/help/agents.md`
@@ -169,7 +240,7 @@ ChatGPT); for the user, link `https://predok.ai/<lang>/help/agents` (`uk` or
 |--------------|-----------------------|
 | No `predok` tools at all | The plugin is not installed or not enabled. Claude Code: `/plugin marketplace add solvek/predok`, `/plugin install predok-plugin@predok`, then `/reload-plugins` or restart. |
 | Sign-in required ("needs authentication", 401, "unauthorized"), also after an earlier sign-in: the session may have expired | Claude Code: `/mcp` → `plugin:predok-plugin:predok` (`predok` if the server was added directly) → **Authenticate**, sign in in the browser, return to the terminal. Gemini CLI: `/mcp auth predok`. Codex: `codex mcp login predok`. OpenCode: `/mcps` → `predok` or `opencode mcp auth predok`. |
-| Out of credits | Do not retry. Explain and link the pricing: `https://predok.ai/en/pricing` (`/uk/pricing`). |
+| A call refused for units, or a units warning | See "Units" below: do not retry, explain what the server said. |
 | Server unreachable (network, 5xx) | Say so and continue by the manual, noting that Predok was not checked. |
 
 Once the user confirms sign-in, repeat the pending request. After a fresh
