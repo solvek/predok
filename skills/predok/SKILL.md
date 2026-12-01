@@ -105,6 +105,13 @@ chart"; fetch it before the first chart.
   next to the candidate and rebuild the chart after every recalculation. Never
   show a percentage without the range. It does not raise the level: that comes
   from sources alone.
+- **Sources of every person.** The page has a "Sources" panel: clicking a
+  person puts her in the centre and lists every citation about her (her own
+  records, and the children's records naming her as a parent) with links to the
+  record card and the scans. So tie each citation to the assertion it supports
+  (person, event or parent link), keep the scan URLs in the citation (its `url`
+  or its note), and the panel fills itself; a person with no citations is a gap
+  to show the user.
 - **Chart that reads what the agent knows.** The chart needs only a list of
   parent links with level and state; it does not need GLX. Build the data from
   whatever the folder holds (GLX, GEDCOM, a table, Markdown notes).
@@ -114,8 +121,8 @@ for the first one):
 
 | Script | What it does |
 |--------|--------------|
-| `render.mjs <data.json> [out.html] [--lang uk\|en] [--show 5] [--title …]` | Page from chart data; no dependencies. The format of `data.json` is in the header of the script. Use it for any source. Without `out.html` the page is named after `root` of the data. |
-| `from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk\|en] [--out data.json]` | Chart data from a GLX archive. Needs the `yaml` package: run `npm install yaml` in the research folder. The conventions it reads (`-alt` relationships, `father` / `mother` in assertion ids, hypothesis files) are in the header of the script and in `https://predok.ai/w/tools/glx.md`. |
+| `render.mjs <data.json> [out.html] [--lang uk\|en] [--show 5] [--title …]` | Page from chart data; no dependencies. The format of `data.json` is in the header of the script, with the optional `src` / `cit` for the "Sources" panel. Use it for any source. Without `out.html` the page is named after `root` of the data. |
+| `from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk\|en] [--out data.json]` | Chart data from a GLX archive, with the citations of every person from `citations/` and `sources/`. Needs the `yaml` package: run `npm install yaml` in the research folder. The conventions it reads (`-alt` relationships, `father` / `mother` in assertion ids, hypothesis files) are in the header of the script and in `https://predok.ai/w/tools/glx.md`. |
 | `weigh.mjs <hypotheses/name.yaml> [--lang uk\|en]` | Weighing of two hypotheses: ACH table, odds, range; writes `name.report.md`. Needs `yaml`. |
 
 Typical run, from the research folder (the scripts are in the plugin folder;

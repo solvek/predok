@@ -25,6 +25,11 @@
 //    ratios, and the range with every ratio at its low / high bound. A hypothesis is tied to a fork option
 //    through its assertion's relationship. Exactly two hypotheses per file.
 //  - A fork inside an alternative branch is not expanded: that branch shows its main hypothesis.
+//  - Sources of a person (`src`, `cit`, shown in the page's "Sources" panel): citations of assertions on the person, on
+//    events she takes part in, and on parent-child relationships (as the child: her parentage; as a parent: a child's
+//    record), plus citation ids ("citation-…") named in the notes of her events and of the person. Links are the
+//    citation's `url` property and the URLs in its note; predok.ai is the record card, AGAD, Google Drive and
+//    FamilySearch are scans. The URLs are cut out of the note text, since the page shows them as buttons.
 import { createRequire } from "node:module";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -53,6 +58,86 @@ function trunc(s, n = 260) {
   return (sp > 0 ? cut.slice(0, sp) : cut) + "…";
 }
 
+/** Label of a link by its host and 1 when it is a scan (an image of the page), 0 for a record card or other link. */
+function linkLabel(u, L) {
+  if (u.includes("predok.ai")) return [L.predok, 0];
+  if (u.includes("agadd.home.net.pl")) return [L.agad, 1];
+  if (u.includes("drive.google.com")) return [L.scan, 1];
+  if (u.includes("familysearch.org")) return [L.fs, 1];
+  return [L.other, 0];
+}
+
+/** Links of a citation, [label, url, scan]: its `url` property, then the URLs in its note; a repeated label gets a number. */
+function citLinks(url, note, L) {
+  const urls = [String(url ?? ""), ...[...note.matchAll(/https?:\/\/[^\s'"]+/g)].map((x) => x[0].replace(/[.,;)]+$/, ""))];
+  const seen = new Map();
+  return [...new Set(urls.filter(Boolean))].map((u) => {
+    const [label, scan] = linkLabel(u, L);
+    const k = (seen.get(label) ?? 0) + 1;
+    seen.set(label, k);
+    return [k > 1 ? `${label} ${k}` : label, u, scan];
+  });
+}
+
+/** Citations of every person (`src`: person id -> [{cid, own, kid}]) and the citations themselves (`cit`). */
+function evidence({ P, R, A, E, C, Src, short, S }) {
+  const tie = new Map();
+  const add = (pid, cid, why, kid = false) => {
+    if (!P[pid] || !C[cid]) return;
+    const m = tie.get(pid) ?? new Map();
+    const w = m.get(cid) ?? { own: new Set(), kid: new Set() };
+    (kid ? w.kid : w.own).add(why);
+    m.set(cid, w);
+    tie.set(pid, m);
+  };
+  const ids = (s) => [...String(s ?? "").matchAll(/citation-[\w-]+/g)].map((m) => m[0]);
+  const evWhy = (e) => (S.events[e.type] ?? e.type) + (e.date ? " " + (String(e.date).match(/\d{4}/)?.[0] ?? "") : "");
+  for (const a of Object.values(A)) {
+    const cs = a.citations ?? [];
+    const sub = a.subject ?? {};
+    if (sub.person) for (const c of cs) add(sub.person, c, S.props[a.property] ?? a.property);
+    if (sub.event && E[sub.event]) for (const x of E[sub.event].participants ?? []) for (const c of cs) add(x.person, c, evWhy(E[sub.event]));
+    if (sub.relationship && R[sub.relationship]) {
+      const parts = R[sub.relationship].participants ?? [];
+      const child = parts.find((x) => x.role === "child")?.person;
+      for (const x of parts) {
+        for (const c of cs) {
+          if (x.role === "child") add(x.person, c, S.origin);
+          else if (x.role === "parent" && child && P[child]) add(x.person, c, short(child), true);
+          else add(x.person, c, S.relation);
+        }
+      }
+    }
+  }
+  for (const e of Object.values(E)) for (const c of ids(e.notes)) for (const x of e.participants ?? []) add(x.person, c, evWhy(e));
+  for (const [pid, p] of Object.entries(P)) for (const c of ids(p.notes)) add(pid, c, S.note);
+
+  const src = {};
+  const cit = {};
+  for (const [pid, m] of tie) {
+    src[pid] = [...m].map(([cid, w]) => ({ cid, own: [...w.own], kid: [...w.kid] }));
+    for (const cid of m.keys()) {
+      if (cit[cid]) continue;
+      const c = C[cid];
+      const note = String(c.notes ?? "");
+      const dm = note.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      const d = dm ? `${dm[3]}-${dm[2].padStart(2, "0")}-${dm[1].padStart(2, "0")}` : note.match(/\b(1[5-9]\d\d)\b/)?.[1];
+      cit[cid] = {
+        src: String(Src[c.source]?.title ?? c.source ?? ""),
+        ...(c.properties?.locator ? { loc: String(c.properties.locator) } : {}),
+        links: citLinks(c.properties?.url, note, S.links),
+        note: note
+          .replace(/\s*(Скани?|Scans?):\s*(https?:\/\/\S+\s*[;,.]?\s*)+/gi, " ")
+          .replace(/https?:\/\/[^\s'")]+/g, "↗")
+          .replace(/\s+/g, " ")
+          .trim(),
+        ...(d ? { d } : {}),
+      };
+    }
+  }
+  return { src, cit };
+}
+
 /** Rows and forks for the root of a GLX archive. `parse` is `yaml.parse`; `files` maps a directory name to its files' text. */
 export function collect({ parse, tree, hypotheses = [], root, depth = 10, lang = "uk" }) {
   const S = build[lang];
@@ -63,6 +148,7 @@ export function collect({ parse, tree, hypotheses = [], root, depth = 10, lang =
     return out;
   };
   const P = merged(tree.persons), R = merged(tree.relationships), A = merged(tree.assertions), E = merged(tree.events);
+  const C = merged(tree.citations ?? []), Src = merged(tree.sources ?? []);
   if (!P[root]) throw new Error(`Person "${root}" is not in the archive`);
 
   const life = new Map();
@@ -92,7 +178,7 @@ export function collect({ parse, tree, hypotheses = [], root, depth = 10, lang =
     const f = P[p].properties.name.fields;
     return String(f.given).replace(/\s*\(.*?\)/g, "") + " " + f.surname;
   };
-  const person = (p, n) => ({ n, name: short(p), ...life.get(p) });
+  const person = (p, n) => ({ n, id: p, name: short(p), ...life.get(p) });
 
   const byRel = new Map();
   for (const [aid, a] of Object.entries(A)) {
@@ -208,7 +294,7 @@ export function collect({ parse, tree, hypotheses = [], root, depth = 10, lang =
     const own = opts.map((_, j) => (j === 1 ? (altLife.get(child) ?? {}) : {}));
     return { n, who: short(child), labels: opts.map(pair), probs: opts.map(prob), own, alts };
   });
-  return { root, rows, forks };
+  return { root, rows, forks, ...evidence({ P, R, A, E, C, Src, short, S }) };
 }
 
 const readDir = (dir, ext) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(ext)).sort().map((f) => readFileSync(join(dir, f), "utf8")) : []);
@@ -235,7 +321,7 @@ async function main() {
   const { parse } = await loadYaml();
   const data = collect({
     parse,
-    tree: Object.fromEntries(["persons", "relationships", "assertions", "events"].map((d) => [d, readDir(join(tree, d), ".glx")])),
+    tree: Object.fromEntries(["persons", "relationships", "assertions", "events", "citations", "sources"].map((d) => [d, readDir(join(tree, d), ".glx")])),
     hypotheses: readDir(hypDir, ".yaml"),
     root,
     depth,
@@ -244,7 +330,7 @@ async function main() {
   const json = JSON.stringify(data);
   if (out) {
     writeFileSync(resolve(out), json);
-    console.error(build[lang].summary(data.rows.length, data.forks.length, resolve(out)));
+    console.error(build[lang].summary(data.rows.length, data.forks.length, Object.keys(data.cit).length, resolve(out)));
   } else {
     process.stdout.write(json);
   }

@@ -33,6 +33,20 @@ export const chart = {
     switchedBy: "перемикає значок ⇄",
     clickCentre: "Клік — зробити центром діаграми",
     switchLabel: "Перемкнути кандидата",
+    clickSources: "Клік — у центр і показати джерела",
+    srcTitle: "Джерела",
+    srcAll: "Усі",
+    srcScans: "Лише зі сканами",
+    srcOwn: "Про саму особу",
+    srcKid: "У записах дітей",
+    srcNone: "У дереві немає цитат, прив'язаних до цієї особи.",
+    kidChip: "дитина",
+    kidTitle: "Запис дитини, де людина — батько чи мати",
+    sheet: "арк.",
+    expand: "Клік — розгорнути",
+    footSrc:
+      "Панель «Джерела» показує всі цитати про людину в центрі діаграми: її власні записи (народження, шлюб, смерть, ім'я, походження) " +
+      "і записи дітей, де вона названа батьком чи матір'ю, з посиланнями на картку запису й скани. ",
     foot:
       "Вигляд перемикається: віяло або квадрат (покоління колонками зліва направо). " +
       "Клік по людині робить її центром діаграми; клік по центру — на покоління вниз; кнопка «⌂» повертає до основної особи. " +
@@ -57,6 +71,7 @@ export const chart = {
       clickDown: (name) => `Клік — на покоління вниз (${name})`,
       weakest: (name) => `${name} → батьки`,
       chainTo: (name) => `Ланцюг до центру (${name})`,
+      srcCount: (n, sc) => (n ? `цитат: ${n}, зі сканом: ${sc}` : "цитат немає"),
     },
   },
   en: {
@@ -89,6 +104,20 @@ export const chart = {
     switchedBy: "switched by the ⇄ mark",
     clickCentre: "Click to make this person the centre",
     switchLabel: "Switch the candidate",
+    clickSources: "Click to centre and show the sources",
+    srcTitle: "Sources",
+    srcAll: "All",
+    srcScans: "With scans only",
+    srcOwn: "About the person",
+    srcKid: "In the children's records",
+    srcNone: "The tree has no citations tied to this person.",
+    kidChip: "child",
+    kidTitle: "A child's record naming this person as a parent",
+    sheet: "f.",
+    expand: "Click to expand",
+    footSrc:
+      "The “Sources” panel lists every citation about the person in the centre: their own records (birth, marriage, death, name, parentage) " +
+      "and the children's records naming them as a parent, with links to the record card and the scans. ",
     foot:
       "Switch the view: a fan or a square (generations in columns from left to right). " +
       "Click a person to make them the centre; click the centre to go one generation down; the “⌂” button returns to the main person. " +
@@ -113,6 +142,7 @@ export const chart = {
       clickDown: (name) => `Click to go one generation down (${name})`,
       weakest: (name) => `${name} → parents`,
       chainTo: (name) => `Chain to the centre (${name})`,
+      srcCount: (n, sc) => (n ? `${n} citations, ${sc} with a scan` : "no citations"),
     },
   },
 };
@@ -124,7 +154,13 @@ export const build = {
     doubtful: "Особа під сумнівом: є кілька кандидатів (розвилка на цій особі). ",
     shared: (label, note) =>
       `Спільний предок показаної й альтернативної гілки (${label}), тож неоднозначність його не стосується; рівень — слабший із двох шляхів. ${note}`,
-    summary: (rows, forks, out) => `${rows} осіб, розвилок: ${forks} -> ${out}`,
+    summary: (rows, forks, cits, out) => `${rows} осіб, розвилок: ${forks}, цитат: ${cits} -> ${out}`,
+    events: { birth: "народження", death: "смерть", marriage: "шлюб" },
+    props: { name: "ім'я", date: "дата", type: "зв'язок", place: "місце" },
+    origin: "походження",
+    relation: "зв'язок",
+    note: "примітка",
+    links: { predok: "Предок", agad: "Скан AGAD", scan: "Скан", fs: "FamilySearch", other: "Посилання" },
   },
   en: {
     noAssertion: "No assertion",
@@ -132,7 +168,13 @@ export const build = {
     doubtful: "The person is in doubt: there are several candidates (a fork on this person). ",
     shared: (label, note) =>
       `Common ancestor of the shown and the alternative branch (${label}), so the ambiguity does not apply to them; the level is the weaker of the two paths. ${note}`,
-    summary: (rows, forks, out) => `${rows} persons, forks: ${forks} -> ${out}`,
+    summary: (rows, forks, cits, out) => `${rows} persons, forks: ${forks}, citations: ${cits} -> ${out}`,
+    events: { birth: "birth", death: "death", marriage: "marriage" },
+    props: { name: "name", date: "date", type: "relationship", place: "place" },
+    origin: "parentage",
+    relation: "relationship",
+    note: "note",
+    links: { predok: "Predok", agad: "AGAD scan", scan: "Scan", fs: "FamilySearch", other: "Link" },
   },
 };
 

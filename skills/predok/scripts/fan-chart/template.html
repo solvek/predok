@@ -9,7 +9,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#151515;--surface:#1f1f1e;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--border:rgba(255,255,255,.14);--chip:#2c2c2a;--accent:#62b6ea}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 32px}
 h1{font-size:20px;font-weight:500;margin:0 0 4px}
 .sub{font-size:13px;color:var(--ink2);margin:0 0 14px}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
@@ -34,6 +34,27 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 .sw{cursor:pointer}.sw circle{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}.sw:hover circle{fill:var(--chip)}
 .sw text{fill:var(--accent);font-size:13px;font-weight:500}
 .foot{font-size:12px;color:var(--muted);margin-top:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:1040px){.layout.src{grid-template-columns:minmax(0,1fr) 400px}#ev{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
+#ev{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 14px 6px}
+#ev:empty{display:none}
+#ev h2{font-size:16px;font-weight:500;margin:0}
+#ev .who{font-size:12px;color:var(--ink2);margin:2px 0 10px}
+#ev h3{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.filt button{font-size:12px;padding:3px 9px}
+.cit{border-top:1px solid var(--border);padding:10px 0}
+.cit:first-of-type{border-top:0}
+.cit .chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}
+.chip{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--ink2)}
+.chip.kid{color:var(--accent)}
+.cit .s{font-size:12px;color:var(--ink2);margin:2px 0}
+.cit .n{font-size:13px;line-height:1.45;margin:4px 0}
+.cit .n.clip{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.links a{font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--border);color:var(--accent);text-decoration:none}
+.links a:hover{background:var(--chip)}
+.links a.scan{border-color:var(--accent)}
+.empty{font-size:13px;color:var(--ink2);padding:6px 0 12px}
 </style>
 </head>
 <body>
@@ -41,6 +62,7 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 <h1 id="ttl"></h1>
 <p class="sub" id="sub"></p>
 <div class="nav" id="nav"></div>
+<div class="layout" id="layout"><div>
 <div class="bar">
 <div class="seg" role="group" id="views"><button class="on" id="vFan" onclick="setView('fan')"></button><button id="vSq" onclick="setView('sq')"></button></div>
 <button class="on" id="bChain" onclick="setMode('chain')"></button>
@@ -54,10 +76,13 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 <g id="fan"></g><g id="sq"></g></svg>
 <div id="tip"></div>
 </div>
+</div>
+<aside id="ev" aria-live="polite"></aside>
+</div>
 <p class="foot" id="foot"></p>
 </main>
 <script>
-const BASE=__DATA__,FORKS=__FORKS__.sort((a,b)=>a.n-b.n),SHOW=__SHOW__,DATE='__DATE__',T=__I18N__,TITLE=__TITLE__;
+const SRC=__SRC__,CIT=__CIT__,HAS_SRC=Object.keys(CIT).length>0,BASE=__DATA__,FORKS=__FORKS__.sort((a,b)=>a.n-b.n),SHOW=__SHOW__,DATE='__DATE__',T=__I18N__,TITLE=__TITLE__;
 const sel={};let D=[],V=[],by={},live=[],root=1,mode='chain',view='fan';
 function gen(n){return Math.floor(Math.log2(n))}
 function above(k,n){if(k<=n)return false;while(k>n)k=Math.floor(k/2);return k===n}
@@ -105,7 +130,7 @@ function dmy(s){s=String(s);if(/^\d/.test(s))return s.split('-').reverse().join(
 function label(par,x,y,rot,lines,size,ink,w,sub){const g=el('g',{transform:`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})`},par);const h=size+2,n=lines.length+(sub?1:0),o=-(n-1)*h/2;lines.forEach((s,i)=>{const t=el('text',{x:0,y:o+i*h,'text-anchor':'middle','dominant-baseline':'central',style:`fill:${ink};font-size:${size}px;font-weight:${w}`},g);t.textContent=s});if(sub){const t=el('text',{x:0,y:o+lines.length*h,'text-anchor':'middle','dominant-baseline':'central',style:`fill:${ink};font-size:${size-2}px;font-weight:400;opacity:.8;font-variant-numeric:tabular-nums`},g);t.textContent=sub}}
 function render(){build();document.getElementById('fan').innerHTML='';document.getElementById('sq').innerHTML='';
 if(view==='sq')renderSq();else renderFan();
-head();kpis();legend();forks()}
+head();kpis();legend();forks();evidence()}
 function hook(c,p){c.addEventListener('mousemove',e=>show(e,p));c.addEventListener('mouseleave',hide);c.addEventListener('click',()=>{if(p.n!==root)go(p.n);else if(root>1)go(Math.floor(root/2))})}
 function badge(par,f,x,y){const b=el('g',{class:'sw',role:'button','aria-label':T.switchLabel},par);el('title',{},b).textContent=T.switchTitle(f.who);
 el('circle',{cx:x,cy:y,r:10},b);const t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central'},b);t.textContent='⇄';b.addEventListener('click',e=>{e.stopPropagation();cycle(f.n)})}
@@ -142,8 +167,25 @@ function show(e,p){const t=document.getElementById('tip'),wr=document.getElement
 const life=[p.b?T.born+' '+dmy(p.b):'',p.d?T.died+' '+dmy(p.d):''].filter(Boolean).join(', ');const lf=life?'<br><span style="color:var(--ink2)">'+life+'</span>':'';
 const hint=t=>'<div style="margin-top:6px;color:var(--accent)">'+t+'</div>';
 if(p.n===root){t.innerHTML='<b style="font-weight:500">'+esc(p.name)+'</b>'+lf+'<br><span style="color:var(--ink2)">'+esc(root===1?T.mainPerson:T.centre)+'</span>'+(root>1?hint(esc(T.clickDown(by[Math.floor(root/2)].name))):'')}else{const x=chain(p.n);const weak=x.w?esc(T.weakest(by[Math.floor(x.w/2)].name)):esc(T.allConfirmed);
-t.innerHTML=`<b style="font-weight:500">${esc(p.name)}</b>${lf}<br>${esc(T.linkToChild)}: ${LV[p.l]}${p.s?' · '+ST[p.s]:''}<br>${esc(T.chainTo(by[root].name))}: ${LV[x.c]}${x.s?' · '+ST[x.s]:''}<br><span style="color:var(--ink2)">${esc(T.weakestLink)}: ${weak}</span>${(()=>{const pr=prob(forkAt(Math.floor(p.n/2)));return pr?`<br>${esc(T.probability)}: ${pc(pr.p)} <span style="color:var(--ink2)">(${esc(T.range)} ${pc(pr.lo)}–${pc(pr.hi)}, ${esc(T.weighed)} ${esc(pr.date)})</span>`:''})()}${p.alt?'<br><span style="color:var(--ink2)">'+esc(p.alt)+(forkAt(Math.floor(p.n/2))?' — '+esc(T.switchedBy):'')+'</span>':''}<div style="margin-top:6px;color:var(--ink2)">${esc(p.t||'')}</div>${hint(esc(T.clickCentre))}`}
+t.innerHTML=`<b style="font-weight:500">${esc(p.name)}</b>${lf}<br>${esc(T.linkToChild)}: ${LV[p.l]}${p.s?' · '+ST[p.s]:''}<br>${esc(T.chainTo(by[root].name))}: ${LV[x.c]}${x.s?' · '+ST[x.s]:''}<br><span style="color:var(--ink2)">${esc(T.weakestLink)}: ${weak}</span>${(()=>{const pr=prob(forkAt(Math.floor(p.n/2)));return pr?`<br>${esc(T.probability)}: ${pc(pr.p)} <span style="color:var(--ink2)">(${esc(T.range)} ${pc(pr.lo)}–${pc(pr.hi)}, ${esc(T.weighed)} ${esc(pr.date)})</span>`:''})()}${p.alt?'<br><span style="color:var(--ink2)">'+esc(p.alt)+(forkAt(Math.floor(p.n/2))?' — '+esc(T.switchedBy):'')+'</span>':''}<div style="margin-top:6px;color:var(--ink2)">${esc(p.t||'')}</div>${hint(esc(HAS_SRC?T.clickSources+(nSrc(p)?' ('+nSrc(p)+')':''):T.clickCentre))}`}
 t.style.display='block';let lx=e.clientX-wr.left+14,ly=e.clientY-wr.top+14;if(lx+310>wr.width)lx=e.clientX-wr.left-314;if(ly+220>wr.height)ly=wr.height-220;t.style.left=Math.max(0,lx)+'px';t.style.top=Math.max(0,ly)+'px'}
+function nSrc(p){return (SRC[p.id]||[]).length}
+let evF='all';const expanded={};
+function setF(f){evF=f;evidence()}
+function hasScan(w){return (CIT[w.cid]||{links:[]}).links.some(x=>x[2])}
+function card(w){const c=CIT[w.cid];if(!c)return'';const chips=w.own.map(x=>`<span class="chip">${esc(x)}</span>`).concat(w.kid.map(x=>`<span class="chip kid" title="${esc(T.kidTitle)}">${esc(T.kidChip)}: ${esc(x)}</span>`)).join('');
+const links=c.links.map(([l,u,sc])=>`<a${sc?' class="scan"':''} href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
+return `<div class="cit"><div class="chips">${chips}</div><div class="s">${esc(c.src)}${c.loc?' · '+(/^\d/.test(c.loc)?esc(T.sheet)+' ':'')+esc(c.loc):''}</div><div class="n${expanded[w.cid]?'':' clip'}" onclick="expanded['${esc(w.cid)}']=!expanded['${esc(w.cid)}'];evidence()" title="${esc(T.expand)}">${esc(c.note)}</div>${links?`<div class="links">${links}</div>`:''}</div>`}
+function evidence(){const p=by[root],box=document.getElementById('ev');if(!p||!HAS_SRC){box.innerHTML='';return}
+const all=(SRC[p.id]||[]).slice().sort((a,b)=>String((CIT[a.cid]||{}).d||'9999').localeCompare(String((CIT[b.cid]||{}).d||'9999')));
+const own=all.filter(w=>w.own.length),kid=all.filter(w=>!w.own.length),sc=all.filter(hasScan).length;
+const f=x=>evF==='scan'?x.filter(hasScan):x;
+const btn=(k,t)=>`<button class="${evF===k?'on':''}" onclick="setF('${k}')">${esc(t)}</button>`;
+box.innerHTML=`<h2>${esc(T.srcTitle)}: ${esc(p.name)}</h2><div class="who">${[years(p),T.srcCount(all.length,sc)].filter(Boolean).join(' · ')}</div>`+
+(all.length?`<div class="filt">${btn('all',T.srcAll)}${btn('scan',T.srcScans)}</div>`:'')+
+(f(own).length?`<h3>${esc(T.srcOwn)} · ${f(own).length}</h3>`+f(own).map(card).join(''):'')+
+(f(kid).length?`<h3>${esc(T.srcKid)} · ${f(kid).length}</h3>`+f(kid).map(card).join(''):'')+
+(all.length?'':`<div class="empty">${esc(T.srcNone)}</div>`)}
 function hide(){document.getElementById('tip').style.display='none'}
 let KG=0;
 function kpis(){KG=Math.max(...V.map(v=>v.g));const cnt={3:0,2:0,1:0,0:0};if(KG)V.filter(v=>v.g===KG).forEach(v=>cnt[lvl(v.p).c]++);
@@ -157,7 +199,8 @@ document.getElementById('vSq').textContent=T.viewSq;
 document.getElementById('views').setAttribute('aria-label',T.viewGroup);
 document.getElementById('bChain').textContent=T.modeChain;
 document.getElementById('bLink').textContent=T.modeLink;
-document.getElementById('foot').textContent=T.foot;
+document.getElementById('foot').textContent=(HAS_SRC?T.footSrc:'')+T.foot;
+if(HAS_SRC)document.getElementById('layout').classList.add('src');else document.querySelector('main').style.maxWidth='760px';
 try{const h=/n=(\d+)/.exec(location.hash);if(h)root=+h[1];if(/v=sq/.test(location.hash))view='sq'}catch(e){}
 setView(view);
 </script>

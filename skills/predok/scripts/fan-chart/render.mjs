@@ -7,8 +7,9 @@
 // (`#v=sq`, with the centre `#n=`). The default output is `confidence-<root without "person-">.html` when the data has
 // `root`, so reports for different persons do not overwrite each other; else `confidence-fan.html`.
 //
-// data.json: { "root"?: string, "rows": Row[], "forks": Fork[] }  (`forks` may be omitted)
-//   Row  = { n, name, b?, d?, l?, s?, t?, alt?, skip?, fk? }
+// data.json: { "root"?: string, "rows": Row[], "forks"?: Fork[], "src"?: {[id]: Why[]}, "cit"?: {[cid]: Cit} }
+//   Row  = { n, id?, name, b?, d?, l?, s?, t?, alt?, skip?, fk? }
+//     id    person id; the key into `src`
 //     n     sector number by Sosa–Stradonitz: 1 is the root, 2n the father of n, 2n+1 the mother (always counted from the root)
 //     name  short name; b / d  dates ("1836-04-02", "ABT 1836", "BET 1867 AND 1868")
 //     l     level of the link to the child: 3 confirmed, 2 probable, 1 conjecture, 0 no assertion (the root has none)
@@ -22,6 +23,11 @@
 //     own   for each option the candidate's own dates, which replace the dates of sector n while it is chosen;
 //           the button of an option starts with the candidate's birth year
 //     alts  for each alternative the rows that replace everything above the person
+//   Why  = { cid, own: string[], kid: string[] }  a citation of the person and why: `own` — her own records (labels such as
+//          "birth 1822", "parentage", "name"), `kid` — names of children whose records name her as a parent
+//   Cit  = { src, loc?, links: [label, url, 1 | 0][], note, d? }  source title, locator (a bare number is shown as a sheet),
+//          links (1 marks a scan), the note, and the record date for sorting
+//   Without `src` / `cit` the page has no "Sources" panel.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,12 +36,14 @@ import { chart, serialise } from "./i18n.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 
 /** Page HTML for the data; pure, so other scripts can call it. */
-export function renderPage({ rows, forks = [] }, { lang = "uk", show = 5, title = "", date = new Date().toLocaleDateString("sv-SE") } = {}) {
+export function renderPage({ rows, forks = [], src = {}, cit = {} }, { lang = "uk", show = 5, title = "", date = new Date().toLocaleDateString("sv-SE") } = {}) {
   if (!chart[lang]) throw new Error(`Unknown language "${lang}": ${Object.keys(chart).join(", ")}`);
   if (!Number.isInteger(show) || show < 1 || show > 5) throw new Error("--show must be an integer from 1 to 5");
   return readFileSync(join(here, "template.html"), "utf8")
     .replace("__DATA__", () => JSON.stringify(rows))
     .replace("__FORKS__", () => JSON.stringify(forks))
+    .replace("__SRC__", () => JSON.stringify(src))
+    .replace("__CIT__", () => JSON.stringify(cit))
     .replace("__I18N__", () => serialise(lang))
     .replace("__TITLE__", () => JSON.stringify(title))
     .replace("__SHOW__", () => String(show))
