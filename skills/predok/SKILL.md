@@ -228,7 +228,7 @@ It helps when a line stops at a file that Predok does not index yet.
 ## MCP server
 
 `https://api.predok.ai/mcp` (Streamable HTTP), OAuth sign-in with a Google
-account. Searching and reading are counted in units; see "Units" below.
+account. Searching and reading are counted in units; see "Units" above.
 
 Only the user can sign in, in a browser. Never ask for a password, token or
 code. Setup steps for every client are in `https://predok.ai/help/agents.md`
@@ -240,7 +240,7 @@ ChatGPT); for the user, link `https://predok.ai/<lang>/help/agents` (`uk` or
 |--------------|-----------------------|
 | No `predok` tools at all | The plugin is not installed or not enabled. Claude Code: `/plugin marketplace add solvek/predok`, `/plugin install predok-plugin@predok`, then `/reload-plugins` or restart. |
 | Sign-in required ("needs authentication", 401, "unauthorized"), also after an earlier sign-in: the session may have expired | Claude Code: `/mcp` → `plugin:predok-plugin:predok` (`predok` if the server was added directly) → **Authenticate**, sign in in the browser, return to the terminal. Gemini CLI: `/mcp auth predok`. Codex: `codex mcp login predok`. OpenCode: `/mcps` → `predok` or `opencode mcp auth predok`. |
-| A call refused for units, or a units warning | See "Units" below: do not retry, explain what the server said. |
+| A call refused for units, or a units warning | See "Units" above: do not retry, explain what the server said. |
 | Server unreachable (network, 5xx) | Say so and continue by the manual, noting that Predok was not checked. |
 
 Once the user confirms sign-in, repeat the pending request. After a fresh
