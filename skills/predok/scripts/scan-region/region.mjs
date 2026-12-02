@@ -2,7 +2,7 @@
 // Shows the place on an archival scan that a Predok citation rests on. Node 20+, no dependencies.
 //
 //   node region.mjs <citations.json> --of <I…|E…|T…> [--cite C…] [--out region.html] [--lang uk|en]
-//                   [--pad 0.04] [--max 5] [--no-fetch]
+//                   [--pad 0.04] [--max 5] [--no-fetch]      (--help lists the options)
 //
 // <citations.json> is the `structuredContent` of the `citations` tool of the predok MCP server
 // ({"citations":[…]}), or just its `citations` array. Save it to a file exactly as received.
@@ -12,7 +12,8 @@
 //
 // What it does:
 //  - picks the regions of `--of` (and `--cite`); without `--of` takes all, at most --max (never a batch);
-//  - tries to download image.url (20 s, 25 MB, must be an image; never logs in, sends no cookies);
+//  - tries to download image.url (20 s, 25 MB, must be an image; never logs in, sends no cookies; only http(s),
+//    never this computer or the local network, up to 5 redirects each checked the same way);
 //    on success checks md5 (only when the server gave one) and the real size, and embeds the image,
 //    so the page is one self-contained file; on failure the page links the image by address instead
 //    and says so;
@@ -22,17 +23,37 @@
 //  - exit code 0 also when nothing could be shown (no regions): the words say so.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import dns from 'node:dns/promises';
+import net from 'node:net';
 
+const USAGE = `usage: node region.mjs <citations.json> [--of <I…|E…|T…>] [--cite C…] [--out file.html] [--lang uk|en]
+                        [--pad 0.04] [--max 5] [--no-fetch]
+  <citations.json>  structuredContent of the \`citations\` tool (or its citations array), as received
+  --of <id>         only regions of this person, event or tie
+  --cite <ref>      only this citation
+  --out <file>      page to write (default scan-region-<id>.html in the current folder)
+  --lang uk|en      language of the page and the words (default en)
+  --pad <0-0.3>     padding around the box, a fraction of the page (default 0.04)
+  --max <n>         most fragments shown (default 5)
+  --no-fetch        do not download the image; the page links it by address
+  -h, --help        this text`;
 const a = process.argv.slice(2);
-const opt = (n, d) => { const i = a.indexOf('--' + n); if (i < 0) return d; const v = a[i + 1]; a.splice(i, 2); return v; };
+const die = (m) => { console.error(m); process.exit(2); };
+if (a.includes('--help') || a.includes('-h')) { console.log(USAGE); process.exit(0); }
+const opt = (n, d) => { const i = a.indexOf('--' + n); if (i < 0) return d; const v = a[i + 1]; if (v === undefined || v.startsWith('--')) die(`--${n} needs a value\n${USAGE}`); a.splice(i, 2); return v; };
 const flag = (n) => { const i = a.indexOf('--' + n); if (i < 0) return false; a.splice(i, 1); return true; };
 const of = opt('of'), cite = opt('cite'), lang = opt('lang', 'en') === 'uk' ? 'uk' : 'en';
 const pad = Math.max(0, Math.min(0.3, Number(opt('pad', '0.04')) || 0));
 const max = Math.max(1, Number(opt('max', '5')) || 5);
 let out = opt('out');
 const noFetch = flag('no-fetch');
+const allowLocal = flag('allow-local'); // for checks against a local test server; not for real archives
+const bad = a.find((x) => x.startsWith('-'));
+if (bad) die(`unknown option ${bad}\n${USAGE}`);
 const file = a[0];
-if (!file) { console.error('usage: region.mjs <citations.json> --of <id> [--cite C…] [--out file.html] [--lang uk|en]'); process.exit(2); }
+if (!file) die(USAGE);
+if (a.length > 1) die(`unexpected argument ${a[1]}\n${USAGE}`);
+const slug = (v) => String(v ?? '').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'x';
 
 const T = {
   uk: { title: 'Фрагмент скана', frame: 'кадр', page: 'сторінка', cite: 'Цитування', crop: 'Фрагмент', whole: 'Уся сторінка',
@@ -53,7 +74,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 const n6 = (x) => String(Math.round(x * 1e6) / 1e6);
 
-const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+let raw;
+try { raw = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { die(`cannot read ${file}: ${e.code || e.message}`); }
 const cits = Array.isArray(raw) ? raw : (raw.structuredContent?.citations || raw.citations || []);
 let items = [];
 for (const c of cits) {
@@ -86,6 +108,36 @@ function imageInfo(buf) { // size from the header of PNG / JPEG / GIF / WebP; nu
   return null;
 }
 
+// The script runs on the person's computer and the address comes from someone else's bank:
+// only http(s), never this computer or the local network, every redirect checked the same way.
+function privateIp(ip) {
+  if (net.isIPv4(ip)) {
+    const [p, q] = ip.split('.').map(Number);
+    return p === 0 || p === 10 || p === 127 || (p === 100 && q >= 64 && q < 128) || (p === 169 && q === 254) ||
+      (p === 172 && q >= 16 && q < 32) || (p === 192 && q === 168) || (p === 192 && q === 0) || p >= 224;
+  }
+  const v = ip.toLowerCase().replace(/^\[|\]$/g, '').split('%')[0];
+  const m = v.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+  if (m) return privateIp(m[1]);
+  const m2 = v.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (m2) { const x = parseInt(m2[1], 16), y = parseInt(m2[2], 16); return privateIp(`${x >> 8}.${x & 255}.${y >> 8}.${y & 255}`); }
+  return v === '::' || v === '::1' || /^f[cd]/.test(v) || /^fe[89ab]/.test(v) || /^ff/.test(v) || /^64:ff9b:/.test(v) || /^2001:db8/.test(v);
+}
+async function guard(u) {
+  let url;
+  try { url = new URL(u); } catch { return 'not a valid address'; }
+  if (!/^https?:$/.test(url.protocol)) return 'only http and https addresses are fetched';
+  if (allowLocal) return null;
+  const h = url.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+  if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal') || !h.includes('.') && !net.isIP(h)) return 'address of this computer or the local network is not fetched';
+  if (net.isIP(h)) return privateIp(h) ? 'address of this computer or the local network is not fetched' : null;
+  try {
+    const found = await dns.lookup(h, { all: true });
+    if (!found.length || found.some((f) => privateIp(f.address))) return 'the name points to this computer or the local network; not fetched';
+  } catch { return 'the name did not resolve'; }
+  return null;
+}
+
 const cache = new Map(); // image url -> result of the download, once per image
 async function load(url) {
   if (cache.has(url)) return cache.get(url);
@@ -93,7 +145,18 @@ async function load(url) {
   cache.set(url, res);
   if (noFetch) return res;
   try {
-    const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { accept: 'image/*' } });
+    let cur = url, r;
+    for (let hop = 0; ; hop++) {
+      const why = await guard(cur);
+      if (why) return Object.assign(res, { why });
+      r = await fetch(cur, { redirect: 'manual', signal: AbortSignal.timeout(20000), headers: { accept: 'image/*' } });
+      if (r.status >= 300 && r.status < 400 && r.headers.get('location')) {
+        if (hop >= 5) return Object.assign(res, { why: 'too many redirects' });
+        cur = new URL(r.headers.get('location'), cur).href;
+        continue;
+      }
+      break;
+    }
     if (!r.ok) return Object.assign(res, { why: 'HTTP ' + r.status });
     const buf = Buffer.from(await r.arrayBuffer());
     if (buf.length > 25e6) return Object.assign(res, { why: 'too large' });
@@ -148,7 +211,7 @@ body{margin:0 auto;max-width:960px;padding:16px;background:var(--bg);color:var(-
 <h1 style="font-size:1.3rem">${esc(T.title)}</h1>${cards.join('\n') || `<p>${esc(T.none)}</p>`}${extra ? `<p class="meta">+${extra}</p>` : ''}</body></html>`;
 
 if (items.length) {
-  out ||= `scan-region-${(of || items[0].c.ref).toLowerCase()}.html`;
+  out ||= `scan-region-${slug(of || items[0].c.ref)}.html`;
   fs.writeFileSync(out, html);
   words.push(`page: ${out}`);
 }

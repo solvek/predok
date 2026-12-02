@@ -188,7 +188,8 @@ node <skill>/scripts/scan-region/region.mjs citations.json --of I419 [--cite C50
 
 `--of` takes the id of the person, event or tie; `--cite` narrows to one
 citation; `--max` (5 by default) caps the number of fragments. The script
-downloads `image.url` itself (no sign-in, no cookies), checks `md5` when it is
+downloads `image.url` itself (no sign-in, no cookies, and never an address of
+this computer or the local network), checks `md5` when it is
 there and embeds the image, so the page is one file: the cut-out with the box
 outlined and a padding around it, the whole page with the box (folded), the
 transcription, the frame and the link to the citation and the scan. If the
