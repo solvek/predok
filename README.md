@@ -198,6 +198,7 @@ plugin.json, mcp.json  маніфест плагіна Codex (Agent Plugins)
 skills/predok/SKILL.md  скіл (лише інструкція, як читати методичку з сайту)
 skills/predok/assets/AGENTS.md  шаблон інструкцій для теки дослідника (скіл пропонує його в новому проєкті)
 skills/predok/scripts/fan-chart/  скрипти віялової діаграми достовірності (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
+skills/predok/scripts/scan-region/  скрипт, що показує фрагмент скана за цитуванням (Node: `region.mjs`)
 docs/                службові документи
 scripts/build-skill-zip.sh  збирає dist/predok-skill.zip зі скілом для Claude.ai
 .github/workflows/   release.yml — реліз на тег версії; skill.yml — рухомий реліз `skill`

@@ -1,6 +1,6 @@
 {
   "name": "predok-plugin",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Дослідження родоводу з predok.ai: методичка пошуку предків в Україні (скіл) і MCP-сервер predok.ai.",
   "author": {
     "name": "predok.ai",
