@@ -6,7 +6,7 @@
 //
 // Prints the JSON that render.mjs takes (to --out, or to stdout); it carries the root id, so render.mjs names the page
 // after the root person (`confidence-<id without "person-">.html`) and reports for different persons do not collide. Conventions of the research folder:
-//  - Every parent link is a `biological_parent_child` relationship with one or more assertions on its `type`
+//  - Every parent link is a `parent_child` (the Imennyk export default; a register does not say the tie is biological) or `biological_parent_child` relationship with one or more assertions on its `type`
 //    property. The level is the assertion's `confidence` (high 3, medium 2, low 1); the state is its `status`.
 //    An assertion whose id contains "father" / "mother" applies to that parent only, any other to both;
 //    the strongest wins.
@@ -189,7 +189,7 @@ export function collect({ parse, tree, hypotheses = [], root, depth = 10, lang =
   const mainLinks = new Map(); // child -> parent links of the main hypothesis
   const altLinks = new Map(); // child -> one parent set per "-alt" relationship
   for (const [rid, r] of Object.entries(R)) {
-    if (r.type !== "biological_parent_child") continue;
+    if (r.type !== "biological_parent_child" && r.type !== "parent_child") continue; // adoptive, foster, step... are not read: not ancestors by blood
     const parents = r.participants.filter((x) => x.role === "parent").map((x) => x.person);
     const child = r.participants.find((x) => x.role === "child").person;
     const links = parents.map((parent) => {
