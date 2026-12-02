@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fan chart page from chart data. No dependencies; the data may come from any source (see SKILL.md, "Confidence fan chart").
 //
-//   node render.mjs <data.json> [out.html] [--lang uk|en] [--show 5] [--title "…"] [--date YYYY-MM-DD]
+//   node render.mjs <data.json> [out.html | --out out.html] [--lang uk|en] [--show 5] [--title "…"] [--date YYYY-MM-DD]
 //
 // The page has two views, a fan and a square (generations in columns), switched above the chart and kept in the address
 // (`#v=sq`, with the centre `#n=`). The default output is `confidence-<root without "person-">.html` when the data has
@@ -64,9 +64,13 @@ function main() {
   const show = Number(opt("show", "5"));
   const title = opt("title", "");
   const date = opt("date", undefined);
-  const [input, given] = args;
+  const outFlag = opt("out", undefined);
+  const bad = args.find((x) => x.startsWith("--"));
+  if (bad) { console.error(`Unknown option ${bad}`); process.exit(2); }
+  const [input, positional] = args;
+  const given = outFlag ?? positional;
   if (!input) {
-    console.error("Usage: node render.mjs <data.json> [out.html] [--lang uk|en] [--show 5] [--title …] [--date YYYY-MM-DD]");
+    console.error("Usage: node render.mjs <data.json> [out.html | --out out.html] [--lang uk|en] [--show 5] [--title …] [--date YYYY-MM-DD]");
     process.exit(2);
   }
   const data = JSON.parse(readFileSync(resolve(input), "utf8"));
