@@ -206,7 +206,9 @@ scripts/build-skill-zip.sh  збирає dist/predok-skill.zip зі скілом
 
 Кожна зміна скіла в `main` оновлює реліз `skill`: архів
 `https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` завжди
-відповідає `main`. Звідти його бере MCP-сервер predok.ai, тож тег версії для цього не потрібен.
+відповідає `main`. Звідти його бере MCP-сервер predok.ai. Якщо у версії з `plugin.json` ще немає тегу,
+той самий workflow ставить тег на коміт і створює реліз цієї версії (Latest): щоб випустити версію,
+досить підняти її в маніфестах (`scripts/check-versions.sh`) і запушити в `main`.
 
 ## Внесок
 

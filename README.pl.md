@@ -206,7 +206,9 @@ scripts/build-skill-zip.sh  buduje dist/predok-skill.zip ze skillem dla Claude.a
 
 Każda zmiana skilla w `main` aktualizuje wydanie `skill`: archiwum
 `https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` zawsze
-odpowiada `main`. Serwer MCP predok.ai pobiera je stamtąd, więc tag wersji nie jest do tego potrzebny.
+odpowiada `main`. Serwer MCP predok.ai pobiera je stamtąd. Gdy wersja z `plugin.json` nie ma jeszcze
+tagu, ten sam workflow taguje commit i tworzy wydanie tej wersji (Latest): aby wydać wersję, wystarczy
+podnieść ją w manifestach (`scripts/check-versions.sh`) i wypchnąć do `main`.
 
 ## Współpraca
 

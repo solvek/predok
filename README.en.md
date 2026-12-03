@@ -208,7 +208,9 @@ scripts/build-skill-zip.sh  builds dist/predok-skill.zip with the skill for Clau
 
 Every change of the skill on `main` updates the release `skill`: the archive
 `https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` always
-matches `main`. The predok.ai MCP server takes it from there, so no version tag is needed for that.
+matches `main`. The predok.ai MCP server takes it from there. When the version in `plugin.json` has no
+tag yet, the same workflow tags the commit and creates a release of that version (Latest): to release a
+version, bump it in the manifests (`scripts/check-versions.sh`) and push to `main`.
 
 ## Contributing
 
