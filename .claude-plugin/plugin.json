@@ -8,6 +8,7 @@
   },
   "icon": "./assets/icon.png",
   "homepage": "https://predok.ai",
+  "privacyPolicyUrl": "https://predok.ai/en/privacy",
   "repository": "https://github.com/solvek/predok",
   "license": "MIT",
   "keywords": ["genealogy", "family-tree", "ukraine", "archives", "родовід", "генеалогія", "mcp"]
