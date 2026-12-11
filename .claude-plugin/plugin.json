@@ -8,7 +8,7 @@
     "email": "support@predok.ai",
     "url": "https://predok.ai"
   },
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://predok.ai",
   "documentationUrl": "https://predok.ai/help/agents",
   "supportUrl": "https://predok.ai/report",
