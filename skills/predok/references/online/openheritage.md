@@ -1,22 +1,23 @@
 ---
 title: "OpenHeritage for researchers"
-description: "When and how to use OpenHeritage: which registers survive for a village, what a village was called and which county it belonged to on a date, where a vanished hamlet or cemetery was on an old map, where a surname is common; how to find a file, its scan and archive and gather material about a village into a collection; the OpenHeritage MCP server for agents."
+description: "When and how to use OpenHeritage: which registers survive for a village and around it, what a village was called and which county it belonged to on a date, where a vanished hamlet or cemetery was on an old map, where a surname is common; how to find a file, its scan and archive and gather material about a village into a collection; the OpenHeritage MCP server for agents."
 lang: en
 url: https://predok.ai/en/w/online/openheritage
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # OpenHeritage
 
 [OpenHeritage](https://openheritage.online/en) is a free open genealogy platform for Ukraine and Central Europe. It brings together a catalogue of archival sources and parish registers by place, a gazetteer of historical places, georeferenced old maps, photos of graves, old photographs, surname and given-name maps, other people's research and family trees in [Gramps Web](https://openheritage.online/en/gramps). Searching and viewing public material needs no registration. An account is needed only for your own contributions.
 
-The recipes below are based on Illia Maier's post series “Getting to know OpenHeritage” ([part 1: historical maps](https://t.me/gramps_ukraine/300), [part 2: places](https://t.me/gramps_ukraine/303), [part 3: repositories, sources, documents and collections](https://t.me/gramps_ukraine/305)) and on the overview of features in the [OpenHeritage Telegram channel](https://t.me/s/gramps_ukraine). The series continues; new parts will be added here. Everything was checked on the site on 10 December 2026.
+The recipes below are based on Illia Maier's post series “Getting to know OpenHeritage” ([part 1: historical maps](https://t.me/gramps_ukraine/300), [part 2: places](https://t.me/gramps_ukraine/303), [part 3: repositories, sources, documents and collections](https://t.me/gramps_ukraine/305), [part 4: catalogue of sources by place](https://t.me/gramps_ukraine/306)) and on the overview of features in the [OpenHeritage Telegram channel](https://t.me/s/gramps_ukraine). The series continues; new parts will be added here. Everything was checked on the site on 10 December 2026.
 
 ## When to turn to OpenHeritage
 
 | Question | Where the answer is |
 | --- | --- |
 | Which parish registers, confession lists, revision lists survive for a village, and in which archive | [catalogue of sources by place](#which-registers-survive-for-a-village) |
+| What survives for neighbouring villages and the whole area | [sources on the map](#sources-around-a-village-on-the-map) |
 | What the village was called a hundred years ago, which volost and county it belonged to | [places and the map by date](#what-the-village-was-called-and-which-county-it-belonged-to) |
 | Where a hamlet, road or cemetery that no longer exists used to be | [historical maps](#where-a-vanished-hamlet-or-cemetery-was) |
 | Is there a description or scan of a particular file, where is it kept, what else is in the same fond | [sources, documents, repositories and collections](#how-to-find-a-file-its-scan-and-archive) |
@@ -31,9 +32,16 @@ The recipes below are based on Illia Maier's post series “Getting to know Open
 
 1. Open the [catalogue of parish registers and sources by place](https://openheritage.online/en/sources/coverage).
 2. Add the village: up to 20 places at once, from the OpenHeritage catalogue or from OpenStreetMap. It is worth adding neighbouring villages of the same parish too.
-3. The table shows by decade which record types are catalogued (parish registers, confession lists, revision lists, censuses) and in which archive they are kept.
+3. The table shows by decade which record types are catalogued and in which archive they are kept. It gives the fond, inventory and file numbers, and you can go from it to the digital copy if there is one.
+4. You can download the result as CSV to work with it in your own spreadsheet.
 
-The catalogue shows only what has been entered in OpenHeritage. An empty cell does not mean the register did not survive: check [other catalogues](../archives/metric-catalogs.md) and [Predok](../predok.md). A file can be linked to the wrong village, so check the call number and parish name on the scan itself.
+Besides parish registers, confession lists and revision lists, the catalogue includes censuses, land, court and military files, local history books, newspapers, magazines and directories. Any of these may mention the village's residents.
+
+The catalogue shows only what has been entered in OpenHeritage. An empty cell does not mean the register did not survive: often a file is described only in general terms (“parish registers of the churches of the county”), and nobody has listed its villages yet. So check [other catalogues](../archives/metric-catalogs.md), [Predok](../predok.md) and a search of the [list of sources](https://openheritage.online/en/sources) by county or parish name. A file can be linked to the wrong village, so check the call number and parish name on the scan itself.
+
+### Sources around a village on the map
+
+Over 700,000 sources are already linked to a place, and you can see them on the [genealogy map](https://openheritage.online/en/map). Find the village in the search box above the map and see what exists for neighbouring villages: the registers of a neighbouring parish often contain entries about your village too. The map has layers for sources, archives, cemeteries and other people's research, filters, and an old map over the modern one (the “Historical maps” button). The list on the side shows the sources within view.
 
 ## How to find a file, its scan and archive
 
@@ -52,7 +60,7 @@ How to search:
 
 Keep in mind. File descriptions can be edited by any registered user, not only the record's author; the change history is kept, but a description you read is a hint, so check the reference code, years and parish on the scan. The size of the database is on the [statistics](https://openheritage.online/en/statistics) page.
 
-You can share your finds. A registered user can add a new file or book, expand the description of its contents, add a link to a digital copy, upload their own scans (for everyone or only for themselves) and build their own collection of material about their village from different archives. The OpenHeritage team helps move large spreadsheets and lists of sources.
+You can share your finds. A registered user can add a new file or book, record in a file's description the villages, years and record types it actually contains (it then appears in the coverage catalogue and on the map for those villages), expand the description of its contents, add a link to a digital copy, upload their own scans (for everyone or only for themselves) and build their own collection of material about their village from different archives. The OpenHeritage team helps move large spreadsheets and lists of sources.
 
 ## What the village was called and which county it belonged to
 
@@ -93,4 +101,4 @@ The [surname map](https://openheritage.online/en/surnames) and the [given-name m
 - **MCP server.** OpenHeritage has its own MCP server `https://openheritage.online/mcp` for targeted searches without sign-in (read-only): records, graves, cemeteries, sources, documents, page text, collections, repositories, places. Skills are in [OpenHeritageOnline/agent-tooling](https://github.com/OpenHeritageOnline/agent-tooling); description — [For AI agents](https://openheritage.online/en/agents). If the server is not connected, you can offer the person to connect it. Do not bulk-download through the server.
 - **Browser.** The “Places through time” map, map comparison and the register coverage table cannot be read by a plain request: they are interactive pages. Open them in the built-in browser or in the person's [Chrome](../tools/chrome.md); if there is no browser, give the person a ready link and say what to look at there. No sign-in is needed.
 - **Confidence.** Mark everything from OpenHeritage as not taken from Predok. Place entries and links of files to villages are entered by users: they are a hint until checked against a scan or a reference work. An empty result in the coverage catalogue does not mean the register does not exist. Surname frequency does not prove origin.
-- **No actions on the person's behalf.** Do not register, add maps, places, sources, scans or photos, or edit records without the person's explicit consent to that specific action. If the person found a file that is not in the catalogue, you can mention that they can add it themselves.
+- **No actions on the person's behalf.** Do not register, add maps, places, sources, scans or photos, or edit records without the person's explicit consent to that specific action. If the person found a file that is not in the catalogue, or has gone through a file and knows which villages it covers, you can mention that they can add this. If the person asks the agent to help fill the catalogue, work according to the OpenHeritage skills, enter only what is checked against the scan, and show each change to the person before saving it.
