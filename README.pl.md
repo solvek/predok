@@ -199,6 +199,7 @@ plugin.json, mcp.json  manifest pluginu Codex (Agent Plugins)
   marketplace.json   marketplace dla codex plugin marketplace add
 skills/predok/SKILL.md  skill: jak pracować
 skills/predok/references/  metodyka (angielska baza wiedzy predok.ai); generowana, nie edytować ręcznie
+claude-directory/    plugin dla katalogu Anthropic bez skryptów (scripts/build-directory-plugin.mjs)
 skills/predok/assets/AGENTS.md  szablon instrukcji dla folderu badacza (skill proponuje go w nowym projekcie)
 skills/predok/scripts/fan-chart/  skrypty wykresu wachlarzowego wiarygodności (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  skrypt pokazujący fragment skanu za cytowaniem (Node: `region.mjs`)
