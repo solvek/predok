@@ -43,7 +43,7 @@ Connect Predok to search these records in conversation:
 
 Answers come with public record ids and links to Predok cards, so every claim can be checked. Predok reads data for you and changes nothing, except when you ask it to propose new information.
 
-Sign in with a Predok account. Calls are counted in units; every account has a free monthly limit.
+Sign in with a Predok account.
 ```
 
 ### Use cases
