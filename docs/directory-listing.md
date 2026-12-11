@@ -97,10 +97,18 @@ Sign in with a Predok account. Calls are counted in units; every account has a f
 
 ### Заявка 2: Plugin bundle
 
-- Repository `https://github.com/solvek/predok`, path порожній (плагін у корені), branch `main`.
-- Лістинг портал читає з `.claude-plugin/plugin.json` (`displayName`, `description`, `author`, `icon`,
-  `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`) і з README.
-- Перед подачею: `claude plugin validate --strict .` — має бути `Validation passed`.
+- Repository `https://github.com/solvek/predok`, **Plugin path `claude-directory`**, branch `main`.
+  Корінь репо подавати не можна: від організації без статусу Verified каталог бере лише Markdown, текст,
+  JSON, YAML і зображення, а в корені є `AGENTS.md`, скрипти скіла й маніфести інших інструментів з
+  іконкою. `claude-directory/` — той самий плагін без скриптів (графік-віяло і вирізка зі скану
+  описані словами), його пише `scripts/build-directory-plugin.mjs`, а CI падає, якщо папка відстала.
+  Після зміни скіла чи `.claude-plugin/plugin.json`: `node scripts/build-directory-plugin.mjs` і коміт.
+- Лістинг портал читає з `claude-directory/.claude-plugin/plugin.json` (`displayName`, `description`,
+  `author`, `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`) і з
+  `claude-directory/README.md`.
+- Перед подачею: `claude plugin validate --strict claude-directory` — має бути `Validation passed`.
+- Повну версію зі скриптами каталог прийме після статусу Verified: Submissions → Help and appeals →
+  Request verified (потрібні платний план і підтверджений домен, рішення ухвалює людина в Anthropic).
 - Портал за замовчуванням публікує кожну версію після рецензента; доти лістинг віддає попередню.
 
 ## OpenAI — platform.openai.com/plugins
