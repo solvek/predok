@@ -22,8 +22,6 @@ on:
       - ".antigravity-plugin/**"
       - ".mcp.json"
       - "assets/**"
-      - "claude-directory/**"
-      - "scripts/build-directory-plugin.mjs"
       - "scripts/build-skill-zip.sh"
       - "scripts/check-versions.sh"
       - ".github/workflows/skill.yml"
@@ -44,15 +42,6 @@ jobs:
 
       - name: Build the skill zip
         run: ./scripts/build-skill-zip.sh
-
-      # claude-directory/ is what Anthropic's plugin directory gets (scripts/build-directory-plugin.mjs,
-      # plugin path `claude-directory` of the submission); it is rebuilt and committed with every change
-      # of the skill, its manual or the Claude manifest.
-      - name: The directory plugin is up to date
-        run: |
-          node scripts/build-directory-plugin.mjs
-          git diff --exit-code -- claude-directory
-          test -z "$(git status --porcelain -- claude-directory)"
 
       - name: Move the tag `skill` to this commit
         run: |

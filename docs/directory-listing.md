@@ -97,19 +97,14 @@ Sign in with a Predok account. Calls are counted in units; every account has a f
 
 ### Заявка 2: Plugin bundle
 
-- Repository `https://github.com/solvek/predok`, **Plugin path `claude-directory`**, branch `main`.
-  Від організації без статусу Verified каталог бере лише Markdown, текст, JSON, YAML і зображення, тож
-  `claude-directory/` — той самий плагін без скриптів (віяло й вирізка зі скану описані словами), з
-  методичкою `references/`. Його пише `node scripts/build-directory-plugin.mjs`; workflow сайту, що
-  переносить методичку, запускає його сам, а CI (`skill.yml`) падає, якщо папка відстала. Після ручної
-  зміни скіла чи `.claude-plugin/plugin.json` — запустити скрипт і закомітити. Папку прибрали 2026-12-11
-  (0.6.2) і того ж дня повернули: подання з цим шляхом відхилили «No files at the plugin path».
-- Корінь із повною версією — після статусу Verified: Submissions → Help and appeals → Request verified
-  (CASE-11A63828, відкрито 2026-12-11); тоді Plugin path змінити на порожній.
+- Repository `https://github.com/solvek/predok`, path порожній (корінь), branch `main`.
+- Від організації без статусу Verified каталог бере лише Markdown, текст, JSON, YAML і зображення, тож
+  подаємо після верифікації: Submissions → Help and appeals → Request verified (CASE-11A63828, відкрито
+  2026-12-11).
 - Сканер безпеки відхиляє інструкції, завантажені під час роботи, і для верифікованих: скіл читає
   методичку predok.ai лише як довідку, а пакет `yaml` закріплено на точній версії.
-- Лістинг портал читає з `claude-directory/.claude-plugin/plugin.json` і `claude-directory/README.md`.
-- Перед подачею: `claude plugin validate --strict claude-directory` — має бути `Validation passed`.
+- Лістинг портал читає з `.claude-plugin/plugin.json` і README.
+- Перед подачею: `claude plugin validate --strict .` — має бути `Validation passed`.
 - Портал за замовчуванням публікує кожну версію після рецензента; доти лістинг віддає попередню.
 
 ## OpenAI — platform.openai.com/plugins
