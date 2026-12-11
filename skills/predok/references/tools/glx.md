@@ -3,7 +3,7 @@ title: "GLX: a family archive in files"
 description: "GENEALOGIX (GLX) — an open format and the glx program for keeping a family tree, sources, evidence and a research log in files: what it does, how to install it, how to mark confidence, how to make a web page with the tree."
 lang: en
 url: https://predok.ai/en/w/tools/glx
-updated: 2026-11-27
+updated: 2026-12-11
 ---
 
 # GLX: a family archive in files
@@ -27,7 +27,7 @@ Full reference — [commands](https://genealogix.io/cli.html), [quick start](htt
 
 ## How to install
 
-1. Download the ready program for your system from the [GLX releases](https://github.com/genealogix/glx/releases) (Windows, macOS, Linux) and put it where the system finds programs; or, if you have Go, `go install github.com/genealogix/glx/glx@main`.
+1. Download the ready program for your system from the [GLX release 0.0.0-beta.12](https://github.com/genealogix/glx/releases/tag/v0.0.0-beta.12) (Windows, macOS, Linux) and put it where the system finds programs; or, if you have Go, `go install github.com/genealogix/glx/glx@v0.0.0-beta.12` (the exact version this page describes).
 2. Check: `glx --version`.
 3. Create an archive: `glx init rodovid` — the program creates folders for all kinds of records and a git repository.
 4. Add records with the commands `glx add person`, `glx add event`, `glx add source`, `glx add citation`, `glx add assertion` — or ask the agent.
