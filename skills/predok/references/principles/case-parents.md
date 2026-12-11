@@ -12,7 +12,7 @@ A real example from [Predok](../predok.md) data: every card is open on the site 
 
 ## When to read
 
-You know a man only by the given name, patronymic and surname from the records of his children, and you do not have his own birth. For the general cycle see the [method](index.md), for weighing evidence [evidence](evidence.md), for the requirements of a conclusion the [proof standard](proof-standard.md).
+You know a man only by the given name, patronymic and surname from the records of his children, and you do not have his own birth. For the general cycle see the [method](index.md), for weighing evidence [evidence](evidence.md), for the requirements of a conclusion the [proof standard](proof-standard/index.md).
 
 ## Initial information and the question
 

@@ -20,7 +20,7 @@ Genealogical research is not a hunt for "the birth record", but a sequence of st
 6. **Extraction and analysis.** Everything from the record, as written, plus the call number and folio ([evaluating evidence](evidence.md)).
 7. **Checking reliability.** Who gave the information, when it was recorded, whether this is the original ([evaluating evidence](evidence.md)).
 8. **Comparison with other sources.** Whether this is the same person ([namesakes](identity.md)), whether there are conflicts ([hypotheses and conflicts](hypotheses.md)).
-9. **Conclusion** with a confidence level, no stronger than the evidence ([proof standard](proof-standard.md)).
+9. **Conclusion** with a confidence level, no stronger than the evidence ([proof standard](proof-standard/index.md)).
 10. **Next steps** and an entry in the [research log](research-log.md), including empty searches.
 
 If you do not know where to start in your situation, see [search strategies](strategies.md). For the cycle on real data see the [example: an ancestor's parents](case-parents.md); for telling namesakes apart, the [example: namesakes in one parish](case-namesakes.md).

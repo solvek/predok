@@ -65,7 +65,7 @@ Every conclusion is marked with one of three levels. This is a scale of confiden
 
 | Level (Ukrainian) | When | GLX |
 | --- | --- | --- |
-| **Confirmed** (*підтверджено*) | The [proof standard](proof-standard.md) is met: there is direct evidence from an original or several independent sources that agree; namesakes and alternatives have been checked; there are no conflicts | `confidence: high` |
+| **Confirmed** (*підтверджено*) | The [proof standard](proof-standard/index.md) is met: there is direct evidence from an original or several independent sources that agree; namesakes and alternatives have been checked; there are no conflicts | `confidence: high` |
 | **Probable** (*ймовірно*) | One original source without conflicts; or several derivative ones that agree; or well-correlated indirect evidence, but the search is not yet exhaustive | `confidence: medium` |
 | **Conjecture** (*припущення*) | Family lore, someone else's tree, an index without a scan, an inference, a DNA match without a documentary chain | `confidence: low` |
 

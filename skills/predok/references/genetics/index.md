@@ -49,7 +49,7 @@ How to use DNA as evidence:
 
 1. **Document each tester's line** to the proposed common ancestor. Until the line is confirmed by documents, the match cannot be attributed to that ancestor.
 2. **Weigh quality, not quantity.** A few close matches with confirmed trees weigh more than hundreds of distant ones.
-3. **Combine with documents into one conclusion**, not "DNA says one thing, documents another" ([proof standard](../principles/proof-standard.md)).
+3. **Combine with documents into one conclusion**, not "DNA says one thing, documents another" ([proof standard](../principles/proof-standard/index.md)).
 4. A DNA match without a documentary chain is a **conjecture** ([confidence levels](../principles/evidence.md#confidence-levels)).
 5. **Record the absence of a match as well.** For close relatives (up to second cousins) it carries weight; for more distant ones it weighs almost nothing: for relatives of the 3C level and beyond the lower bound of the range is 0 cM ([matches and segments](matches.md#how-many-cm--what-relationship)). When there is no document and several candidate ancestors, matches and their absence are arguments for [weighing the versions](../principles/hypotheses.md#weighing-the-versions), but by themselves they do not give a level above "probable".
 

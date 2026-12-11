@@ -87,7 +87,7 @@ The archive contains information about living people. Keep it on your computer o
 
 ## Confidence fan chart
 
-The data for the [confidence fan chart](../principles/proof-standard.md#confidence-fan-chart) can be collected from a GLX archive. The script `from-glx.mjs` of the [plugin for agents](https://github.com/solvek/predok/tree/main/skills/predok/scripts/fan-chart) reads the `persons`, `relationships`, `assertions` and `events` folders and outputs the data from which `render.mjs` makes the page (it needs Node and the `yaml` package: `npm install yaml` in the research folder):
+The data for the [confidence fan chart](../principles/proof-standard/confidence-chart.md) can be collected from a GLX archive. The script `from-glx.mjs` of the [plugin for agents](https://github.com/solvek/predok/tree/main/skills/predok/scripts/fan-chart) reads the `persons`, `relationships`, `assertions` and `events` folders and outputs the data from which `render.mjs` makes the page (it needs Node and the `yaml` package: `npm install yaml` in the research folder):
 
 ```
 node from-glx.mjs tree --root person-x --out fan.json

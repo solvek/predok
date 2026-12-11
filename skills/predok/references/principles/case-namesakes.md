@@ -12,7 +12,7 @@ A real example from [Predok](../predok.md) data: the cards are open on the site 
 
 ## When to read
 
-You found a record in a village about a child of a man with the name and surname you need, and you want to know whether he is your ancestor or one of his namesakes. The list of features and the impossibility rules are in [namesakes and identifying persons](identity.md), the levels in the [proof standard](proof-standard.md).
+You found a record in a village about a child of a man with the name and surname you need, and you want to know whether he is your ancestor or one of his namesakes. The list of features and the impossibility rules are in [namesakes and identifying persons](identity.md), the levels in the [proof standard](proof-standard/index.md).
 
 ## Starting information and the question
 
