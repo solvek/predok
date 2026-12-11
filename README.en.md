@@ -10,7 +10,7 @@ who lived in what is now Ukraine and neighbouring regions.
 
 | Component | What it does |
 |-----------|--------------|
-| **Skill `predok`** | Genealogy research methodology. The skill does not store the methodology text; it always reads the current version from the predok.ai knowledge base ([English](https://predok.ai/en/w/), [Ukrainian](https://predok.ai/uk/w/)). |
+| **Skill `predok`** | Genealogy research methodology. The methodology lives inside the skill (`skills/predok/references/`, in English) and is updated automatically with every change of the predok.ai knowledge base ([English](https://predok.ai/en/w/), [Ukrainian](https://predok.ai/uk/w/)). |
 | **MCP server `predok`** | The `https://api.predok.ai/mcp` server, installed together with the plugin, gives the agent access to the Predok database: people, events, places, surnames, archival sources with call numbers and scans. The agent looks for records there. |
 
 ## Installation
@@ -132,7 +132,8 @@ enabled = true
    ```
 
 2. Skill — add the contents of `skills/predok/SKILL.md` as a rule in the
-   project's `.cursor/rules/`.
+   project's `.cursor/rules/`, and put the folder `skills/predok/references/`
+   (the methodology) next to it, so its `references/…` paths lead to the files.
 
 ### Claude (app and claude.ai)
 
@@ -155,7 +156,8 @@ URL `https://api.predok.ai/mcp`. Step-by-step guide:
    ```
 
 2. Add [`skills/predok/SKILL.md`](skills/predok/SKILL.md) as a
-   skill, rule or system instruction if your harness supports it.
+   skill, rule or system instruction if your harness supports it, together
+   with the folder `skills/predok/references/` (the methodology) next to it.
 
 ## Signing in to Predok
 
@@ -197,7 +199,8 @@ gemini-extension.json  Gemini CLI extension manifest
 plugin.json, mcp.json  Codex plugin manifest (Agent Plugins)
 .agents/plugins/
   marketplace.json   marketplace for codex plugin marketplace add
-skills/predok/SKILL.md  the skill (only instructions for reading the methodology from the site)
+skills/predok/SKILL.md  the skill: how to work
+skills/predok/references/  the methodology (the English predok.ai knowledge base); generated, do not edit by hand
 skills/predok/assets/AGENTS.md  instructions template for a researcher's folder (the skill offers it in a new project)
 skills/predok/scripts/fan-chart/  scripts of the confidence fan chart (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  script that shows the scan region behind a citation (Node: `region.mjs`)

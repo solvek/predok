@@ -10,7 +10,7 @@ przodków żyjących na terenie dzisiejszej Ukrainy i regionów sąsiednich.
 
 | Komponent | Do czego służy |
 |-----------|----------------|
-| **Skill `predok`** | Metodyka badań genealogicznych. Skill nie przechowuje tekstu metodyki — za każdym razem czyta aktualną wersję z bazy wiedzy predok.ai ([angielska](https://predok.ai/en/w/), [ukraińska](https://predok.ai/uk/w/)). Agent odpowiada po polsku. |
+| **Skill `predok`** | Metodyka badań genealogicznych. Metodyka jest w samym skillu (`skills/predok/references/`, po angielsku) i aktualizuje się automatycznie przy każdej zmianie bazy wiedzy predok.ai ([angielska](https://predok.ai/en/w/), [ukraińska](https://predok.ai/uk/w/)). Agent odpowiada po polsku. |
 | **Serwer MCP `predok`** | Serwer `https://api.predok.ai/mcp`, instalowany razem z pluginem, daje agentowi dostęp do bazy Predok: osoby, zdarzenia, miejscowości, nazwiska, źródła archiwalne z sygnaturami i skanami. Agent szuka w niej zapisów. |
 
 ## Instalacja
@@ -133,7 +133,8 @@ enabled = true
    ```
 
 2. Skill — dodaj treść `skills/predok/SKILL.md` jako regułę w
-   `.cursor/rules/` projektu.
+   `.cursor/rules/` projektu, a folder `skills/predok/references/` (metodykę)
+   połóż obok, aby ścieżki `references/…` prowadziły do plików.
 
 ### Claude (aplikacja i claude.ai)
 
@@ -156,7 +157,8 @@ URL `https://api.predok.ai/mcp`. Instrukcja krok po kroku (po angielsku):
    ```
 
 2. Dodaj [`skills/predok/SKILL.md`](skills/predok/SKILL.md) jako
-   skill, regułę lub instrukcję systemową, jeśli środowisko to obsługuje.
+   skill, regułę lub instrukcję systemową, jeśli środowisko to obsługuje, razem
+   z folderem `skills/predok/references/` (metodyka) obok.
 
 ## Logowanie do Predok
 
@@ -195,7 +197,8 @@ gemini-extension.json  manifest rozszerzenia Gemini CLI
 plugin.json, mcp.json  manifest pluginu Codex (Agent Plugins)
 .agents/plugins/
   marketplace.json   marketplace dla codex plugin marketplace add
-skills/predok/SKILL.md  skill (tylko instrukcja czytania metodyki ze strony)
+skills/predok/SKILL.md  skill: jak pracować
+skills/predok/references/  metodyka (angielska baza wiedzy predok.ai); generowana, nie edytować ręcznie
 skills/predok/assets/AGENTS.md  szablon instrukcji dla folderu badacza (skill proponuje go w nowym projekcie)
 skills/predok/scripts/fan-chart/  skrypty wykresu wachlarzowego wiarygodności (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  skrypt pokazujący fragment skanu za cytowaniem (Node: `region.mjs`)

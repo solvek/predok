@@ -10,7 +10,7 @@
 
 | Компонент | Що робить |
 |-----------|-----------|
-| **Скіл `predok`** | Методичка дослідження родоводу. Скіл не зберігає текст методички, а щоразу читає актуальну версію з бази знань [predok.ai/uk/w](https://predok.ai/uk/w/). |
+| **Скіл `predok`** | Методичка дослідження родоводу. Методичка лежить у самому скілі (`skills/predok/references/`, англійською) і оновлюється автоматично з кожною зміною бази знань [predok.ai/uk/w](https://predok.ai/uk/w/). |
 | **MCP-сервер `predok`** | Сервер `https://api.predok.ai/mcp`, який встановлюється разом із плагіном і дає агенту доступ до бази Предка: люди, події, місця, прізвища, архівні джерела з шифрами й сканами. Агент шукає в ньому записи. |
 
 ## Встановлення
@@ -131,7 +131,8 @@ enabled = true
    ```
 
 2. Скіл — додай вміст `skills/predok/SKILL.md` як правило в
-   `.cursor/rules/` проєкту.
+   `.cursor/rules/` проєкту, а теку `skills/predok/references/` (методичку)
+   поклади поруч, щоб посилання `references/…` з нього вели на файли.
 
 ### Claude (застосунок і claude.ai)
 
@@ -154,7 +155,8 @@ URL `https://api.predok.ai/mcp`. Покрокова інструкція —
    ```
 
 2. Підключи [`skills/predok/SKILL.md`](skills/predok/SKILL.md) як
-   скіл, правило або системну інструкцію, якщо харнес таке підтримує.
+   скіл, правило або системну інструкцію, якщо харнес таке підтримує, разом
+   із текою `skills/predok/references/` (методичка) поруч.
 
 ## Вхід до Предка
 
@@ -195,7 +197,8 @@ gemini-extension.json  маніфест розширення Gemini CLI
 plugin.json, mcp.json  маніфест плагіна Codex (Agent Plugins)
 .agents/plugins/
   marketplace.json   маркетплейс для codex plugin marketplace add
-skills/predok/SKILL.md  скіл (лише інструкція, як читати методичку з сайту)
+skills/predok/SKILL.md  скіл: як працювати
+skills/predok/references/  методичка (англійська база знань predok.ai); генерується, руками не правити
 skills/predok/assets/AGENTS.md  шаблон інструкцій для теки дослідника (скіл пропонує його в новому проєкті)
 skills/predok/scripts/fan-chart/  скрипти віялової діаграми достовірності (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  скрипт, що показує фрагмент скана за цитуванням (Node: `region.mjs`)
