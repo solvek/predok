@@ -86,8 +86,8 @@ chart"; fetch it before the first chart.
 - **When to offer it.** Once the tree has three or more generations with
   confidence levels set, and before the summary of a stage of work, offer the
   user the chart. Keep one file per root person, named after it
-  (`reports/confidence-<root id without "person-">.html`, which `render.mjs`
-  uses by default), and overwrite it each time; do not make dated copies:
+  (`reports/confidence-<root id without "person-">.html`), and overwrite it
+  each time; do not make dated copies:
   earlier states stay in version history. The page has two views, a fan and a
   square (generations in columns), which reads better from the fifth
   generation on and for long names.
