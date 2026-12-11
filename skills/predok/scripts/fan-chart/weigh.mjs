@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Weigh two competing genealogical hypotheses: an ACH matrix plus Bayesian odds with a sensitivity range.
-// Needs the `yaml` package: run `npm install yaml` in the research folder.
+// Needs the `yaml` package: run `npm install yaml@2.9.1` in the research folder.
 //
 //   node weigh.mjs hypotheses/<name>.yaml   ->  writes hypotheses/<name>.report.md   [--lang uk|en]
 //
@@ -27,7 +27,7 @@ async function loadYaml() {
     try {
       return createRequire(join(process.cwd(), "noop.js"))("yaml");
     } catch {
-      throw new Error("The `yaml` package is missing: run `npm install yaml` in the research folder and repeat the command.");
+      throw new Error("The `yaml` package is missing: run `npm install yaml@2.9.1` in the research folder and repeat the command.");
     }
   }
 }

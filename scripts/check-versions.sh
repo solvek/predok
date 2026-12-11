@@ -6,7 +6,6 @@ node -e '
 const fs = require("fs");
 const files = { "plugin.json": (j) => j.version, "gemini-extension.json": (j) => j.version,
   ".claude-plugin/plugin.json": (j) => j.version,
-  "claude-directory/.claude-plugin/plugin.json": (j) => j.version,
   ".antigravity-plugin/plugin.json": (j) => j.version,
   ".claude-plugin/marketplace.json": (j) => j.plugins.map((p) => p.version).join(",") };
 const seen = {};

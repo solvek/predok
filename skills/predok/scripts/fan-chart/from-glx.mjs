@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Chart data from a GLX archive (the format of the `glx` program, see the wiki page tools/glx).
-// Needs the `yaml` package: run `npm install yaml` in the research folder (see SKILL.md).
+// Needs the `yaml` package: run `npm install yaml@2.9.1` in the research folder (see SKILL.md).
 //
 //   node from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk|en] [--out data.json]
 //
@@ -43,7 +43,7 @@ async function loadYaml() {
     try {
       return createRequire(join(process.cwd(), "noop.js"))("yaml");
     } catch {
-      throw new Error("The `yaml` package is missing: run `npm install yaml` in the research folder and repeat the command.");
+      throw new Error("The `yaml` package is missing: run `npm install yaml@2.9.1` in the research folder and repeat the command.");
     }
   }
 }
