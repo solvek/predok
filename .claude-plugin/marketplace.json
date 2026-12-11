@@ -1,18 +1,24 @@
 {
   "name": "predok",
   "owner": {
-    "name": "predok.ai",
+    "name": "Predok",
+    "email": "support@predok.ai",
     "url": "https://predok.ai"
   },
   "metadata": {
-    "description": "Плагіни predok.ai для ШІ-агентів: дослідження родоводу в Україні."
+    "description": "Predok plugins for AI agents: genealogy research in Ukraine."
   },
   "plugins": [
     {
       "name": "predok-plugin",
+      "displayName": "Predok",
       "source": "./",
-      "description": "Методичка пошуку предків в Україні (скіл predok) і MCP-сервер predok.ai.",
-      "version": "0.5.1",
+      "description": "Genealogy research in Ukraine with Predok (predok.ai): the research method as a skill and the Predok MCP server with people, parishes, places and archival files with call numbers and scans, each fact tied to its source.",
+      "version": "0.6.0",
+      "author": {
+        "name": "Predok",
+        "url": "https://predok.ai"
+      },
       "category": "research",
       "homepage": "https://predok.ai"
     }

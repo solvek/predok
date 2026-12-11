@@ -11,7 +11,7 @@ przodków żyjących na terenie dzisiejszej Ukrainy i regionów sąsiednich.
 | Komponent | Do czego służy |
 |-----------|----------------|
 | **Skill `predok`** | Metodyka badań genealogicznych. Skill nie przechowuje tekstu metodyki — za każdym razem czyta aktualną wersję z bazy wiedzy predok.ai ([angielska](https://predok.ai/en/w/), [ukraińska](https://predok.ai/uk/w/)). Agent odpowiada po polsku. |
-| **Serwer MCP `predok`** | Serwer `https://api.predok.ai/mcp`, instalowany razem z pluginem, daje agentowi dostęp do bazy Predok: osoby, zdarzenia, miejscowości, nazwiska, źródła archiwalne z sygnaturami i skanami. Agent korzysta z niego w pierwszej kolejności. |
+| **Serwer MCP `predok`** | Serwer `https://api.predok.ai/mcp`, instalowany razem z pluginem, daje agentowi dostęp do bazy Predok: osoby, zdarzenia, miejscowości, nazwiska, źródła archiwalne z sygnaturami i skanami. Agent szuka w niej zapisów. |
 
 ## Instalacja
 

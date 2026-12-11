@@ -1,8 +1,7 @@
 {
   "name": "predok-plugin",
-  "version": "0.5.1",
-  "description": "Дослідження родоводу з predok.ai: методичка пошуку предків в Україні і MCP-сервер predok.ai.",
-  "contextFileName": "skills/predok/SKILL.md",
+  "version": "0.6.0",
+  "description": "Genealogy research in Ukraine with Predok (predok.ai): the research method as a skill and the Predok MCP server with people, parishes, places and archival files with call numbers and scans, each fact tied to its source.",
   "mcpServers": {
     "predok": {
       "httpUrl": "https://api.predok.ai/mcp"

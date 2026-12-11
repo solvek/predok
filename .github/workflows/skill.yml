@@ -19,6 +19,7 @@ on:
       - "plugin.json"
       - "gemini-extension.json"
       - ".claude-plugin/**"
+      - ".antigravity-plugin/**"
       - "scripts/build-skill-zip.sh"
       - "scripts/check-versions.sh"
       - ".github/workflows/skill.yml"

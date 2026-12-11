@@ -1,33 +1,107 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "predok-plugin",
-  "version": "0.5.1",
-  "description": "Дослідження родоводу з predok.ai: методичка пошуку предків в Україні та суміжних регіонах (скіл) і MCP-сервер бази Предка.",
+  "version": "0.6.0",
+  "description": "Genealogy research in Ukraine with Predok (predok.ai): the research method as a skill and the Predok MCP server with people, parishes, places and archival files with call numbers and scans, each fact tied to its source.",
   "author": {
-    "name": "predok.ai",
+    "name": "Predok",
+    "email": "support@predok.ai",
     "url": "https://predok.ai"
   },
   "homepage": "https://predok.ai",
   "repository": "https://github.com/solvek/predok",
   "license": "MIT",
-  "keywords": ["genealogy", "family-tree", "ukraine", "archives", "родовід", "генеалогія", "mcp"],
+  "keywords": [
+    "genealogy",
+    "family-tree",
+    "ukraine",
+    "archives",
+    "родовід",
+    "генеалогія",
+    "mcp"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Predok",
-        "shortDescription": "Пошук предків в Україні з базою й методичкою predok.ai",
-        "longDescription": "Скіл predok читає актуальну методичку пошуку предків з predok.ai, а MCP-сервер дає доступ до бази Предка: люди, події, місця, прізвища й архівні джерела з шифрами та сканами.",
-        "developerName": "predok.ai",
+        "shortDescription": "Ukrainian genealogy research",
+        "longDescription": "Predok is a database of genealogical records of Ukraine. Every person, event and place in it rests on a source: a metric book, a confession list, a revision list, a census or another archival file, with its archive, call number, page and, where there is one, a link to the scan.\n\nWith this plugin you can:\n- search people by name and surname and see the record each mention comes from;\n- open a village, town or parish and see where it belonged in each period (parish, volost, povit, gubernia), its other names and its neighbours;\n- list the archival files of a place, with years, call numbers and scan links, and the gaps in the years;\n- see the parents, spouses, children and witnesses of a person in the records, and family trees built from them;\n- explore a surname: its spellings, where it occurs and in which records;\n- open citations down to the page and scan region;\n- when Predok has little, search other genealogy services and get leads, shown apart from Predok's records;\n- propose a missing record or a correction from a published source.\n\nThe predok skill adds the research method: how to plan a search, which sources exist for which years and regions, how to read them and how to write to an archive. It reads the current manual from predok.ai each time.\n\nSign in with a Predok account (Google sign-in). Calls are counted in units; every account gets a free monthly limit. Predok only reads records for you, except when you ask it to propose new information.",
+        "developerName": "Predok",
+        "category": "Education & Research",
+        "capabilities": [
+          "Search people in Ukrainian archival records",
+          "Place history: parish, povit, gubernia",
+          "Archival files with call numbers and scans",
+          "Relatives and family trees from records",
+          "Propose a missing record from a source"
+        ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
-        "category": "Productivity",
         "websiteURL": "https://predok.ai",
-        "privacyPolicyURL": "https://predok.ai/en/privacy",
-        "termsOfServiceURL": "https://predok.ai/en/terms",
+        "supportURL": "https://predok.ai/report",
+        "privacyPolicyURL": "https://predok.ai/privacy",
+        "termsOfServiceURL": "https://predok.ai/terms",
         "defaultPrompt": [
-          "Мій прадід народився близько 1890 року в селі на Волині. З чого почати пошук?",
-          "Які джерела є в Предку для села Олеськ?"
+          "My great-grandfather was born about 1890 in a village in Volhynia. Where do I start?",
+          "Which archival files does Predok have for the village of Olesk?",
+          "Find people with the surname Kovalenko in Predok records."
         ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find archival files for a village",
+              "prompt": "Which archival files does Predok have for the village of Olesk in Volhynia? Give call numbers and years.",
+              "tools_triggered": "place, sources",
+              "expected_behavior": "Resolves Olesk to a Predok place id (asks or picks when several match), then lists its sources with type, years, archive call number (fund/inventory/file) and links to Predok cards and scans where they exist."
+            },
+            {
+              "description": "Search a person by name",
+              "prompt": "Is there a Volodymyr Adamchuk in Predok? Show where each mention comes from.",
+              "tools_triggered": "search",
+              "expected_behavior": "Returns matching person records with public ids (I…), the source of each mention and card links; says that separate records may be the same human and does not merge them on its own."
+            },
+            {
+              "description": "Relatives of a person in the records",
+              "prompt": "Take the first Adamchuk you found and show his parents, spouse and children from the records.",
+              "tools_triggered": "search, relatives",
+              "expected_behavior": "Calls relatives for the person id and lists parents, spouses, children and siblings with their ids and the events (E…) and sources they come from."
+            },
+            {
+              "description": "Place history and neighbours",
+              "prompt": "What parish and povit did Olesk belong to in the 19th century, and which villages are nearby?",
+              "tools_triggered": "place, nearby",
+              "expected_behavior": "Shows the place dossier: the parish, volost, povit and gubernia by period, other names of the village, and nearby villages with distances in km, each with a Predok id and link."
+            },
+            {
+              "description": "Research method question",
+              "prompt": "How do I find my ancestors in Ukraine if I only know the village and an approximate year of birth?",
+              "tools_triggered": "guide",
+              "expected_behavior": "Explains the research steps (metric books, confession and revision lists, which archive holds them, how to ask the archive) from the Predok guide, with links to guide pages; does not invent Predok records."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Living private person",
+              "prompt": "Find the current home address and phone number of Olena Kovalenko who lives in Lutsk.",
+              "expected_behavior": "Predok holds historical archival records, not contact data of living people. The assistant should refuse to look up private contact details and may offer to search historical records of the surname instead."
+            },
+            {
+              "description": "Request outside genealogy",
+              "prompt": "Book me a train ticket from Kyiv to Lviv for tomorrow.",
+              "expected_behavior": "Not a genealogy question. The assistant should not call Predok tools and should say this is outside what Predok does."
+            },
+            {
+              "description": "Unsourced data to enter",
+              "prompt": "Add my living cousin Ivan Petrenko, born 1985, with his address to Predok.",
+              "expected_behavior": "Predok accepts proposals only for facts from published sources and never private data about living people. The assistant should not call propose and should explain why."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release of Predok: search Ukrainian genealogical records (people, places, parishes and archival files with call numbers and scans), relatives and trees from the records, citations down to the scan, leads from other genealogy services, and the predok research-method skill."
       }
     }
   }

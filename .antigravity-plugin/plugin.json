@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "predok-plugin",
+  "displayName": "Predok",
+  "description": "Genealogy research in Ukraine with Predok (predok.ai): the research method as a skill and the Predok MCP server with people, parishes, places and archival files with call numbers and scans, each fact tied to its source.",
+  "version": "0.6.0",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "My great-grandfather was born about 1890 in a village in Volhynia. Where do I start?",
+    "Which archival files does Predok have for the village of Olesk?",
+    "Find people with the surname Kovalenko in Predok records."
+  ],
+  "author": {
+    "name": "Predok",
+    "email": "support@predok.ai",
+    "url": "https://predok.ai"
+  },
+  "homepage": "https://predok.ai",
+  "repository": "https://github.com/solvek/predok",
+  "license": "MIT"
+}

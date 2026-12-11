@@ -7,7 +7,15 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "oauth"
+            "type": "oauth",
+            "authorizationUrl": "https://predok.ai/oauth/authorize",
+            "tokenUrl": "https://predok.ai/oauth/token",
+            "registrationUrl": "https://predok.ai/oauth/register",
+            "resource": "https://api.predok.ai/mcp",
+            "defaultScopes": [],
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }

@@ -11,7 +11,7 @@ who lived in what is now Ukraine and neighbouring regions.
 | Component | What it does |
 |-----------|--------------|
 | **Skill `predok`** | Genealogy research methodology. The skill does not store the methodology text; it always reads the current version from the predok.ai knowledge base ([English](https://predok.ai/en/w/), [Ukrainian](https://predok.ai/uk/w/)). |
-| **MCP server `predok`** | The `https://api.predok.ai/mcp` server, installed together with the plugin, gives the agent access to the Predok database: people, events, places, surnames, archival sources with call numbers and scans. The agent queries it first. |
+| **MCP server `predok`** | The `https://api.predok.ai/mcp` server, installed together with the plugin, gives the agent access to the Predok database: people, events, places, surnames, archival sources with call numbers and scans. The agent looks for records there. |
 
 ## Installation
 

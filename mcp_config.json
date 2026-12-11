@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "predok": {
+      "serverUrl": "https://api.predok.ai/mcp"
+    }
+  }
+}

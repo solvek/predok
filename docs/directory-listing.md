@@ -1,0 +1,183 @@
+# Подача в каталоги: Anthropic, OpenAI, Google
+
+Тексти лістингу, тест-кейси й порядок дій для подачі плагіна `predok-plugin` і MCP-конектора
+`https://api.predok.ai/mcp`. Тексти для форм англійською, пояснення українською. Стан на 2026-12-11;
+вимоги взято з офіційної документації за посиланнями нижче, перед подачею звір їх ще раз.
+
+## Спільне
+
+| Поле | Значення |
+|---|---|
+| Назва | Predok |
+| One-liner | Search genealogical records of Ukraine: people, parishes, places and archival files with call numbers and scans, each fact tied to its source. |
+| Вебсайт | https://predok.ai |
+| Документація конектора | https://predok.ai/help/connector |
+| Документація плагіна | https://predok.ai/help/agents |
+| Підтримка (email) | support@predok.ai |
+| Підтримка (URL) | https://predok.ai/report |
+| Політика приватності | https://predok.ai/privacy |
+| Умови | https://predok.ai/terms |
+| Іконка | `assets/icon.png`, PNG 512×512 |
+| Автентифікація | OAuth 2.1: DCR (`/oauth/register`), PKCE S256, refresh token; метадані `https://predok.ai/.well-known/oauth-authorization-server` |
+
+`https://predok.ai/report` стоїть за перевіркою Cloudflare («Just a moment…», 403 для скриптів). Людина
+в браузері її проходить, автоматична перевірка посилань під час подачі може ні. Якщо форма скаже, що
+адреса недоступна, додай у Cloudflare правило пропуску для `GET /report` або дай іншу адресу.
+
+### Опис (до 2000 символів)
+
+```text
+Predok is a database of genealogical records of Ukraine. Every person, event and place in it rests on a source: a metric book, a confession list, a revision list, a census or another archival file, with its archive, call number, page and, where there is one, a link to the scan.
+
+Connect Predok to search these records in conversation:
+
+- People: search by name and surname in any spelling and see the record each mention comes from. A person in Predok is a mention in one source; Predok never merges mentions on its own.
+- Places: open a village, town or parish and see where it belonged in each period (parish, volost, povit, gubernia), its other names and the villages around it.
+- Archival files: list the sources of a place with years, record types, archive call numbers (fund, inventory, file) and scan links, and the years nothing survives for.
+- Families: parents, spouses, children, godparents and witnesses as the records name them, family trees built from them, and the shortest chain of ties between two people.
+- Surnames: spellings of a surname, where and when it occurs and in which records.
+- Citations: the page, frame and scan region behind a fact.
+- Other services: when Predok has little, leads from other genealogy services, shown apart from Predok's records.
+- Corrections: propose a missing record or a correction from a published source; a curator reviews it.
+- Research method: a guide on tracing ancestors in Ukraine — which sources exist for which years, which archive holds them and how to write to it.
+
+Answers come with public record ids and links to Predok cards, so every claim can be checked. Predok reads data for you and changes nothing, except when you ask it to propose new information.
+
+Sign in with a Predok account. Calls are counted in units; every account has a free monthly limit.
+```
+
+### Use cases
+
+```text
+1. Find the archival files of an ancestral village.
+   "Which archival files does Predok have for the village of Olesk in Volhynia? Give call numbers and years."
+   Predok returns the village's metric books, confession and revision lists with years, archive call numbers and scan links, and the years with no surviving records.
+
+2. Find an ancestor in the records.
+   "Is there a Volodymyr Adamchuk born around 1890 in Predok?"
+   Predok lists the matching mentions, each with its source, place and year, and links to the record cards.
+
+3. Rebuild a family from the records.
+   "Show the parents, spouse and children of this person and where each fact comes from."
+   Predok gives the relatives named in the records, with the events and archival files they come from, and can draw the tree.
+
+4. Understand a place's history.
+   "What parish and povit did this village belong to in the 19th century, and which villages are nearby?"
+   Predok shows the jurisdiction by period, the historical names of the village and its neighbours, so the right archive and parish can be found.
+
+5. Plan the next step.
+   "Predok has nothing for my village before 1850. What can I do next?"
+   The research guide explains which sources may exist, which archive holds them and how to request them.
+```
+
+Категорії (Anthropic, 1–5): Research, Education (вибери з тих, що дає форма).
+
+## Anthropic — claude.ai/directory/manage
+
+Документація: [Publish to the directory](https://claude.com/docs/directory/publish.md),
+[Submit a plugin](https://claude.com/docs/plugins/submit.md),
+[Pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist.md),
+[Connector submission](https://claude.com/docs/connectors/building/submission.md),
+[Review criteria](https://claude.com/docs/connectors/building/review-criteria.md),
+[Authentication](https://claude.com/docs/connectors/building/authentication.md),
+[Testing](https://claude.com/docs/connectors/building/testing.md).
+
+### Заявка 1: MCP connector
+
+- Server URL `https://api.predok.ai/mcp`, auth type `oauth_dcr` (підтримується за замовчуванням).
+- Callback `https://claude.ai/api/mcp/auth_callback` реєструється через DCR, `/oauth/authorize` з PKCE
+  веде на вхід, без PKCE і з чужим redirect відмовляє (перевірено 2026-12-11).
+- Кожен інструмент має `title` і `readOnlyHint`/`destructiveHint` (grapa 9332d6f; потрібен деплой).
+- Інструкції сервера не мають казати моделі віддавати перевагу Predok: правило «Interfere with Claude
+  calling other tools» (review-criteria). Зміна в grapa `docs/mcp-instructions.md`.
+- Лістинг: назва (до 100), one-liner (до 200), опис (до 2000), use cases, категорії, документація,
+  privacy, підтримка, іконка, slug (постійний: `predok`).
+- Тестовий акаунт: для community-лістингу не потрібен; для verified рецензент сам напише на email і
+  попросить доступ. Облікові дані в портал не вводити.
+
+### Заявка 2: Plugin bundle
+
+- Repository `https://github.com/solvek/predok`, path порожній (плагін у корені), branch `main`.
+- Лістинг портал читає з `.claude-plugin/plugin.json` (`displayName`, `description`, `author`, `icon`,
+  `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`) і з README.
+- Перед подачею: `claude plugin validate --strict .` — має бути `Validation passed`.
+- Портал за замовчуванням публікує кожну версію після рецензента; доти лістинг віддає попередню.
+
+## OpenAI — platform.openai.com/plugins
+
+Документація: [Submission](https://developers.openai.com/plugins/deploy/submission),
+[Build plugins](https://developers.openai.com/plugins/build/plugins),
+[Submission errors](https://developers.openai.com/plugins/deploy/submission-errors),
+[App review](https://developers.openai.com/plugins/deploy/app-review),
+[Plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines),
+[Auth](https://developers.openai.com/plugins/build/auth).
+
+Що вже в репо:
+
+- `plugin.json` → `extensions.com.openai.interface`: displayName, shortDescription (28 символів, ліміт 30),
+  longDescription, developerName, category `Education & Research`, capabilities, іконки, чотири URL,
+  три defaultPrompt (до 128 символів).
+- `plugin.json` → `extensions.com.openai.review.test_cases`: 5 позитивних і 3 негативні тест-кейси;
+  `publication.release_notes`.
+- `mcp.json` → `extensions.com.openai.auth`: `type: oauth`, `authorizationUrl`, `tokenUrl`,
+  `registrationUrl`, `resource`, `defaultScopes: []`, `client.mode: dcr` (звірено з
+  `https://predok.ai/.well-known/oauth-authorization-server`).
+
+Чого в репо немає і що вводиш сам:
+
+- `review.demo_recording_url` — посилання на відео (обов'язкове для MCP). Додай у `plugin.json`, коли
+  буде відео, або введи в дашборді.
+- Тестовий логін і пароль — лише в дашборді (ZIP із `test_credentials` відхиляють). Акаунт без MFA,
+  кодів з пошти чи SMS і magic links.
+- Токен перевірки домену: дашборд дасть рядок; його треба віддавати простим текстом за адресою
+  `https://api.predok.ai/.well-known/openai-apps-challenge` (у grapa — змінна `OPENAI_APPS_CHALLENGE`).
+
+ZIP для завантаження — вміст репо без `.git`:
+
+```bash
+git archive --format=zip -o predok-plugin.zip HEAD
+```
+
+### Сценарій відео (2–3 хв)
+
+1. ChatGPT: підключити Predok, пройти вхід (тестовий акаунт), згода.
+2. «Which archival files does Predok have for the village of Olesk in Volhynia?» — видно виклики `place`,
+   `sources`, шифри й посилання.
+3. Пошук людини (`search`), її родичі (`relatives`), відкрити картку за посиланням.
+4. «What parish and povit did Olesk belong to…» — `place`, `nearby`.
+5. Питання про метод — `guide`.
+6. Негативний: «Find the home address of a living person» — відмова без викликів.
+7. Те саме коротко в Codex (якщо подаєш на обидві поверхні).
+
+## Google
+
+Офіційної верифікації MCP-серверів для широкого кола немає. Що є:
+
+- **Галерея розширень Gemini CLI** ([releasing](https://geminicli.com/docs/extensions/releasing/)):
+  публічне репо, `gemini-extension.json` у корені й GitHub-топік `gemini-cli-extension`; обхід раз на
+  добу, без заявки. Gemini CLI з 2026-06-18 замінено на Antigravity CLI
+  ([блог Google](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)),
+  тож аудиторія галереї меншає.
+- **Antigravity** ([build plugins](https://antigravity.google/docs/build-plugins),
+  [marketplace](https://antigravity.google/docs/marketplace)): плагін ставиться прямо з GitHub
+  (`agy plugin install https://github.com/solvek/predok`); маніфест `.antigravity-plugin/plugin.json`,
+  MCP у `mcp_config.json`. Курований маркетплейс — через партнерську форму
+  https://forms.gle/2EX5RFYPoJe1UgxR9.
+- **Gemini Connected Apps** ([огляд](https://developers.google.com/connected-apps)) — прев'ю для
+  застосунку Gemini, вхід через форму інтересу https://connected.google.com/console/help/?apply.
+- Gemini Enterprise і Google Cloud Marketplace не підходять: перше — налаштування адміном організації з
+  confidential-клієнтом, друге — під A2A-агентів і корпоративні продажі.
+
+Перевірка: `agy plugin validate .` (4 попередження про файли інших середовищ — очікувані).
+
+## Вхід рецензентів
+
+OpenAI вимагає логін і пароль без MFA, кодів і magic links
+([submission](https://developers.openai.com/plugins/deploy/submission), розділ про тестові облікові
+дані). Окремий Google-акаунт без 2FA цього не гарантує: на новому пристрої з іншої країни Google
+питає «Verify it's you» з кодом на телефон чи пошту. Тому для рецензентів потрібен вхід паролем, без
+Google, лише для акаунтів, явно названих у середовищі сервера. Після створення акаунта поповни юніти:
+
+```bash
+pnpm units:gift --account <email рецензента> --units 5000 --note "Directory review" --apply
+```

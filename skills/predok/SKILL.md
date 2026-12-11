@@ -14,8 +14,9 @@ memory. Where the site and this file disagree, follow the site.
 1. When research starts, fetch `https://predok.ai/w/index.md`: the order of
    steps, the rules for agents and the tree of every page with a note on when
    to read it. Follow those rules.
-2. Search the Predok database through the `predok` MCP server first, before
-   your own knowledge and web search. If the server is missing or asks for
+2. Look for records in the Predok database through the `predok` MCP server:
+   each find there comes with its source. Keep what you know or find on the
+   web apart from Predok's records. If the server is missing or asks for
    sign-in, see "MCP server" below.
 3. Read only the pages the current step needs, at the `.md` addresses from the
    tree, and fetch them again at each new step. Never guess an address.
