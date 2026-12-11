@@ -12,7 +12,7 @@
 //
 // What it does:
 //  - picks the regions of `--of` (and `--cite`); without `--of` takes all, at most --max (never a batch);
-//  - tries to download image.url (20 s, 25 MB, must be an image; never logs in, sends no cookies; only http(s),
+//  - tries to download image.url (20 s, 25 MB, must be an image; a plain request with no credentials; only http(s),
 //    never this computer or the local network, up to 5 redirects each checked the same way);
 //    on success checks md5 (only when the server gave one) and the real size, and embeds the image,
 //    so the page is one self-contained file; on failure the page links the image by address instead
@@ -161,7 +161,7 @@ async function load(url) {
     const buf = Buffer.from(await r.arrayBuffer());
     if (buf.length > 25e6) return Object.assign(res, { why: 'too large' });
     const info = imageInfo(buf);
-    if (!info) return Object.assign(res, { why: 'not an image (a sign-in page?)' });
+    if (!info) return Object.assign(res, { why: 'not an image' });
     Object.assign(res, { ok: true, buf, info, md5: crypto.createHash('md5').update(buf).digest('hex') });
   } catch (e) { res.why = String(e.message || e); }
   return res;
