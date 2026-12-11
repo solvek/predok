@@ -27,9 +27,7 @@ was found, what to do next.
    in `references/`: `references/index.md` is its root, with the order of
    steps, routes by situation and the tree of every page with a note on what
    each covers. Read only the pages the question needs, following the relative
-   links between them; never guess a file name. The `guide` tool of the
-   `predok` server searches the same manual when searching is quicker than
-   the tree.
+   links between them; never guess a file name.
 4. **Offer tools when they fit**, never demand them: a browser for sites that
    need the user's sign-in (FamilySearch, MyHeritage), a local research folder
    when the research spans several sessions (see below).
@@ -278,7 +276,8 @@ events and ties read from the scans, with doubts marked. A bank can be sent to
 Predok, where its people become searchable records, each resting on its source.
 It helps when a line stops at a file that Predok does not index yet.
 
-- **Install.** The user installs it as a plugin of its own (Claude Code:
+- **Install.** The user installs it themselves, as a plugin of its own; do
+  not install it for them (Claude Code:
   `/plugin marketplace add solvek/imennyk`, then
   `/plugin install imennyk@imennyk`; other environments:
   `https://github.com/solvek/imennyk`). It needs Node.js 24. Do not run the
