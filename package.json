@@ -1,0 +1,35 @@
+{
+  "name": "opencode-predok",
+  "version": "0.7.3",
+  "description": "Predok (predok.ai) for OpenCode: the Predok MCP server and the genealogy research skill for Ukraine.",
+  "type": "module",
+  "exports": {
+    ".": "./opencode/plugin.ts"
+  },
+  "files": [
+    "opencode/plugin.ts",
+    "skills"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "genealogy",
+    "ukraine",
+    "mcp"
+  ],
+  "homepage": "https://predok.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solvek/predok.git"
+  },
+  "license": "MIT",
+  "author": "Predok <support@predok.ai> (https://predok.ai)",
+  "scripts": {
+    "typecheck": "tsc -p opencode"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.5.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

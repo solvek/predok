@@ -92,6 +92,27 @@ enabled = true
 
 ### OpenCode
 
+W OpenCode V2 repozytorium jest też wtyczką: serwer i skill instaluje się
+jednym poleceniem.
+
+```bash
+opencode plugin add github:solvek/predok
+```
+
+Albo ręcznie w `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["github:solvek/predok"]
+}
+```
+
+Jeśli serwer `predok` lub skill `predok` masz już skonfigurowane ręcznie,
+wtyczka ich nie zmienia.
+
+Bez wtyczki (oraz w OpenCode V1):
+
 1. Serwer MCP — polecenie w folderze projektu (zapis do konfiguracji projektu)
    lub z `--global` (wszystkie projekty):
 

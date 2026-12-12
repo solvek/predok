@@ -91,6 +91,27 @@ enabled = true
 
 ### OpenCode
 
+Для OpenCode V2 репозиторій — це також плагін: сервер і скіл ставляться
+однією командою.
+
+```bash
+opencode plugin add github:solvek/predok
+```
+
+Або вручну в `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["github:solvek/predok"]
+}
+```
+
+Якщо сервер `predok` чи скіл `predok` у тебе вже налаштовані вручну, плагін
+їх не чіпає.
+
+Без плагіна (і в OpenCode V1):
+
 1. MCP-сервер — команда в теці проєкту (запис у конфіг проєкту) або з
    `--global` (для всіх проєктів):
 

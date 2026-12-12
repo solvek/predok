@@ -4,7 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 node -e '
 const fs = require("fs");
-const files = { "plugin.json": (j) => j.version, "gemini-extension.json": (j) => j.version,
+const files = { "plugin.json": (j) => j.version, "package.json": (j) => j.version, "gemini-extension.json": (j) => j.version,
   ".claude-plugin/plugin.json": (j) => j.version,
   ".antigravity-plugin/plugin.json": (j) => j.version,
   ".claude-plugin/marketplace.json": (j) => j.plugins.map((p) => p.version).join(",") };

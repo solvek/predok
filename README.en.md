@@ -91,6 +91,27 @@ enabled = true
 
 ### OpenCode
 
+For OpenCode V2 the repository is also a plugin: the server and the skill are
+installed with one command.
+
+```bash
+opencode plugin add github:solvek/predok
+```
+
+Or by hand in `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["github:solvek/predok"]
+}
+```
+
+If you already set up a `predok` server or a `predok` skill by hand, the
+plugin leaves them as they are.
+
+Without the plugin (and in OpenCode V1):
+
 1. MCP server — run the command in the project folder (writes to the project
    config) or with `--global` (all projects):
 
