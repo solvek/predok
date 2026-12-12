@@ -4,6 +4,11 @@ description: "When to read: you need the composition of a family with ages in a 
 lang: en
 url: https://predok.ai/en/w/sources/confession-lists
 updated: 2026-11-23
+regions: [volyn, center-south]
+confessions: [orthodox, roman-catholic]
+records: [confession-lists]
+period: 1722-1917
+see: [metric-books.md, revision-lists.md, ../principles/identity.md, ../areas/volodymyr-povit.md]
 ---
 
 # Confession lists
@@ -74,3 +79,18 @@ A hypothetical example. If a person is 30 in a list of 1850, in the revision of 
 - Give an age from a confession list as "about"; a birth year is "probable" until there is a metric record.
 - Do not claim that confession lists exist for a Greek Catholic parish: not confirmed.
 - The absence of a person from a list is not proof they were not in the parish; record the gap in the [research log](../principles/research-log.md).
+
+## Linked from
+
+- [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [Namesakes and identifying persons](../principles/identity.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](../regions/bessarabia.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Volyn and Western Polissia: sources and archives](../regions/volyn.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Censuses and lists of residents](censuses.md)
+- [Clergy returns: the clergy and the parish](clergy-registers.md)
+- [Metric books](metric-books.md)
+- [Military records: conscription, service, losses, captivity](military.md)
+- [Revision lists](revision-lists.md)

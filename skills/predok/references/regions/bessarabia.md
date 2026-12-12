@@ -4,6 +4,10 @@ description: "When to read: ancestors from the Khotyn, Akkerman or Izmail lands 
 lang: en
 url: https://predok.ai/en/w/regions/bessarabia
 updated: 2026-11-23
+regions: [bessarabia]
+confessions: [orthodox, protestant, jewish]
+records: [metric-books, confession-lists, civil-registration]
+see: [bukovyna.md, ../countries/index.md]
 ---
 
 # Bessarabia and Budjak
@@ -75,3 +79,9 @@ Whether revision lists of Bessarabia are in fond 134 of the National Archives of
 - Do not name shelfmarks: take them only from the DAOO catalogue or ANA inventories opened in the session.
 - Do not claim that a book exists or is missing before you have seen the inventory; ask the archive whether a scan exists.
 - FamilySearch pages and DAOO sites may fail to open; do not present an error as the absence of a book.
+
+## Linked from
+
+- [Regional overviews: where to start in each land](index.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](bukovyna.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](center-south.md)

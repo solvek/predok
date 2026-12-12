@@ -4,6 +4,7 @@ description: "When you have a list of autosomal DNA matches: how to read cM and 
 lang: en
 url: https://predok.ai/en/w/genetics/matches
 updated: 2026-11-23
+see: [index.md, ../principles/hypotheses.md]
 ---
 
 # DNA matches and segments
@@ -82,3 +83,7 @@ If two people match genetically but the documentary lines to the common ancestor
 - Do not invent cM, segments or other people's matches; take numbers only from the user's data.
 - Do not mix platforms; say where the match comes from. Do not ask for names of living people without consent.
 - A request "confirm a family link with DNA" is a question about documents, not cM: offer step 5.
+
+## Linked from
+
+- [Genetic genealogy](index.md)

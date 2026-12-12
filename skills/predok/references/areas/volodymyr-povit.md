@@ -4,6 +4,12 @@ description: "A guide to finding ancestors in Volodymyr povit of Volhynia govern
 lang: en
 url: https://predok.ai/en/w/areas/volodymyr-povit
 updated: 2026-11-11
+regions: [volyn]
+confessions: [orthodox, roman-catholic]
+records: [metric-books, confession-lists, revision-lists]
+period: 1795-1939
+places: [P103398]
+see: [../regions/volyn.md, ../sources/confession-lists.md, ../sources/revision-lists.md]
 ---
 
 # Volodymyr povit
@@ -48,3 +54,11 @@ How to read these sources: [metric books](../sources/metric-books.md), [confessi
 ## How Predok helps
 
 The povit is the most complete locality of [Predok](../predok.md): volosts, more than 400 settlements, parishes with their attached villages ([card of the povit](https://predok.ai/e/P103398)), the files from the guides above with scan numbers and links. Ask: "Which confession lists exist for the village of Khvorostiv and where are the scans?" or "Which parish did the village of Olesk belong to in 1880?"
+
+## Linked from
+
+- [Genealogical areas: guides to particular localities](index.md)
+- [Volyn and Western Polissia: sources and archives](../regions/volyn.md)
+- [Clergy returns: the clergy and the parish](../sources/clergy-registers.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Revision lists](../sources/revision-lists.md)

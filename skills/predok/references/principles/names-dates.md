@@ -4,6 +4,7 @@ description: "When an ancestor's given name or surname is written in different l
 lang: en
 url: https://predok.ai/en/w/principles/names-dates
 updated: 2026-11-26
+see: [identity.md, ../countries/poland.md]
 ---
 
 # Names, surnames and dates in documents
@@ -108,3 +109,22 @@ Ages in confession lists, revision lists and death records are often "by eye": a
 | A year from an age treated as exact | Write "about" |
 | "Fedir" and "Teodor" in two records taken for different people | Reduce the Latin, church and folk forms to one name |
 | A name from an index that does not agree with the other records of the family, taken on trust | Check the scan: Demetrius and Damianus, Parasceva and Pelagia look alike in cursive |
+
+## Linked from
+
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [The method of genealogical research](index.md)
+- [Example: an ancestor's parents from Predok data](case-parents.md)
+- [Namesakes and identifying persons](identity.md)
+- [The Genealogical Proof Standard (GPS)](proof-standard/index.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](../regions/bessarabia.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](../regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](../sources/index.md)
+- [Censuses and lists of residents](../sources/censuses.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Military records: conscription, service, losses, captivity](../sources/military.md)
+- [Periodicals, schematisms, address books](../sources/periodicals-schematisms.md)
+- [Revision lists](../sources/revision-lists.md)

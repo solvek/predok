@@ -4,6 +4,7 @@ description: "What to install so that an AI agent can lead the research with you
 lang: en
 url: https://predok.ai/en/w/tools
 updated: 2026-11-23
+see: [glx.md, git.md, chrome.md, ../reading-scans.md]
 ---
 
 # Researcher's tools
@@ -32,3 +33,9 @@ For a simple question the [Predok chat](https://predok.ai/en/help/chat) is enoug
 - Offer a tool when it solves a specific problem of the user, and explain in one sentence why. Do not insist: one can work without them.
 - Before installing a program, ask for permission and show the commands. Install nothing without consent.
 - If the user is not technical, offer the simplest option (a spreadsheet instead of GLX, GitHub Desktop instead of the command line).
+
+## Linked from
+
+- [How Predok helps](../predok.md)
+- [How to read handwritten scans with AI](../reading-scans.md)
+- [The Chrome browser for an AI agent](chrome.md)

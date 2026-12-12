@@ -4,6 +4,7 @@ description: "How an archival call number is built (fond, inventory, file, folio
 lang: en
 url: https://predok.ai/en/w/archives
 updated: 2026-11-23
+see: [find-case.md, metric-catalogs.md]
 ---
 
 # Archives and call numbers
@@ -68,3 +69,22 @@ DRAGS books and metric books are transferred to a state archive 75 years after t
 - For online scans take a screenshot captioned "name + call number" and keep the direct link.
 - View the whole file, not only the needed folio: records of neighbouring villages and marginal notes.
 - Do not lose the date of viewing: archive sites change.
+
+## Linked from
+
+- [Finding files for a village, parish or church](find-case.md)
+- [Catalogues of metric books of state archives](metric-catalogs.md)
+- [Genealogy of other countries for Ukrainian families](../countries/index.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [How Predok helps](../predok.md)
+- [The method of genealogical research](../principles/index.md)
+- [The Genealogical Proof Standard (GPS)](../principles/proof-standard/index.md)
+- [Regional overviews: where to start in each land](../regions/index.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Volyn and Western Polissia: sources and archives](../regions/volyn.md)
+- [Sources for tracing ancestors in Ukraine](../sources/index.md)
+- [Censuses and lists of residents](../sources/censuses.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Metric books](../sources/metric-books.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](../sources/other-documents.md)

@@ -4,6 +4,11 @@ description: "When to read: an ancestor was a priest, deacon or cantor, or you n
 lang: en
 url: https://predok.ai/en/w/sources/clergy-registers
 updated: 2026-11-23
+regions: [volyn, center-south]
+confessions: [orthodox]
+records: [clergy-registers]
+period: 1769-1917
+see: [periodicals-schematisms.md, metric-books.md]
 ---
 
 # Clergy returns
@@ -88,3 +93,8 @@ Hypothetical: in a metric record of the 1840s the priest is named only by his fi
 - A scan from Commons is a copy of an archive file with the call number in its name: give the call number (archive, fonds, inventory, file) and the year. Do not invent call numbers.
 - Clergy returns are for Orthodox parishes of the Russian Empire; for Galicia and Transcarpathia point to shematyzms instead of looking for returns.
 - Do not promise that returns for the year you need survive or are digitised: check the archive catalogue and Commons.
+
+## Linked from
+
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Periodicals, schematisms, address books](periodicals-schematisms.md)

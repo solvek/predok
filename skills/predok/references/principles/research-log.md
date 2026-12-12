@@ -4,6 +4,7 @@ description: "How to record every search, both found and empty, so as not to rep
 lang: en
 url: https://predok.ai/en/w/principles/research-log
 updated: 2026-11-26
+see: [strategies.md, ../tools/glx.md]
 ---
 
 # Research log and negative results
@@ -78,3 +79,26 @@ After each log entry answer: what changed in what is known, and where to search 
 - Write "not found" only with its limits: resource, query, years, place. An error, sign-in, captcha, timeout, truncated result is "unavailable" or "partial".
 - Before proposing a search, check the log and notes: perhaps it has already been done.
 - If the user keeps the research in files, offer [GLX](../tools/glx.md) or a table in [git](../tools/git.md); there the log will outlive the end of the conversation.
+
+## Linked from
+
+- [Archives and call numbers](../archives/index.md)
+- [Finding files for a village, parish or church](../archives/find-case.md)
+- [DNA matches and segments](../genetics/matches.md)
+- [Gathering basic information. Interviewing relatives](../interviews.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [The method of genealogical research](index.md)
+- [Example: namesakes in one parish from Predok data](case-namesakes.md)
+- [Example: an ancestor's parents from Predok data](case-parents.md)
+- [Evaluating evidence and confidence levels](evidence.md)
+- [Hypotheses and conflicting sources](hypotheses.md)
+- [Names, surnames and dates in documents](names-dates.md)
+- [The Genealogical Proof Standard (GPS)](proof-standard/index.md)
+- [Search strategies by situation](strategies.md)
+- [How to read handwritten scans with AI](../reading-scans.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Revision lists](../sources/revision-lists.md)
+- [The Chrome browser for an AI agent](../tools/chrome.md)
+- [GLX: a family archive in files](../tools/glx.md)

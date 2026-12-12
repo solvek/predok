@@ -4,6 +4,10 @@ description: "An overview for tracing ancestors in Galicia: Austria and Poland, 
 lang: en
 url: https://predok.ai/en/w/regions/galicia
 updated: 2026-11-11
+regions: [galicia]
+confessions: [greek-catholic, roman-catholic]
+records: [metric-books, property-court]
+see: [../areas/kamianka-voloska.md, ../countries/poland.md, ../sources/property-court.md, ../archives/metric-catalogs.md]
 ---
 
 # Galicia
@@ -43,3 +47,14 @@ Villages that after 1944–1947 ended up in Poland have books in Polish archives
 ## How Predok helps
 
 [Predok](../predok.md) shows which parish a village belonged to in the needed year and which files exist for it: "Which sources exist for the village of …? Are there scans?" An example of a detailed guide is [Kamianka Voloska](../areas/kamianka-voloska.md).
+
+## Linked from
+
+- [Genealogical areas: guides to particular localities](../areas/index.md)
+- [Kamianka Voloska: parishes, metric books, archives](../areas/kamianka-voloska.md)
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Regional overviews: where to start in each land](index.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](bukovyna.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](zakarpattia.md)
+- [Property, court and notarial records](../sources/property-court.md)

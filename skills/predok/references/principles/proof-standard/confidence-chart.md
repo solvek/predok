@@ -4,6 +4,7 @@ description: "How to see on one chart which branches of a family tree are proved
 lang: en
 url: https://predok.ai/en/w/principles/proof-standard/confidence-chart
 updated: 2026-12-11
+see: [../evidence.md, index.md]
 ---
 
 # Confidence fan chart
@@ -59,3 +60,9 @@ Ready scripts (Node) are in the [plugin for agents](https://github.com/solvek/pr
 - The square was tried on five to six columns; from the seventh generation on it is tall, and the page has to be scrolled.
 - The palette was not checked against a colour-blindness simulation: telling the levels apart rests only on the lightness changing in one direction.
 - Tried on one tree (Galician metric books, up to seven generations) and two forks of two candidates each.
+
+## Linked from
+
+- [Hypotheses and conflicting sources](../hypotheses.md)
+- [The Genealogical Proof Standard (GPS)](index.md)
+- [GLX: a family archive in files](../../tools/glx.md)

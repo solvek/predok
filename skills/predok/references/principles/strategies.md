@@ -4,6 +4,7 @@ description: "Search routes for typical situations: only a name is known, only a
 lang: en
 url: https://predok.ai/en/w/principles/strategies
 updated: 2026-11-26
+see: [../places.md, identity.md, ../online/people-search.md]
 ---
 
 # Search strategies by situation
@@ -126,3 +127,9 @@ See [Hypotheses and conflicting sources](hypotheses.md#when-sources-conflict): w
 - If one fact (village, year, religion) is missing to choose a route, ask exactly that.
 - If the user does not know the religion, do not guess it: suggest checking all the religions of the village and mark the conclusion with a confidence level. For a renamed village collect all the names, and for a military unit determine the army first.
 - Close each step of a route with an entry in the [research log](research-log.md) and a move to the next one; do not jump to a conclusion.
+
+## Linked from
+
+- [The method of genealogical research](index.md)
+- [Research log and negative results](research-log.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](../sources/other-documents.md)

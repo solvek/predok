@@ -4,6 +4,10 @@ description: "When to read: your ancestors lived on the Right Bank, Left Bank or
 lang: en
 url: https://predok.ai/en/w/sources/revision-lists
 updated: 2026-11-23
+regions: [volyn, center-south]
+records: [revision-lists]
+period: 1719-1858
+see: [confession-lists.md, metric-books.md, ../principles/identity.md]
 ---
 
 # Revision lists
@@ -91,3 +95,17 @@ Hypothetical example: if in the list of 1816 (7th) Ivan is 20, in the list of 18
 - Give an age from a list as "about"; the birth year as "probable" until there is a register entry.
 - Do not claim that women are in all revisions: they are not in the 1st, 2nd and 6th; for the others check the particular list.
 - The absence of a person in a list is not proof; record the gap in the [research log](../principles/research-log.md).
+
+## Linked from
+
+- [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [Example: an ancestor's parents from Predok data](../principles/case-parents.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Volyn and Western Polissia: sources and archives](../regions/volyn.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Censuses and lists of residents](censuses.md)
+- [Clergy returns: the clergy and the parish](clergy-registers.md)
+- [Confession lists](confession-lists.md)
+- [Military records: conscription, service, losses, captivity](military.md)
+- [Property, court and notarial records](property-court.md)

@@ -4,6 +4,12 @@ description: "A real worked example: how to find the parents of a man known only
 lang: en
 url: https://predok.ai/en/w/principles/case-parents
 updated: 2026-11-23
+regions: [center-south]
+confessions: [orthodox]
+records: [metric-books]
+period: 1879-1888
+places: [P13274]
+see: [identity.md, evidence.md]
 ---
 
 # Example: an ancestor's parents
@@ -60,3 +66,7 @@ Ask: "Find the birth of Petro, son of Sozont, with the surname Babeush or Babenk
 - Keep "found in Predok" (with a link to the card), "inference" and "conjecture" apart. An index with no scan viewed does not give the level "confirmed".
 - Do not merge mentions: show a table of descriptors (patronymic, village, year, godparents) and what would refute it.
 - Say what was searched and not found (Petro's age, other Petros). Do not assume that the mother in the index is "without a name": check all the children's records and the marriage.
+
+## Linked from
+
+- [The method of genealogical research](index.md)

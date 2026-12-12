@@ -4,6 +4,7 @@ description: "The research cycle from question to conclusion and the rules that 
 lang: en
 url: https://predok.ai/en/w/principles
 updated: 2026-11-23
+see: [proof-standard/index.md, evidence.md, research-log.md, strategies.md]
 ---
 
 # Research method
@@ -76,3 +77,9 @@ The book may not have survived, the record may have been made in another parish,
 | Searching only for confirmation of your version | Also search for what could refute it — [hypotheses](hypotheses.md) |
 | Searching in one archive | The books of one area may have ended up in different archives and states — [places and borders](../places.md) |
 | Repeating the same searches | Keep a [research log](research-log.md) |
+
+## Linked from
+
+- [Example: an ancestor's parents from Predok data](case-parents.md)
+- [Search strategies by situation](strategies.md)
+- [Metric books](../sources/metric-books.md)

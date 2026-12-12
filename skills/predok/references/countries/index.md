@@ -4,6 +4,7 @@ description: "In brief, where to look for documents of Ukrainian families abroad
 lang: en
 url: https://predok.ai/en/w/countries
 updated: 2026-11-23
+see: [poland.md, emigrants.md]
 ---
 
 # Genealogy of other countries
@@ -46,3 +47,12 @@ The documents of a Ukrainian family are often abroad. There are two cases:
 - Determine the state on the date of each event separately, not by the modern address.
 - If the user says "from Russia", "from Poland", "from Austria", this determines neither the modern country nor the archive: ask for the village or at least the governorate, povit and religion.
 - Do not send requests to archives on the user's behalf and do not state access periods as legal advice: conditions change, the person checks on the archive's site.
+
+## Linked from
+
+- [Finding files for a village, parish or church](../archives/find-case.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](../regions/bessarabia.md)

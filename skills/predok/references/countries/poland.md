@@ -4,6 +4,9 @@ description: "Where in Poland to look for documents of families from Galicia, th
 lang: en
 url: https://predok.ai/en/w/countries/poland
 updated: 2026-11-23
+regions: [galicia, volyn]
+confessions: [greek-catholic, roman-catholic, jewish]
+see: [../regions/galicia.md, ../regions/volyn.md, ../principles/names-dates.md]
 ---
 
 # Poland
@@ -64,3 +67,14 @@ Under Polish law metric books are transferred to a state archive: birth records 
 - Geneteka and Lubgens forbid automated access: give the person links and search parameters, or search only in their [browser](../tools/chrome.md) with single searches at their request.
 - A Geneteka row is an index, not a record: without a scan the highest level is "probable" ([confidence levels](../principles/evidence.md#confidence-levels)).
 - Generate variants of the given name and surname in Polish and Latin as separate queries.
+
+## Linked from
+
+- [Genealogy of other countries for Ukrainian families](index.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Names, surnames and dates in documents](../principles/names-dates.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Volyn and Western Polissia: sources and archives](../regions/volyn.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](../sources/other-documents.md)

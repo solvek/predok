@@ -4,6 +4,9 @@ description: "When to read: you are looking for a record of a 20th-century birth
 lang: en
 url: https://predok.ai/en/w/sources/civil-registration
 updated: 2026-11-23
+regions: [galicia, volyn, bukovyna, zakarpattia, bessarabia]
+records: [civil-registration]
+see: [metric-books.md, ../regions/zakarpattia.md, ../countries/poland.md]
 ---
 
 # Civil registration
@@ -82,3 +85,12 @@ Hypothetical: in a confession list of the 1900s of a village in the Kyiv region 
 - Do not order extracts yourself: the application through Diia or to an archive is submitted and signed by the user. Give them the order of steps and the fields of the application.
 - Do not claim that a record "exists" or is "absent" in an archive until you have seen its scan or the archive's reply; an index is "probable".
 - Give conditions (price, term, 75 years) with the date of checking and a link to the service page.
+
+## Linked from
+
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](../regions/bessarabia.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](../regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Metric books](metric-books.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](other-documents.md)

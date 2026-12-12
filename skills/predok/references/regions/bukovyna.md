@@ -4,6 +4,10 @@ description: "Read when your ancestor lived in Bukovyna before 1940: which state
 lang: en
 url: https://predok.ai/en/w/regions/bukovyna
 updated: 2026-11-23
+regions: [bukovyna]
+confessions: [orthodox, greek-catholic, roman-catholic, jewish]
+records: [metric-books, civil-registration]
+see: [../sources/civil-registration.md, bessarabia.md]
 ---
 
 # Bukovyna
@@ -76,3 +80,10 @@ The catalogue names no people: surnames are found only in the book. There are no
 - Take call numbers only from a catalogue opened in the session; the catalogue names no people. For totals the catalogue disagrees with itself (3,228 and 3,370 units): give both.
 - Sites of the Chernivtsi archive, FamilySearch and GenWiki may not open (403, a bot check): do not present this as the absence of a book.
 - Shares of the population by language and confession are Wikipedia estimates: do not use them to prove an ancestor's origin.
+
+## Linked from
+
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Regional overviews: where to start in each land](index.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](bessarabia.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](zakarpattia.md)

@@ -4,6 +4,7 @@ description: "The five requirements after which a conclusion about a person or a
 lang: en
 url: https://predok.ai/en/w/principles/proof-standard
 updated: 2026-12-11
+see: [../evidence.md, ../hypotheses.md, confidence-chart.md]
 ---
 
 # The Genealogical Proof Standard
@@ -93,3 +94,13 @@ Conclusion: it is **confirmed** that Ivan's father was Petro Koval; citations to
 - When the tree has three or more generations with levels set, offer the [confidence fan chart](confidence-chart.md) before the summary of a stage of work; keep one file and overwrite it instead of making dated copies.
 - When several candidates have no deciding document, write each as a separate link with its own level, not only as a note on the main one: otherwise the chart cannot show both versions. Research the ancestors of the alternative candidate at least one generation up: that is where common ancestors and checkable differences are found.
 - Show the probability of a version only with its range; a percentage does not raise the level.
+
+## Linked from
+
+- [Genetic genealogy](../../genetics/index.md)
+- [The method of genealogical research](../index.md)
+- [Example: namesakes in one parish from Predok data](../case-namesakes.md)
+- [Example: an ancestor's parents from Predok data](../case-parents.md)
+- [Evaluating evidence and confidence levels](../evidence.md)
+- [Hypotheses and conflicting sources](../hypotheses.md)
+- [Confidence fan chart](confidence-chart.md)

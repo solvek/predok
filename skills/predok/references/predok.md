@@ -4,6 +4,7 @@ description: "What Predok can do — the Ukrainian genealogical database with li
 lang: en
 url: https://predok.ai/en/w/predok
 updated: 2026-12-11
+see: [online/people-search.md, archives/find-case.md, units.md]
 ---
 
 # How Predok helps
@@ -75,3 +76,48 @@ A user can propose something new or correct something existing: people, events, 
 - Narrow events by surname (`events` with `surname`) by years, kind of event, place or file (`source`); in `events` a person is the main person or a party of a tie (bride, parents, witnesses).
 - Before writing "not found", search for the person by the husband's surname and the maiden one, by the years of life and without a place: gravestones and civil registration acts are attached to other places than metric records.
 - Pass an indexing error that you or the user have checked against the scan through `propose` with a link to the scan.
+
+## Linked from
+
+- [Archives and call numbers](archives/index.md)
+- [Finding files for a village, parish or church](archives/find-case.md)
+- [Catalogues of metric books of state archives](archives/metric-catalogs.md)
+- [Kamianka Voloska: parishes, metric books, archives](areas/kamianka-voloska.md)
+- [Volodymyr povit: parishes, confession and revision lists](areas/volodymyr-povit.md)
+- [Emigrants: finding the home village](countries/emigrants.md)
+- [Polish archives and indexes for Ukrainian families](countries/poland.md)
+- [Genetic genealogy](genetics/index.md)
+- [DNA matches and segments](genetics/matches.md)
+- [Gathering basic information. Interviewing relatives](interviews.md)
+- [Online resources for tracing ancestors in Ukraine](online/index.md)
+- [FamilySearch for Ukrainian research](online/familysearch.md)
+- [OpenHeritage for researchers](online/openheritage.md)
+- [Searching for ancestors in databases](online/people-search.md)
+- [Places, settlements and border changes in Ukraine](places.md)
+- [The method of genealogical research](principles/index.md)
+- [Example: namesakes in one parish from Predok data](principles/case-namesakes.md)
+- [Example: an ancestor's parents from Predok data](principles/case-parents.md)
+- [Namesakes and identifying persons](principles/identity.md)
+- [Names, surnames and dates in documents](principles/names-dates.md)
+- [Search strategies by situation](principles/strategies.md)
+- [How to read handwritten scans with AI](reading-scans.md)
+- [Regional overviews: where to start in each land](regions/index.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](regions/bessarabia.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](regions/bukovyna.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](regions/center-south.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](regions/galicia.md)
+- [Volyn and Western Polissia: sources and archives](regions/volyn.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](sources/index.md)
+- [Censuses and lists of residents](sources/censuses.md)
+- [Civil registration: RAGS and other states](sources/civil-registration.md)
+- [Clergy returns: the clergy and the parish](sources/clergy-registers.md)
+- [Confession lists](sources/confession-lists.md)
+- [Metric books](sources/metric-books.md)
+- [Military records: conscription, service, losses, captivity](sources/military.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](sources/other-documents.md)
+- [Periodicals, schematisms, address books](sources/periodicals-schematisms.md)
+- [Property, court and notarial records](sources/property-court.md)
+- [Revision lists](sources/revision-lists.md)
+- [Tools for the family researcher](tools/index.md)
+- [Rules of units](units.md)

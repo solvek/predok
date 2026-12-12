@@ -4,6 +4,7 @@ description: "GENEALOGIX (GLX) — an open format and the glx program for keepin
 lang: en
 url: https://predok.ai/en/w/tools/glx
 updated: 2026-12-11
+see: [../principles/research-log.md, ../principles/proof-standard/confidence-chart.md]
 ---
 
 # GLX: a family archive in files
@@ -118,3 +119,11 @@ It relies on conventions that the GLX specification does not have; keep to them 
 - After changes run `glx validate` and save the changes in git in small steps: "one source examined — one commit".
 - If the person wants to see the tree — `glx serve` or `glx publish`. Before publishing, remove living people.
 - Record a tree with disputed parents so that the chart shows both versions: a separate relationship with `-alt` in the `id` and its own assertion with a level for each candidate. After changes run `from-glx.mjs` and `render.mjs`, overwriting one file.
+
+## Linked from
+
+- [Evaluating evidence and confidence levels](../principles/evidence.md)
+- [Confidence fan chart](../principles/proof-standard/confidence-chart.md)
+- [Research log and negative results](../principles/research-log.md)
+- [Tools for the family researcher](index.md)
+- [Git and GitHub to keep your research](git.md)

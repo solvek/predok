@@ -4,6 +4,7 @@ description: "How to determine the state, governorate, uyezd, parish and archive
 lang: en
 url: https://predok.ai/en/w/places
 updated: 2026-12-02
+see: [regions/index.md, online/openheritage.md, archives/find-case.md]
 ---
 
 # Places, settlements, border changes
@@ -68,3 +69,33 @@ In more detail — in the [regional overviews](regions/index.md): [Volyn](region
 ## How Predok helps
 
 Ask: "Which parish and uyezd did Oleske belong to in 1890? What does Predok have for this village?" or "Which parishes are near this village, and what sources does each have?". Predok distinguishes units of different periods: a 19th-century uyezd and a 20th-century raion are separate places, not one. Names and borders that are not in the database can be [proposed for adding](predok.md#how-to-add-information).
+
+## Linked from
+
+- [Archives and call numbers](archives/index.md)
+- [Finding files for a village, parish or church](archives/find-case.md)
+- [Genealogy of other countries for Ukrainian families](countries/index.md)
+- [Emigrants: finding the home village](countries/emigrants.md)
+- [Polish archives and indexes for Ukrainian families](countries/poland.md)
+- [Genetic genealogy](genetics/index.md)
+- [DNA matches and segments](genetics/matches.md)
+- [Gathering basic information. Interviewing relatives](interviews.md)
+- [Online resources for tracing ancestors in Ukraine](online/index.md)
+- [OpenHeritage for researchers](online/openheritage.md)
+- [Searching for ancestors in databases](online/people-search.md)
+- [The method of genealogical research](principles/index.md)
+- [Research log and negative results](principles/research-log.md)
+- [Search strategies by situation](principles/strategies.md)
+- [Regional overviews: where to start in each land](regions/index.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](regions/bukovyna.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](regions/center-south.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](regions/galicia.md)
+- [Volyn and Western Polissia: sources and archives](regions/volyn.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](sources/index.md)
+- [Censuses and lists of residents](sources/censuses.md)
+- [Civil registration: RAGS and other states](sources/civil-registration.md)
+- [Clergy returns: the clergy and the parish](sources/clergy-registers.md)
+- [Metric books](sources/metric-books.md)
+- [Periodicals, schematisms, address books](sources/periodicals-schematisms.md)
+- [Property, court and notarial records](sources/property-court.md)

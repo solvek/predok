@@ -4,6 +4,10 @@ description: "When to read: you need to find an ancestor in a census (1897, Aust
 lang: en
 url: https://predok.ai/en/w/sources/censuses
 updated: 2026-11-23
+regions: [galicia, bukovyna, zakarpattia, center-south]
+records: [censuses]
+period: 1869-1939
+see: [other-documents.md, confession-lists.md, revision-lists.md]
 ---
 
 # Censuses and lists of residents
@@ -80,3 +84,10 @@ Hypothetical: a village has no marriage record in its metric books, and an Austr
 - For the Polish censuses of 1921 and 1931, per PolishOrigins, no sheets remain: suggest other sources unless a catalogue shows otherwise.
 - References only from a catalogue or a file name; do not invent them.
 - Mark age and place of birth from censuses as "probable".
+
+## Linked from
+
+- [Search strategies by situation](../principles/strategies.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](../regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](other-documents.md)

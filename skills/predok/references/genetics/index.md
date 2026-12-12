@@ -4,6 +4,7 @@ description: "How a DNA test helps in researching the lineage of Ukrainian ances
 lang: en
 url: https://predok.ai/en/w/genetics
 updated: 2026-11-26
+see: [matches.md, ../principles/evidence.md]
 ---
 
 # Genetic genealogy
@@ -72,3 +73,12 @@ How to use DNA as evidence:
 - Do not call a match proof of kinship and do not name a common ancestor from cM or an ethnicity estimate alone: without documentary chains of both testers it is a "conjecture".
 - Do not ask for or keep the results of living people without the owner's consent; do not publish the names of matches.
 - Do not mix matches from several platforms: thresholds and segment data differ ([matches and segments](matches.md)).
+
+## Linked from
+
+- [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [DNA matches and segments](matches.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Hypotheses and conflicting sources](../principles/hypotheses.md)
+- [Search strategies by situation](../principles/strategies.md)

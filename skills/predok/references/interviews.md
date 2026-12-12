@@ -4,6 +4,7 @@ description: "What to ask and whom, which home documents to collect and how to r
 lang: en
 url: https://predok.ai/en/w/interviews
 updated: 2026-11-23
+see: [principles/research-log.md, places.md, archives/find-case.md]
 ---
 
 # Gathering basic information. Interviews
@@ -63,3 +64,14 @@ With a village and a surname, do not wait for the archive — ask [Predok](predo
 - "Which parish and uyezd did Oleske belong to in 1890? What sources and scans exist there?"
 
 The answer gives the parish, the list of surviving files with call numbers and links to scans, if any. Next — [sources](sources/index.md).
+
+## Linked from
+
+- [Emigrants: finding the home village](countries/emigrants.md)
+- [Genetic genealogy](genetics/index.md)
+- [DNA matches and segments](genetics/matches.md)
+- [The method of genealogical research](principles/index.md)
+- [Hypotheses and conflicting sources](principles/hypotheses.md)
+- [Search strategies by situation](principles/strategies.md)
+- [Military records: conscription, service, losses, captivity](sources/military.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](sources/other-documents.md)

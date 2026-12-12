@@ -4,6 +4,11 @@ description: "An overview for tracing ancestors in Volyn: the Russian Empire and
 lang: en
 url: https://predok.ai/en/w/regions/volyn
 updated: 2026-11-11
+regions: [volyn]
+confessions: [orthodox, roman-catholic]
+records: [metric-books, confession-lists, revision-lists]
+period: 1795-1939
+see: [../areas/volodymyr-povit.md, ../countries/poland.md, ../sources/revision-lists.md, ../sources/confession-lists.md]
 ---
 
 # Volyn and Western Polissia
@@ -40,3 +45,12 @@ Check fond numbers and sets of years in the catalogues: they are supplemented.
 ## How Predok helps
 
 Volyn is Predok's main region; a detailed guide is [Volodymyr povit](../areas/volodymyr-povit.md). Ask: "Which metric books and confession lists exist for the parish of Oleske?" or "Which neighbouring parishes are nearby?" ([Predok](../predok.md)).
+
+## Linked from
+
+- [Genealogical areas: guides to particular localities](../areas/index.md)
+- [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Regional overviews: where to start in each land](index.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](center-south.md)

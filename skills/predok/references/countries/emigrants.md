@@ -4,6 +4,7 @@ description: "How to trace an emigrant ancestor (USA, Canada, Brazil, Argentina,
 lang: en
 url: https://predok.ai/en/w/countries/emigrants
 updated: 2026-11-23
+see: [../sources/other-documents.md, ../online/people-search.md, ../places.md]
 ---
 
 # Emigrants: finding the home village
@@ -62,3 +63,9 @@ Questionnaires of displaced persons camps, documents of relief and resettlement 
 - Do not treat a place name in a manifest or naturalization file as established until you have found the village in a gazetteer of the time and checked alternatives with the same name.
 - "Came from Austria" or "from Russia" means a state, not a modern country; ask about the povit, religion, language.
 - Many databases of countries of arrival are paid or require sign-in (Ancestry, MyHeritage): suggest that the user search there themselves or in their [browser](../tools/chrome.md).
+
+## Linked from
+
+- [Genealogy of other countries for Ukrainian families](index.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](../sources/other-documents.md)

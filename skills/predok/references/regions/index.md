@@ -4,6 +4,7 @@ description: "Short overviews of the regions of Ukraine for a genealogist: who r
 lang: en
 url: https://predok.ai/en/w/regions
 updated: 2026-11-11
+see: [../places.md, ../areas/index.md]
 ---
 
 # Regional overviews
@@ -26,3 +27,9 @@ The region determines **which state kept the documents, which confession was in 
 - Languages of records differ: pre-reform Cyrillic, Polish, Latin, German, Hungarian, Romanian ([languages and scripts](../sources/index.md#languages-and-scripts)).
 - Village names in different states differ; search all forms.
 - Guides to particular povits and villages are in the section [genealogical areas](../areas/index.md).
+
+## Linked from
+
+- [Genealogical areas: guides to particular localities](../areas/index.md)
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](bessarabia.md)

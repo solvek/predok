@@ -4,6 +4,8 @@ description: "When to read: an ancestor may have served in an army (as a recruit
 lang: en
 url: https://predok.ai/en/w/sources/military
 updated: 2026-11-23
+records: [military]
+see: [../online/people-search.md, other-documents.md]
 ---
 
 # Military records
@@ -84,3 +86,11 @@ Hypothetical: a village metric book (Galicia) has a birth record of 1888 and no 
 - Mark year and place of birth from lists "probable".
 - Call the Russian resources (OBD, "Pamyat Naroda") Russian state resources.
 - Say nothing about Zakarpattia, the Red Army of 1918–1939 or the interwar armies without a source: this page does not cover them.
+
+## Linked from
+
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](other-documents.md)

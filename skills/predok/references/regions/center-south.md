@@ -4,6 +4,10 @@ description: "Read when your ancestor lived in the centre, on the Left Bank, in 
 lang: en
 url: https://predok.ai/en/w/regions/center-south
 updated: 2026-11-23
+regions: [center-south]
+confessions: [orthodox, roman-catholic, protestant, jewish]
+records: [metric-books, confession-lists, revision-lists]
+see: [../sources/revision-lists.md, ../sources/confession-lists.md, ../archives/metric-catalogs.md]
 ---
 
 # Kyiv region, Podolia, Left Bank and South
@@ -75,3 +79,8 @@ Books survived incompletely: the ДАХО catalogue says outright "in an incompl
 - Do not name call numbers: take them only from a catalogue opened in the session; the catalogue does not name people.
 - Do not treat the "author" field of a Wikimedia Commons file as the name of the fond: for ДАДнО fond 193 it says "consistory", although the catalogue calls the fond a collection.
 - Archive sites and FamilySearch may not open; do not present an error as the absence of a book.
+
+## Linked from
+
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Regional overviews: where to start in each land](index.md)

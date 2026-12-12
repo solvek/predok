@@ -4,6 +4,12 @@ description: "A guide to finding ancestors in Kamianka Voloska, Rava-Ruska count
 lang: en
 url: https://predok.ai/en/w/areas/kamianka-voloska
 updated: 2026-11-26
+regions: [galicia]
+confessions: [greek-catholic]
+records: [metric-books]
+period: 1784-1938
+places: [P124851]
+see: [../regions/galicia.md, ../sources/metric-books.md, ../archives/metric-catalogs.md]
 ---
 
 # Kamianka Voloska
@@ -78,3 +84,10 @@ Roman Catholics belonged to the parish in Potelych.
 ## How Predok helps
 
 [Predok](../predok.md) has all four parishes with their villages ([card of the commune](https://predok.ai/e/P124851)), the files with links to scans, and 11,220 birth records of 1786–1920 with parents and often grandparents. There are also about 7,000 marriages of 1785–1938; a marriage is attached to the church of the parish, not to the hamlet: Lisova — [Nativity of the Mother of God](https://predok.ai/e/P142854), Lypnyk and Stare Selo — the churches of the Resurrection, Nova Kamianka — St Theodosius. The gravestones of the cemetery of Nova Kamianka are entered with the given name, patronymic and years of life, married women under the husband's surname. Ask: "Who was born in the Hul family in Kamianka Voloska in the 1830s?", "Which metric books exist for the parish of Kamianka Lypnyk?" or "Find marriages with the surname Svystun in 1895–1904 in the book of Nova Kamianka".
+
+## Linked from
+
+- [Genealogical areas: guides to particular localities](index.md)
+- [The Genealogical Proof Standard (GPS)](../principles/proof-standard/index.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)

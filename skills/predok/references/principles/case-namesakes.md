@@ -4,6 +4,11 @@ description: "A real worked example: several men with the same given name and su
 lang: en
 url: https://predok.ai/en/w/principles/case-namesakes
 updated: 2026-11-23
+regions: [center-south]
+confessions: [orthodox]
+records: [metric-books]
+places: [P2031]
+see: [identity.md, hypotheses.md]
 ---
 
 # Example: namesakes in one parish
@@ -65,3 +70,8 @@ Ask: "Show all births of 1883–1899 in Politanky where the father is Vasyl Maly
 - Do not merge mentions on a name match: show the table of features (patronymic, wife, years, godparents) and what is missing.
 - An age from the index is approximate: a difference of a few years does not split a person, ten years is a reason to open the scan.
 - A person decides identity; you name the feature that would prove it and the record where to look for it.
+
+## Linked from
+
+- [The method of genealogical research](index.md)
+- [Namesakes and identifying persons](identity.md)

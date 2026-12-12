@@ -4,6 +4,9 @@ description: "A table of published catalogues of metric books: the Consolidated 
 lang: en
 url: https://predok.ai/en/w/archives/metric-catalogs
 updated: 2026-11-23
+regions: [galicia, volyn, center-south, bessarabia]
+records: [metric-books]
+see: [find-case.md, ../sources/metric-books.md]
 ---
 
 # Catalogues of metric books
@@ -73,3 +76,19 @@ CSHAL updates its catalogues almost every year: before working, check the [archi
 - Ask Predok first (`sources` for the place): the catalogues are already in the database, with call numbers. Open a PDF only to check a specific entry.
 - A file in a catalogue does not mean it is digitized or available online.
 - If a PDF from undiasd.archives.gov.ua does not download, look for a copy on Wikimedia Commons or give the user the link.
+
+## Linked from
+
+- [Archives and call numbers](index.md)
+- [Finding files for a village, parish or church](find-case.md)
+- [Kamianka Voloska: parishes, metric books, archives](../areas/kamianka-voloska.md)
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [OpenHeritage for researchers](../online/openheritage.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Clergy returns: the clergy and the parish](../sources/clergy-registers.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Revision lists](../sources/revision-lists.md)

@@ -4,6 +4,10 @@ description: "When to read: an ancestor was a priest, teacher or official, or yo
 lang: en
 url: https://predok.ai/en/w/sources/periodicals-schematisms
 updated: 2026-11-23
+regions: [galicia, volyn]
+confessions: [greek-catholic, orthodox]
+records: [periodicals-schematisms]
+see: [clergy-registers.md]
 ---
 
 # Periodicals, schematisms, address books
@@ -84,3 +88,11 @@ Hypothetical: a register entry of a Galician village from the 1890s records a ba
 - Give eparchial contents (appointments, ordinations) only for the Podolia gazette, as in the source; for others say "not checked".
 - An entry in a directory is "probable" until several features agree (year of birth, parish, post).
 - Do not promise online copies for a village: check the list in Genealogy Indexer or on the library site.
+
+## Linked from
+
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](../regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Clergy returns: the clergy and the parish](clergy-registers.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](other-documents.md)

@@ -4,6 +4,7 @@ description: "Predok units: a monthly limit of 1000 units per 30 days, saved uni
 lang: en
 url: https://predok.ai/en/w/units
 updated: 2026-12-01
+see: [predok.md]
 ---
 
 # Rules of units
@@ -51,3 +52,7 @@ The cost depends on the operation, not on how long it runs, so it is known in ad
 ## Changes
 
 The limit, the costs of operations and these rules may change; a new version appears on this page. The rules of using the service are in the [terms of use](https://predok.ai/en/terms).
+
+## Linked from
+
+- [How Predok helps](predok.md)

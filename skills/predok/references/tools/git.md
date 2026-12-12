@@ -4,6 +4,7 @@ description: "How to keep family research for free in git on GitHub: the history
 lang: en
 url: https://predok.ai/en/w/tools/git
 updated: 2026-11-24
+see: [glx.md]
 ---
 
 # Git and GitHub to keep your research
@@ -62,3 +63,10 @@ If an AI agent works with you in an environment with access to files (Claude Cod
 - A repository with living people — private only. Before creating a public one, ask and check the content.
 - Commit in small steps with a description of the source. Keep the scans the facts come from in the repository and cite them from the records; if there are many scans, offer Git LFS before the first commit with scans. Do not commit passwords, tokens, DNA exports.
 - Do not `push` to other people's repositories and do not change access settings without a direct instruction.
+
+## Linked from
+
+- [Confidence fan chart](../principles/proof-standard/confidence-chart.md)
+- [Research log and negative results](../principles/research-log.md)
+- [Tools for the family researcher](index.md)
+- [GLX: a family archive in files](glx.md)

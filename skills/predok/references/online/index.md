@@ -4,6 +4,7 @@ description: "Where to find digitized files and records about people online: Pre
 lang: en
 url: https://predok.ai/en/w/online
 updated: 2026-11-23
+see: [familysearch.md, people-search.md, openheritage.md, ../archives/find-case.md]
 ---
 
 # Online resources
@@ -81,3 +82,13 @@ Ask "List in chronological order the archival documents for the parish of Oleske
 - Open sites that require sign-in or block automated requests (FamilySearch, MyHeritage, Ancestry) only in the [user's browser](../tools/chrome.md), or give the person a ready link.
 - If a site from the section ["Sites closed to Ukraine"](#sites-closed-to-ukraine) does not open, do not look for workarounds and do not install a VPN without the person's consent: tell them to turn the VPN on, and then work in their [browser](../tools/chrome.md) or give them the link.
 - A general search engine query on an archive's site does not replace a search of its database: do not record the result of such a search as "not found".
+
+## Linked from
+
+- [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [Genealogy of other countries for Ukrainian families](../countries/index.md)
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [Searching for ancestors in databases](people-search.md)
+- [How Predok helps](../predok.md)
+- [Regional overviews: where to start in each land](../regions/index.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)

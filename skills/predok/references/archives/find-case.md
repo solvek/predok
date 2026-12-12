@@ -4,6 +4,7 @@ description: "A step-by-step route from the name of a village to a specific file
 lang: en
 url: https://predok.ai/en/w/archives/find-case
 updated: 2026-11-23
+see: [../predok.md, ../online/familysearch.md, metric-catalogs.md, ../places.md]
 ---
 
 # Finding files for a village, parish or church
@@ -79,3 +80,33 @@ Archive, fond, inventory, file, years, kind of document, villages, status (digit
 - Duck Inspector and Wikisource open with ordinary web requests. FamilySearch requires sign-in and blocks automated requests: open it only in the [user's browser](../tools/chrome.md), where they are already signed in, or give the user a ready search link.
 - Do not claim that a file is digitized only because it is in a catalogue or an inventory: having a fond inventory does not mean having a scan.
 - Do not invent call numbers. If a call number was taken from a catalogue and the scan was not opened, say so.
+
+## Linked from
+
+- [Archives and call numbers](index.md)
+- [Catalogues of metric books of state archives](metric-catalogs.md)
+- [Emigrants: finding the home village](../countries/emigrants.md)
+- [DNA matches and segments](../genetics/matches.md)
+- [Gathering basic information. Interviewing relatives](../interviews.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [FamilySearch for Ukrainian research](../online/familysearch.md)
+- [OpenHeritage for researchers](../online/openheritage.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [How Predok helps](../predok.md)
+- [The method of genealogical research](../principles/index.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [How to read handwritten scans with AI](../reading-scans.md)
+- [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Zakarpattia: Hungarian counties and the Mukachevo Eparchy](../regions/zakarpattia.md)
+- [Sources for tracing ancestors in Ukraine](../sources/index.md)
+- [Censuses and lists of residents](../sources/censuses.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Clergy returns: the clergy and the parish](../sources/clergy-registers.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Military records: conscription, service, losses, captivity](../sources/military.md)
+- [Periodicals, schematisms, address books](../sources/periodicals-schematisms.md)
+- [Property, court and notarial records](../sources/property-court.md)
+- [Revision lists](../sources/revision-lists.md)

@@ -4,6 +4,10 @@ description: "Read when your ancestor lived in Zakarpattia before 1945: which st
 lang: en
 url: https://predok.ai/en/w/regions/zakarpattia
 updated: 2026-11-23
+regions: [zakarpattia]
+confessions: [greek-catholic, protestant, roman-catholic, jewish]
+records: [metric-books, civil-registration, censuses]
+see: [../sources/civil-registration.md, ../sources/censuses.md]
 ---
 
 # Zakarpattia
@@ -74,3 +78,9 @@ The catalogue does not name people: surnames are found only in the book. The 200
 - Take the references (fond 1606, inventory, file) only from the catalogue opened in the session; the catalogue disagrees with itself on the number of units (1,347 and 1,403) and sometimes on references: give both numbers and never invent references.
 - Do not say that a book "does not exist" in Zakarpattia unless you opened the catalogue: FamilySearch, state sites and GenWiki may not open (403).
 - Reformed, Roman Catholic and Jewish books are separate series of the catalogue; do not assume that Greek Catholic books suffice for Hungarian or Jewish ancestors. Do not infer the number of Jewish books from the catalogue's "16": the scans on Commons show more.
+
+## Linked from
+
+- [Places, settlements and border changes in Ukraine](../places.md)
+- [Regional overviews: where to start in each land](index.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)

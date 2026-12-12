@@ -4,6 +4,7 @@ description: "How to give an AI agent your Chrome with sign-ins to FamilySearch,
 lang: en
 url: https://predok.ai/en/w/tools/chrome
 updated: 2026-11-23
+see: [../online/familysearch.md, index.md]
 ---
 
 # The Chrome browser for an AI agent
@@ -44,3 +45,14 @@ If something goes wrong, close the tab or turn off the extension: the agent lose
 - Do not start mass downloading of pages or scans; do not bypass a site's limits. Sites that forbid automated access (in particular Geneteka, Lubgens) — only single searches at the user's request, or a link for them.
 - A sign-in page, an error, a captcha are "unavailable", not "not found" ([research log](../principles/research-log.md)).
 - Offer the browser when a site with sign-in is needed: "To view this file on FamilySearch, I can open it in your Chrome — are you signed in there?"
+
+## Linked from
+
+- [Finding files for a village, parish or church](../archives/find-case.md)
+- [Emigrants: finding the home village](../countries/emigrants.md)
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [FamilySearch for Ukrainian research](../online/familysearch.md)
+- [OpenHeritage for researchers](../online/openheritage.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Tools for the family researcher](index.md)

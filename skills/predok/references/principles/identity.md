@@ -4,6 +4,7 @@ description: "How to tell apart people with the same name and surname and decide
 lang: en
 url: https://predok.ai/en/w/principles/identity
 updated: 2026-11-23
+see: [case-namesakes.md, names-dates.md, ../sources/confession-lists.md]
 ---
 
 # Namesakes and identifying persons
@@ -74,3 +75,27 @@ A person in [Predok](../predok.md) is a mention in one source; one human being o
 - In a plan to find parents always include a search for other people with the same name in the same place and time.
 - "No other candidates turned up" does not prove identity. Name the descriptor that would prove it and the record where to look for it.
 - The person decides on merging or splitting; you prepare the evidence and say what is missing.
+
+## Linked from
+
+- [Kamianka Voloska: parishes, metric books, archives](../areas/kamianka-voloska.md)
+- [Emigrants: finding the home village](../countries/emigrants.md)
+- [Gathering basic information. Interviewing relatives](../interviews.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [The method of genealogical research](index.md)
+- [Example: namesakes in one parish from Predok data](case-namesakes.md)
+- [Example: an ancestor's parents from Predok data](case-parents.md)
+- [Evaluating evidence and confidence levels](evidence.md)
+- [Hypotheses and conflicting sources](hypotheses.md)
+- [Names, surnames and dates in documents](names-dates.md)
+- [The Genealogical Proof Standard (GPS)](proof-standard/index.md)
+- [Search strategies by situation](strategies.md)
+- [Censuses and lists of residents](../sources/censuses.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Clergy returns: the clergy and the parish](../sources/clergy-registers.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Military records: conscription, service, losses, captivity](../sources/military.md)
+- [Property, court and notarial records](../sources/property-court.md)
+- [Revision lists](../sources/revision-lists.md)
+- [GLX: a family archive in files](../tools/glx.md)

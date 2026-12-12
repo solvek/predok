@@ -4,6 +4,7 @@ description: "How to use FamilySearch: registration, finding scans of files from
 lang: en
 url: https://predok.ai/en/w/online/familysearch
 updated: 2026-11-23
+see: [../archives/find-case.md, ../sources/metric-books.md]
 ---
 
 # FamilySearch
@@ -68,3 +69,16 @@ Many files in [Predok](../predok.md) have a direct link to a FamilySearch image 
 - If you have the [user's browser](../tools/chrome.md) where they are already signed in to FamilySearch, search there following the instructions above. If not, compose a ready search link for the person and explain what to check on the first folios.
 - A keyword search result is a candidate. The file is found only when the title and years on the scan match the call number.
 - The FamilySearch tree is a hint, not a source. Do not carry facts over from it without a document.
+
+## Linked from
+
+- [Finding files for a village, parish or church](../archives/find-case.md)
+- [Genealogy of other countries for Ukrainian families](../countries/index.md)
+- [Emigrants: finding the home village](../countries/emigrants.md)
+- [Online resources for tracing ancestors in Ukraine](index.md)
+- [The method of genealogical research](../principles/index.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Revision lists](../sources/revision-lists.md)
+- [The Chrome browser for an AI agent](../tools/chrome.md)

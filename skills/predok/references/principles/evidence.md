@@ -4,6 +4,7 @@ description: "How to evaluate a source, information and evidence (original or co
 lang: en
 url: https://predok.ai/en/w/principles/evidence
 updated: 2026-11-26
+see: [proof-standard/index.md, identity.md, hypotheses.md]
 ---
 
 # Evaluating evidence and confidence levels
@@ -103,3 +104,31 @@ In notes, tables and answers the level is written next to the statement, togethe
 - Data from other people's trees, Geni, MyHeritage, FamilySearch Family Tree are always "conjecture" until a document is found.
 - Your own reading of a manuscript is a hypothesis until the person has checked it against the scan. Mark illegible parts `[illegible]`, do not guess.
 - Do not raise the level because a version is plausible or because the user wants it.
+
+## Linked from
+
+- [Polish archives and indexes for Ukrainian families](../countries/poland.md)
+- [Genetic genealogy](../genetics/index.md)
+- [DNA matches and segments](../genetics/matches.md)
+- [Online resources for tracing ancestors in Ukraine](../online/index.md)
+- [FamilySearch for Ukrainian research](../online/familysearch.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [How Predok helps](../predok.md)
+- [The method of genealogical research](index.md)
+- [Example: an ancestor's parents from Predok data](case-parents.md)
+- [Hypotheses and conflicting sources](hypotheses.md)
+- [Names, surnames and dates in documents](names-dates.md)
+- [The Genealogical Proof Standard (GPS)](proof-standard/index.md)
+- [Confidence fan chart](proof-standard/confidence-chart.md)
+- [How to read handwritten scans with AI](../reading-scans.md)
+- [Censuses and lists of residents](../sources/censuses.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Clergy returns: the clergy and the parish](../sources/clergy-registers.md)
+- [Confession lists](../sources/confession-lists.md)
+- [Metric books](../sources/metric-books.md)
+- [Military records: conscription, service, losses, captivity](../sources/military.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](../sources/other-documents.md)
+- [Periodicals, schematisms, address books](../sources/periodicals-schematisms.md)
+- [Property, court and notarial records](../sources/property-court.md)
+- [Revision lists](../sources/revision-lists.md)
+- [GLX: a family archive in files](../tools/glx.md)

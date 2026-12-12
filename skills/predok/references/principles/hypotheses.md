@@ -4,6 +4,7 @@ description: "How to state a version, find alternatives, search not only for con
 lang: en
 url: https://predok.ai/en/w/principles/hypotheses
 updated: 2026-11-27
+see: [evidence.md, research-log.md]
 ---
 
 # Hypotheses and conflicting sources
@@ -79,3 +80,16 @@ Lore is a valuable hint about a place, a surname, a resettlement, but not eviden
 - Tell a "conflict" (the records say different things) from an "ambiguity" (several candidates, the records do not contradict) and name the state by that word. Do not mark the common ancestors of candidates who are relatives as ambiguous.
 - When weighing versions, show the user the table of arguments and the range, not a single number; do not raise the level above "probable" on the calculation alone.
 - Write each candidate without a deciding document as a separate "child — parents" link with its own level, not only as a note; research the ancestors of the alternative candidate at least one generation up. Show the probability with its range and refresh the [chart](proof-standard/confidence-chart.md) after every recalculation.
+
+## Linked from
+
+- [Genetic genealogy](../genetics/index.md)
+- [DNA matches and segments](../genetics/matches.md)
+- [The method of genealogical research](index.md)
+- [Example: namesakes in one parish from Predok data](case-namesakes.md)
+- [Evaluating evidence and confidence levels](evidence.md)
+- [The Genealogical Proof Standard (GPS)](proof-standard/index.md)
+- [Confidence fan chart](proof-standard/confidence-chart.md)
+- [Research log and negative results](research-log.md)
+- [Search strategies by situation](strategies.md)
+- [Git and GitHub to keep your research](../tools/git.md)

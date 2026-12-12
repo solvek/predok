@@ -4,6 +4,7 @@ description: "Where to search for a specific person by name: Predok first, then 
 lang: en
 url: https://predok.ai/en/w/online/people-search
 updated: 2026-12-02
+see: [../predok.md, ../sources/other-documents.md, ../sources/military.md]
 ---
 
 # Searching for ancestors in databases
@@ -117,3 +118,14 @@ When posting a scan or a question, do not publish the data of living people with
 - Some sites forbid automated access in their terms or `robots.txt` (in particular Geneteka, Lubgens) or require sign-in (in particular UaRoots). Do not search them yourself: give the person a link and say what to enter, or work in their [browser](../tools/chrome.md) only with single searches at their request.
 - Do not use databases of leaked personal data, other people's accounts or services for finding the contacts of living people.
 - Record an empty result in a database with its limits: which database, which name forms, which years ([research log](../principles/research-log.md)).
+
+## Linked from
+
+- [Genealogy of other countries for Ukrainian families](../countries/index.md)
+- [Emigrants: finding the home village](../countries/emigrants.md)
+- [Online resources for tracing ancestors in Ukraine](index.md)
+- [How Predok helps](../predok.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [Civil registration: RAGS and other states](../sources/civil-registration.md)
+- [Military records: conscription, service, losses, captivity](../sources/military.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](../sources/other-documents.md)

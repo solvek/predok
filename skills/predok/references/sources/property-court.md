@@ -4,6 +4,9 @@ description: "When to read: parish registers are missing or thin, and the ancest
 lang: en
 url: https://predok.ai/en/w/sources/property-court
 updated: 2026-11-23
+regions: [galicia, volyn, center-south]
+records: [property-court]
+see: [metric-books.md, revision-lists.md, ../regions/galicia.md]
 ---
 
 # Property, court and notarial records
@@ -80,3 +83,9 @@ Hypothetical: the registers of a Galician village have no record of a marriage i
 - Do not claim that a lustration or an inventory names peasants without opening the text.
 - Mark entries about an owner or a subject "probable" until several features agree.
 - Cite the notary service of Galicia as a Wikipedia article not reviewed by the community.
+
+## Linked from
+
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Other documents: repressed persons, resettled, emigration, family archive](other-documents.md)

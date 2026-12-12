@@ -4,6 +4,9 @@ description: "When to read: you need the date and parents of a birth, marriage o
 lang: en
 url: https://predok.ai/en/w/sources/metric-books
 updated: 2026-11-23
+confessions: [orthodox, greek-catholic, roman-catholic, protestant, jewish]
+records: [metric-books]
+see: [civil-registration.md, confession-lists.md, ../archives/find-case.md, ../archives/metric-catalogs.md, ../online/familysearch.md, ../reading-scans.md]
 ---
 
 # Metric books
@@ -90,3 +93,24 @@ You are looking for the marriage of a great-grandfather born about 1880 in a Gre
 - Give age in a death record as a hint; the birth year is "probable" until there is a baptism record.
 - Do not claim that a book exists or not without checking a catalogue; absence from a catalogue or from Predok is not proof.
 - An index row (Geneteka, Gesher Galicia) is a hint; the fact comes only from the scan, with a call number.
+
+## Linked from
+
+- [Catalogues of metric books of state archives](../archives/metric-catalogs.md)
+- [Kamianka Voloska: parishes, metric books, archives](../areas/kamianka-voloska.md)
+- [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [FamilySearch for Ukrainian research](../online/familysearch.md)
+- [The Genealogical Proof Standard (GPS)](../principles/proof-standard/index.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [How to read handwritten scans with AI](../reading-scans.md)
+- [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](../regions/bessarabia.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Censuses and lists of residents](censuses.md)
+- [Civil registration: RAGS and other states](civil-registration.md)
+- [Clergy returns: the clergy and the parish](clergy-registers.md)
+- [Confession lists](confession-lists.md)
+- [Military records: conscription, service, losses, captivity](military.md)
+- [Periodicals, schematisms, address books](periodicals-schematisms.md)
+- [Property, court and notarial records](property-court.md)
+- [Revision lists](revision-lists.md)

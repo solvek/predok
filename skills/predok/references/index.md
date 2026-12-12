@@ -115,3 +115,5 @@ Every page of the manual, as files next to this one. The description says when t
   - [Git and GitHub to keep your research](tools/git.md) — How to keep family research for free in git on GitHub: the history of all changes, a backup, a private repository, what to keep (scans included), how an agent works with it.
 - [How to read handwritten scans with AI](reading-scans.md) — Nyshporka is a free application that reads cursive on your computer and searches hundreds of folios for a surname: what it does, what to install, how to use it with Predok.
 - [Rules of units](units.md) — Predok units: a monthly limit of 1000 units per 30 days, saved units, the order of spending, what requests cost, the warning and the refusal, what stays free. Read it when someone asks about units or a spent limit.
+
+Pages by region, kind of record, confession and place of Predok: [catalog.md](catalog.md).

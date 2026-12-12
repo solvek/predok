@@ -4,6 +4,7 @@ description: "When and how to use OpenHeritage: which registers survive for a vi
 lang: en
 url: https://predok.ai/en/w/online/openheritage
 updated: 2026-12-11
+see: [../places.md, ../archives/find-case.md]
 ---
 
 # OpenHeritage
@@ -102,3 +103,9 @@ The [surname map](https://openheritage.online/en/surnames) and the [given-name m
 - **Browser.** The “Places through time” map, map comparison and the register coverage table cannot be read by a plain request: they are interactive pages. Open them in the built-in browser or in the person's [Chrome](../tools/chrome.md); if there is no browser, give the person a ready link and say what to look at there. No sign-in is needed.
 - **Confidence.** Mark everything from OpenHeritage as not taken from Predok. Place entries and links of files to villages are entered by users: they are a hint until checked against a scan or a reference work. An empty result in the coverage catalogue does not mean the register does not exist. Surname frequency does not prove origin.
 - **No actions on the person's behalf.** Do not register, add maps, places, sources, scans or photos, or edit records without the person's explicit consent to that specific action. If the person found a file that is not in the catalogue, or has gone through a file and knows which villages it covers, you can mention that they can add this. If the person asks the agent to help fill the catalogue, work according to the OpenHeritage skills, enter only what is checked against the scan, and show each change to the person before saving it.
+
+## Linked from
+
+- [Online resources for tracing ancestors in Ukraine](index.md)
+- [Searching for ancestors in databases](people-search.md)
+- [Places, settlements and border changes in Ukraine](../places.md)

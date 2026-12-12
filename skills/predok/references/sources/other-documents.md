@@ -4,6 +4,8 @@ description: "When to read: the family vanished from the village, the ancestor w
 lang: en
 url: https://predok.ai/en/w/sources/other-documents
 updated: 2026-11-23
+records: [other-documents]
+see: [../online/people-search.md, ../countries/emigrants.md, military.md]
 ---
 
 # Other documents
@@ -70,3 +72,17 @@ Reasons: deportations, famine, collectivization and dekulakization, wars, repres
 - Do not claim that a repressed person's case or a list of the resettled survives until you have seen a catalogue or an archive's reply.
 - Give the numbers (371,663; 482,109; 140,575) with the date checked and the source; "according to Wikipedia" if there is no other.
 - Say nothing about school documents or society lists without a source: this page does not confirm them.
+
+## Linked from
+
+- [Emigrants: finding the home village](../countries/emigrants.md)
+- [Gathering basic information. Interviewing relatives](../interviews.md)
+- [Searching for ancestors in databases](../online/people-search.md)
+- [Search strategies by situation](../principles/strategies.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Galicia: Greek and Roman Catholic books, CSHAL](../regions/galicia.md)
+- [Volyn and Western Polissia: sources and archives](../regions/volyn.md)
+- [Sources for tracing ancestors in Ukraine](index.md)
+- [Censuses and lists of residents](censuses.md)
+- [Confession lists](confession-lists.md)
+- [Military records: conscription, service, losses, captivity](military.md)

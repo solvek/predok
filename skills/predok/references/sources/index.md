@@ -4,6 +4,7 @@ description: "When to read: you do not know which source to choose. An overview 
 lang: en
 url: https://predok.ai/en/w/sources
 updated: 2026-11-23
+see: [../archives/find-case.md, metric-books.md]
 ---
 
 # Sources
@@ -59,3 +60,13 @@ Name variants, surnames and the calendar — [names, surnames and dates](../prin
 ## How Predok helps
 
 [Predok](../predok.md) collects a list of files with call numbers for a place and years. Ask: "Which sources exist for the village of Oleske? Are scans online?" — and you get a list of files by year with links.
+
+## Linked from
+
+- [Genetic genealogy](../genetics/index.md)
+- [DNA matches and segments](../genetics/matches.md)
+- [Gathering basic information. Interviewing relatives](../interviews.md)
+- [The method of genealogical research](../principles/index.md)
+- [Regional overviews: where to start in each land](../regions/index.md)
+- [Kyiv region, Podolia, Left Bank and South: sources and archives](../regions/center-south.md)
+- [Revision lists](revision-lists.md)
