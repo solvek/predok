@@ -1,6 +1,6 @@
 ---
 name: predok
-description: Genealogy research with Predok (Предок, predok.ai) — a database of genealogical records of Ukraine and a manual on tracing ancestors who lived in modern Ukraine and neighbouring regions (metric books, revision lists, confession lists, archives, online resources, regions, DNA). Use when the user wants to build a family tree, find ancestors or relatives, find or read an archival document, plan an archive request, understand Ukrainian genealogical sources, or connect the Predok MCP server — in any language.
+description: Genealogy research with Predok (Предок, predok.ai) — a database of genealogical records of Ukraine and a manual on tracing ancestors who lived in modern Ukraine and neighbouring regions (metric books, revision lists, confession lists, censuses, archives, online resources, regions, DNA). Use when the user wants to build a family tree, find ancestors or relatives, look up a surname, find or read an archival document, plan an archive request, understand Ukrainian genealogical sources, or connect the Predok MCP server — in any language. In Ukrainian the same requests use words such as Предок, предок.ai, родовід, родовідне дерево, генеалогія, пошук предків, предки, рід, прізвище, метричні книги, метрики, сповідні відомості, ревізькі казки, перепис, архів, архівна справа, шифр, скан.
 ---
 
 # predok — genealogy research with Predok
