@@ -26,8 +26,13 @@ was found, what to do next.
 3. **The manual.** For sources, archives, places and method, read the manual
    in `references/`: `references/index.md` is its root, with the order of
    steps, routes by situation and the tree of every page with a note on what
-   each covers. Read only the pages the question needs, following the relative
-   links between them; never guess a file name.
+   each covers. When the question names a region, a kind of record or a
+   confession, open `references/catalog.md` first: it lists the pages for each
+   of them, and a page listed under two (Galicia and metric books) is where
+   they meet. Each page names its codes and the pages to read next (`see`) in
+   its YAML block and ends with the pages that link to it. Read only the pages
+   the question needs, following the relative links between them; never guess
+   a file name.
 4. **Offer tools when they fit**, never demand them: a local research folder
    when the research spans several sessions (see below). Other genealogy sites
    (FamilySearch, MyHeritage) are for the user to open themselves: give the
