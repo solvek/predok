@@ -82,6 +82,7 @@ Example request: "Find in Predok the metric books of Olesko parish for 1880–19
 
 ## Linked from
 
+- [How to index a case for Predok](indexing.md)
 - [Online resources for tracing ancestors in Ukraine](online/index.md)
 - [How Predok helps](predok.md)
 - [Metric books](sources/metric-books.md)

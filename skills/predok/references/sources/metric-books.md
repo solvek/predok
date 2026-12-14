@@ -99,6 +99,7 @@ You are looking for the marriage of a great-grandfather born about 1880 in a Gre
 - [Catalogues of metric books of state archives](../archives/metric-catalogs.md)
 - [Kamianka Voloska: parishes, metric books, archives](../areas/kamianka-voloska.md)
 - [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [How to index a case for Predok](../indexing.md)
 - [FamilySearch for Ukrainian research](../online/familysearch.md)
 - [The Genealogical Proof Standard (GPS)](../principles/proof-standard/index.md)
 - [Search strategies by situation](../principles/strategies.md)

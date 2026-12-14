@@ -43,6 +43,7 @@ A family is assembled piece by piece from different documents: metric books, con
 | The family emigrated or lived in a neighbouring country | [Genealogy of other countries](countries/index.md) |
 | There is a DNA test result | [Genetic genealogy](genetics/index.md) |
 | Scans are found, but there are hundreds of folios | [Reading scans with AI](reading-scans.md) |
+| I want to index a case and share the index | [How to index a case for Predok](indexing.md) |
 | The research is large — where to keep it | [Tools](tools/index.md): [GLX](tools/glx.md), [git](tools/git.md) |
 
 ## Sections
@@ -55,7 +56,7 @@ A family is assembled piece by piece from different documents: metric books, con
 6. [Places, settlements, border changes](places.md) · [regional overviews](regions/index.md): [Volyn](regions/volyn.md), [Galicia](regions/galicia.md), [Bukovyna](regions/bukovyna.md), [Zakarpattia](regions/zakarpattia.md), [Bessarabia](regions/bessarabia.md), [Centre and South](regions/center-south.md) · [genealogical areas](areas/index.md): [Volodymyr povit](areas/volodymyr-povit.md), [Kamianka Voloska](areas/kamianka-voloska.md)
 7. [Genealogy of other countries](countries/index.md): [Poland](countries/poland.md) · [emigrants: finding the home village](countries/emigrants.md)
 8. [Genetic genealogy](genetics/index.md): [matches and segments](genetics/matches.md)
-9. [How Predok helps](predok.md)
+9. [How Predok helps](predok.md) · [how to index a case for Predok](indexing.md)
 10. [Researcher's tools](tools/index.md): [the Chrome browser for agents](tools/chrome.md) · [GLX — a family archive in files](tools/glx.md) · [git and GitHub to keep research](tools/git.md)
 
 ## Section tree
@@ -109,6 +110,7 @@ Every page of the manual, as files next to this one. The description says when t
 - [Genetic genealogy](genetics/index.md) — How a DNA test helps in researching the lineage of Ukrainian ancestors: kinds of tests, where to compare results, what DNA can and cannot prove.
   - [DNA matches and segments](genetics/matches.md) — When you have a list of autosomal DNA matches: how to read cM and segments, compare platforms, triangulate and not pass a match off as proof.
 - [How Predok helps](predok.md) — What Predok can do — the Ukrainian genealogical database with links to sources: how to connect it to AI, what to ask and how to add information.
+- [How to index a case for Predok](indexing.md) — Two ways to index an archival case and send it to Predok: by hand in a Google Sheet or Excel from the template, or with an agent and the Imennyk skill. Read when someone wants to index documents or share their indexes.
 - [Tools for the family researcher](tools/index.md) — What to install so that an AI agent can lead the research with you: Predok, the Chrome browser with your sign-ins, GLX for keeping the family tree in files, git and GitHub for the history of changes, Nyshporka for reading scans.
   - [The Chrome browser for an AI agent](tools/chrome.md) — How to give an AI agent your Chrome with sign-ins to FamilySearch, MyHeritage, archive sites: what to set up, what the agent does in the browser, rules of security and privacy.
   - [GLX: a family archive in files](tools/glx.md) — GENEALOGIX (GLX) — an open format and the glx program for keeping a family tree, sources, evidence and a research log in files: what it does, how to install it, how to mark confidence, how to make a web page with the tree.

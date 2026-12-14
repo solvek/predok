@@ -83,6 +83,7 @@ A hypothetical example. If a person is 30 in a list of 1850, in the revision of 
 ## Linked from
 
 - [Volodymyr povit: parishes, confession and revision lists](../areas/volodymyr-povit.md)
+- [How to index a case for Predok](../indexing.md)
 - [Namesakes and identifying persons](../principles/identity.md)
 - [Bessarabia and Budjak: books of the Chisinau eparchy, Romania, Moldova](../regions/bessarabia.md)
 - [Bukovyna: books of Chernivtsi, Suceava and the Romanian period](../regions/bukovyna.md)

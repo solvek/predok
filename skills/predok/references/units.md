@@ -55,4 +55,5 @@ The limit, the costs of operations and these rules may change; a new version app
 
 ## Linked from
 
+- [How to index a case for Predok](indexing.md)
 - [How Predok helps](predok.md)
