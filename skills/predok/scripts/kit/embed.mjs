@@ -10,5 +10,7 @@ export function jsonForScript(value) {
 
 /** Replaces every `__NAME__` placeholder of the template in one pass, so a value is never searched for placeholders. */
 export function fillTemplate(template, values) {
-  return template.replace(/__([A-Z0-9]+)__/g, (whole, name) => (Object.hasOwn(values, name) ? values[name] : whole));
+  return template.replace(/__([A-Z0-9]+)__/g, (whole, name) =>
+    Object.hasOwn(values, name) ? values[name] : whole,
+  );
 }

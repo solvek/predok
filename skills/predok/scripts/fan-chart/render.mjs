@@ -50,20 +50,38 @@ function main() {
   const date = opt("date", undefined);
   const outFlag = opt("out", undefined);
   const bad = args.find((x) => x.startsWith("--"));
-  if (bad) { console.error(`Unknown option ${bad}`); process.exit(2); }
+  if (bad) {
+    console.error(`Unknown option ${bad}`);
+    process.exit(2);
+  }
   const [input, positional] = args;
   const given = outFlag ?? positional;
   if (!input) {
-    console.error("Usage: node render.mjs <data.json> [out.html | --out out.html] [--lang uk|en] [--show 5] [--title …] [--date YYYY-MM-DD]");
+    console.error(
+      "Usage: node render.mjs <data.json> [out.html | --out out.html] [--lang uk|en] [--show 5] [--title …] [--date YYYY-MM-DD]",
+    );
     process.exit(2);
   }
   const data = JSON.parse(readFileSync(resolve(input), "utf8"));
-  if (!Array.isArray(data.rows) || !data.rows.some((r) => r.n === 1)) throw new Error('data.rows must hold the root, sector n = 1');
-  const fallback = typeof data.root === "string" ? `confidence-${data.root.replace(/^person-/, "")}.html` : "confidence-fan.html";
+  if (!Array.isArray(data.rows) || !data.rows.some((r) => r.n === 1))
+    throw new Error("data.rows must hold the root, sector n = 1");
+  const fallback =
+    typeof data.root === "string"
+      ? `confidence-${data.root.replace(/^person-/, "")}.html`
+      : "confidence-fan.html";
   const out = resolve(given ?? fallback);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, renderPage(data, { lang, show, title, ...(date ? { date } : {}) }));
-  console.log(`${data.rows.length} rows, ${(data.forks ?? []).length} forks -> ${out}`);
+  writeFileSync(
+    out,
+    renderPage(data, { lang, show, title, ...(date ? { date } : {}) }),
+  );
+  console.log(
+    `${data.rows.length} rows, ${(data.forks ?? []).length} forks -> ${out}`,
+  );
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+)
+  main();

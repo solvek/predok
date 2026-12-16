@@ -29,6 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check that the shared scripts equal the pinned tag of predok-commons
+        run: ./scripts/commons.sh --check
+
       - name: Build the skill zips
         run: ./scripts/build-skill-zip.sh
 

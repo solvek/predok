@@ -1,0 +1,44 @@
+# Brings the shared report scripts (skills/predok/scripts/kit and fan-chart) up to the newest version tag
+# of the public repository named in commons.json (github.com/solvek/predok-commons): once a day and when
+# started by hand. When a newer tag exists, scripts/commons.sh --latest raises `source.ref`, rewrites the
+# copy, and this workflow commits it and starts the Skill workflow (a push made with GITHUB_TOKEN does not
+# start workflows, a workflow_dispatch does). It needs no token of another repository: the source is public.
+name: Commons
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: commons
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the newest tag of the shared scripts
+        run: ./scripts/commons.sh --latest
+
+      - name: Commit and start the Skill workflow when the copy changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A commons.json skills/predok/scripts
+          if git diff --cached --quiet; then
+            echo "The shared scripts are up to date."
+            exit 0
+          fi
+          ref="$(node -p 'require("./commons.json").source.ref')"
+          git config user.name "predok-commons[bot]"
+          git config user.email "support@predok.ai"
+          git commit -m "Skill: shared report scripts from predok-commons ${ref}"
+          git push
+          gh workflow run skill.yml --repo "$GITHUB_REPOSITORY" --ref main

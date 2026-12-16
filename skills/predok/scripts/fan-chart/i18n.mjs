@@ -14,7 +14,12 @@ export const chart = {
     modeChain: "Ланцюг до центру",
     modeLink: "Окремий зв'язок",
     gen: ["", "батьки", "діди", "прадіди", "прапрадіди", "3× прадіди"],
-    levels: { 3: "підтверджено", 2: "ймовірно", 1: "припущення", 0: "немає твердження" },
+    levels: {
+      3: "підтверджено",
+      2: "ймовірно",
+      1: "припущення",
+      0: "немає твердження",
+    },
     states: { disputed: "суперечність", ambiguous: "неоднозначність" },
     counters: "лічильники",
     about: "бл.",
@@ -67,11 +72,13 @@ export const chart = {
         (gens
           ? `; праворуч — ${gens}. Верхня половина — лінія батька${f ? " (" + f + ")" : ""}, нижня — лінія матері${m ? " (" + m + ")" : ""}.`
           : "; предків у дереві немає."),
-      switchTitle: (who) => `Перемкнути кандидата: яка саме «${who}» (з іншими батьками й датами)`,
+      switchTitle: (who) =>
+        `Перемкнути кандидата: яка саме «${who}» (з іншими батьками й датами)`,
       clickDown: (name) => `Клік — на покоління вниз (${name})`,
       weakest: (name) => `${name} → батьки`,
       chainTo: (name) => `Ланцюг до центру (${name})`,
-      srcCount: (n, sc) => (n ? `цитат: ${n}, зі сканом: ${sc}` : "цитат немає"),
+      srcCount: (n, sc) =>
+        n ? `цитат: ${n}, зі сканом: ${sc}` : "цитат немає",
     },
   },
   en: {
@@ -84,8 +91,20 @@ export const chart = {
     colRoot: "Centre",
     modeChain: "Chain to the centre",
     modeLink: "Single link",
-    gen: ["", "parents", "grandparents", "great-grandparents", "2× great-grandparents", "3× great-grandparents"],
-    levels: { 3: "confirmed", 2: "probable", 1: "conjecture", 0: "no assertion" },
+    gen: [
+      "",
+      "parents",
+      "grandparents",
+      "great-grandparents",
+      "2× great-grandparents",
+      "3× great-grandparents",
+    ],
+    levels: {
+      3: "confirmed",
+      2: "probable",
+      1: "conjecture",
+      0: "no assertion",
+    },
     states: { disputed: "conflict", ambiguous: "ambiguity" },
     counters: "counters",
     about: "abt",
@@ -138,11 +157,13 @@ export const chart = {
         (gens
           ? `; to the right — ${gens}. The upper half is the father's line${f ? " (" + f + ")" : ""}, the lower half the mother's${m ? " (" + m + ")" : ""}.`
           : "; the tree has no ancestors for this person."),
-      switchTitle: (who) => `Switch the candidate: which “${who}” (with other parents and dates)`,
+      switchTitle: (who) =>
+        `Switch the candidate: which “${who}” (with other parents and dates)`,
       clickDown: (name) => `Click to go one generation down (${name})`,
       weakest: (name) => `${name} → parents`,
       chainTo: (name) => `Chain to the centre (${name})`,
-      srcCount: (n, sc) => (n ? `${n} citations, ${sc} with a scan` : "no citations"),
+      srcCount: (n, sc) =>
+        n ? `${n} citations, ${sc} with a scan` : "no citations",
     },
   },
 };
@@ -151,32 +172,48 @@ export const build = {
   uk: {
     noAssertion: "Немає твердження",
     alt: "Альтернатива: ",
-    doubtful: "Особа під сумнівом: є кілька кандидатів (розвилка на цій особі). ",
+    doubtful:
+      "Особа під сумнівом: є кілька кандидатів (розвилка на цій особі). ",
     shared: (label, note) =>
       `Спільний предок показаної й альтернативної гілки (${label}), тож неоднозначність його не стосується; рівень — слабший із двох шляхів. ${note}`,
-    summary: (rows, forks, cits, out) => `${rows} осіб, розвилок: ${forks}, цитат: ${cits} -> ${out}`,
+    summary: (rows, forks, cits, out) =>
+      `${rows} осіб, розвилок: ${forks}, цитат: ${cits} -> ${out}`,
     events: { birth: "народження", death: "смерть", marriage: "шлюб" },
     props: { name: "ім'я", date: "дата", type: "зв'язок", place: "місце" },
     claim: "твердження",
     origin: "походження",
     relation: "зв'язок",
     note: "примітка",
-    links: { predok: "Предок", agad: "Скан AGAD", scan: "Скан", fs: "FamilySearch", other: "Посилання" },
+    links: {
+      predok: "Предок",
+      agad: "Скан AGAD",
+      scan: "Скан",
+      fs: "FamilySearch",
+      other: "Посилання",
+    },
   },
   en: {
     noAssertion: "No assertion",
     alt: "Alternative: ",
-    doubtful: "The person is in doubt: there are several candidates (a fork on this person). ",
+    doubtful:
+      "The person is in doubt: there are several candidates (a fork on this person). ",
     shared: (label, note) =>
       `Common ancestor of the shown and the alternative branch (${label}), so the ambiguity does not apply to them; the level is the weaker of the two paths. ${note}`,
-    summary: (rows, forks, cits, out) => `${rows} persons, forks: ${forks}, citations: ${cits} -> ${out}`,
+    summary: (rows, forks, cits, out) =>
+      `${rows} persons, forks: ${forks}, citations: ${cits} -> ${out}`,
     events: { birth: "birth", death: "death", marriage: "marriage" },
     props: { name: "name", date: "date", type: "relationship", place: "place" },
     claim: "statement",
     origin: "parentage",
     relation: "relationship",
     note: "note",
-    links: { predok: "Predok", agad: "AGAD scan", scan: "Scan", fs: "FamilySearch", other: "Link" },
+    links: {
+      predok: "Predok",
+      agad: "AGAD scan",
+      scan: "Scan",
+      fs: "FamilySearch",
+      other: "Link",
+    },
   },
 };
 
@@ -191,9 +228,11 @@ export const report = {
     argument: "Аргумент",
     kind: "Вид",
     range: "діапазон",
-    inconsistencies: (a, b, s1, s2) => `Сума суперечностей (менше — краще): ${a} ${s1}, ${b} ${s2}.`,
+    inconsistencies: (a, b, s1, s2) =>
+      `Сума суперечностей (менше — краще): ${a} ${s1}, ${b} ${s2}.`,
     bayes: "Баєсівська оцінка",
-    sensitivity: (h, lo, hi) => `Чутливість (усі аргументи на нижній / верхній межі): P(${h}) від ${lo} до ${hi}`,
+    sensitivity: (h, lo, hi) =>
+      `Чутливість (усі аргументи на нижній / верхній межі): P(${h}) від ${lo} до ${hi}`,
     levelFor: (h, l) => `Рівень для ${h}: **${l}**`,
     levelOf: (h, l) => `для ${h}: ${l}`,
     levels: {
@@ -213,9 +252,11 @@ export const report = {
     argument: "Argument",
     kind: "Kind",
     range: "range",
-    inconsistencies: (a, b, s1, s2) => `Sum of inconsistencies (less is better): ${a} ${s1}, ${b} ${s2}.`,
+    inconsistencies: (a, b, s1, s2) =>
+      `Sum of inconsistencies (less is better): ${a} ${s1}, ${b} ${s2}.`,
     bayes: "Bayesian estimate",
-    sensitivity: (h, lo, hi) => `Sensitivity (all arguments at the low / high bound): P(${h}) from ${lo} to ${hi}`,
+    sensitivity: (h, lo, hi) =>
+      `Sensitivity (all arguments at the low / high bound): P(${h}) from ${lo} to ${hi}`,
     levelFor: (h, l) => `Level for ${h}: **${l}**`,
     levelOf: (h, l) => `for ${h}: ${l}`,
     levels: {
@@ -230,12 +271,17 @@ export const report = {
 /** The chart texts of one language as JavaScript source: functions keep their code, so the page can call them. */
 export function serialise(lang) {
   const { fn, ...plain } = chart[lang];
-  const parts = Object.entries(plain).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`);
-  for (const [k, f] of Object.entries(fn)) parts.push(`${JSON.stringify(k)}:${f.toString()}`);
+  const parts = Object.entries(plain).map(
+    ([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`,
+  );
+  for (const [k, f] of Object.entries(fn))
+    parts.push(`${JSON.stringify(k)}:${f.toString()}`);
   return `{${parts.join(",")}}`;
 }
 
 /** The chart texts of every language as one JavaScript object source, `{uk:{…},en:{…}}`: the app page picks the language when the data arrives. */
 export function serialiseAll() {
-  return `{${Object.keys(chart).map((lang) => `${JSON.stringify(lang)}:${serialise(lang)}`).join(",")}}`;
+  return `{${Object.keys(chart)
+    .map((lang) => `${JSON.stringify(lang)}:${serialise(lang)}`)
+    .join(",")}}`;
 }

@@ -15,9 +15,16 @@ const bridge = readFileSync(join(here, "..", "kit", "app-bridge.js"), "utf8");
 /** Page HTML for the data; pure, so other scripts can call it. `mode: "app"` ignores the data and the language. */
 export function renderPage(
   { rows, forks = [], src = {}, cit = {} },
-  { lang = "uk", show = 5, title = "", date = new Date().toLocaleDateString("sv-SE"), mode = "standalone" } = {},
+  {
+    lang = "uk",
+    show = 5,
+    title = "",
+    date = new Date().toLocaleDateString("sv-SE"),
+    mode = "standalone",
+  } = {},
 ) {
-  if (!Number.isInteger(show) || show < 1 || show > 5) throw new Error("--show must be an integer from 1 to 5");
+  if (!Number.isInteger(show) || show < 1 || show > 5)
+    throw new Error("--show must be an integer from 1 to 5");
   if (mode === "app") {
     return fillTemplate(template, {
       BRIDGE: bridge.replace(/<\/script/gi, "<\\/script"),
@@ -32,7 +39,10 @@ export function renderPage(
       DATE: "",
     });
   }
-  if (!chart[lang]) throw new Error(`Unknown language "${lang}": ${Object.keys(chart).join(", ")}`);
+  if (!chart[lang])
+    throw new Error(
+      `Unknown language "${lang}": ${Object.keys(chart).join(", ")}`,
+    );
   return fillTemplate(template, {
     BRIDGE: "",
     DATA: jsonForScript(rows),

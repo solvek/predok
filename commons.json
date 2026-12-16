@@ -1,0 +1,9 @@
+{
+  "source": { "repo": "solvek/predok-commons", "ref": "v0.1.0" },
+  "types": false,
+  "readme": "skills/predok/scripts/kit/README.md",
+  "copy": [
+    { "from": "src/reports/kit", "to": "skills/predok/scripts/kit" },
+    { "from": "src/reports/fan-chart", "to": "skills/predok/scripts/fan-chart" }
+  ]
+}
