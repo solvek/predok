@@ -12,8 +12,3 @@ export function jsonForScript(value) {
 export function fillTemplate(template, values) {
   return template.replace(/__([A-Z0-9]+)__/g, (whole, name) => (Object.hasOwn(values, name) ? values[name] : whole));
 }
-
-/** The HTML text of an error for the page of a report that could not be made. */
-export function escapeHtml(text) {
-  return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-}
