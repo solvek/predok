@@ -18,14 +18,14 @@ reaches the other places. Change the module in `predok-commons` and take a new t
 
 ## Modules
 
-| Module                | What it is for                                                                                                                                    | Used by                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `living.mjs`          | The rule of tree imports: only a person known to be dead is entered (`livingState`, `mayEnter`, 110-year horizon).                                | Predok, Imennyk                |
-| `attribute-types.mjs` | The vocabulary of attribute types with their fixed ids (`ATTRIBUTE_TYPES`, `attributeTypeId` …).                                                  | Predok, Imennyk                |
-| `html.mjs`            | `esc`: escape text for an HTML text node or a double-quoted attribute.                                                                            | Predok site, Imennyk (Gortach) |
-| `reports/kit/`        | HTML reports: embedding data in a page (`embed.mjs`), the bridge of an MCP App (`app-bridge.js`), the registry of report kinds (`registry.mjs`).  | Predok server, plugin scripts  |
-| `reports/fan-chart/`  | The report kind «confidence fan chart»: template, strings, data check, summary, and the `render.mjs` / `from-glx.mjs` / `weigh.mjs` of the skill. | Predok server, plugin scripts  |
-| `manual/`             | The knowledge base as a graph (front matter, facets, backlinks) and the manual of the Predok skill built from it (`tools/manual.mjs`).            | Plugin `solvek/predok`         |
+| Module                | What it is for                                                                                                                                           | Used by                             |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `living.mjs`          | The rule of tree imports: only a person known to be dead is entered (`livingState`, `mayEnter`, 110-year horizon).                                       | Predok, Imennyk                     |
+| `attribute-types.mjs` | The vocabulary of attribute types with their fixed ids (`ATTRIBUTE_TYPES`, `attributeTypeId` …).                                                         | Predok, Imennyk                     |
+| `html.mjs`            | `esc`: escape text for an HTML text node or a double-quoted attribute.                                                                                   | Predok site, Imennyk (Gortach)      |
+| `reports/kit/`        | HTML reports: embedding data in a page (`embed.mjs`), the bridge of an MCP App (`app-bridge.js`), the registry of report kinds (`registry.mjs`).         | Predok server, plugin scripts       |
+| `reports/fan-chart/`  | The report kind «confidence fan chart»: template, strings, data check, summary, and the `render.mjs` / `from-glx.mjs` / `weigh.mjs` of the skill.        | Predok server, plugin scripts       |
+| `manual/`             | The knowledge base as a graph (front matter, facets, backlinks, audience markers) and the manual of the Predok skill built from it (`tools/manual.mjs`). | Predok site, plugin `solvek/predok` |
 
 ## How to add a module
 

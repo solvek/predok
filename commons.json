@@ -1,5 +1,5 @@
 {
-  "source": { "repo": "solvek/predok-commons", "ref": "v0.3.0" },
+  "source": { "repo": "solvek/predok-commons", "ref": "v0.4.0" },
   "types": false,
   "readme": "skills/predok/scripts/kit/README.md",
   "copy": [
