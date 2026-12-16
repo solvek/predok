@@ -234,3 +234,8 @@ export function serialise(lang) {
   for (const [k, f] of Object.entries(fn)) parts.push(`${JSON.stringify(k)}:${f.toString()}`);
   return `{${parts.join(",")}}`;
 }
+
+/** The chart texts of every language as one JavaScript object source, `{uk:{…},en:{…}}`: the app page picks the language when the data arrives. */
+export function serialiseAll() {
+  return `{${Object.keys(chart).map((lang) => `${JSON.stringify(lang)}:${serialise(lang)}`).join(",")}}`;
+}

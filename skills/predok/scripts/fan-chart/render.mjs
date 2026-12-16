@@ -30,27 +30,11 @@
 //          and the record date for sorting
 //   Without `src` / `cit` the page has no "Sources" panel.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chart, serialise } from "./i18n.mjs";
+import { renderPage } from "./page.mjs";
 
-const here = dirname(fileURLToPath(import.meta.url));
-
-/** Page HTML for the data; pure, so other scripts can call it. */
-export function renderPage({ rows, forks = [], src = {}, cit = {} }, { lang = "uk", show = 5, title = "", date = new Date().toLocaleDateString("sv-SE") } = {}) {
-  if (!chart[lang]) throw new Error(`Unknown language "${lang}": ${Object.keys(chart).join(", ")}`);
-  if (!Number.isInteger(show) || show < 1 || show > 5) throw new Error("--show must be an integer from 1 to 5");
-  return readFileSync(join(here, "template.html"), "utf8")
-    .replace("__DATA__", () => JSON.stringify(rows))
-    .replace("__FORKS__", () => JSON.stringify(forks))
-    .replace("__SRC__", () => JSON.stringify(src))
-    .replace("__CIT__", () => JSON.stringify(cit))
-    .replace("__I18N__", () => serialise(lang))
-    .replace("__TITLE__", () => JSON.stringify(title))
-    .replace("__SHOW__", () => String(show))
-    .replaceAll("__LANG__", lang)
-    .replaceAll("__DATE__", date);
-}
+export { renderPage };
 
 function main() {
   const args = process.argv.slice(2);

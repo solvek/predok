@@ -56,6 +56,8 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 .links a.scan{border-color:var(--accent)}
 .links .off{font-size:12px;padding:3px 9px;border-radius:6px;border:1px dashed var(--border);color:var(--muted)}
 .empty{font-size:13px;color:var(--ink2);padding:6px 0 12px}
+html.app #ev{position:static;max-height:none}
+.wait{font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -82,9 +84,12 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 </div>
 <p class="foot" id="foot"></p>
 </main>
+<script>__BRIDGE__</script>
 <script>
-const BASE=__DATA__,FORKS=__FORKS__.sort((a,b)=>a.n-b.n),SHOW=__SHOW__,DATE='__DATE__',T=__I18N__,TITLE=__TITLE__;
-const SRC=__SRC__,CIT=__CIT__,HAS_SRC=Object.keys(CIT).length>0;
+const APP=typeof window.reportApp==='object'?window.reportApp:null;
+const TXT=__I18N__;
+let BASE,FORKS,SHOW,DATE,T,TITLE,SRC,CIT,HAS_SRC,LV,ST;
+function load(d){BASE=d.rows;FORKS=(d.forks||[]).slice().sort((a,b)=>a.n-b.n);SHOW=d.show;DATE=d.date;T=APP?(TXT[d.lang]||TXT.uk):TXT;TITLE=d.title||'';SRC=d.src||{};CIT=d.cit||{};HAS_SRC=Object.keys(CIT).length>0;LV=T.levels;ST=T.states}
 const sel={};let D=[],V=[],by={},live=[],root=1,mode='chain',view='fan';
 function gen(n){return Math.floor(Math.log2(n))}
 function above(k,n){if(k<=n)return false;while(k>n)k=Math.floor(k/2);return k===n}
@@ -101,7 +106,7 @@ function ownB(f,i){const o=f.own&&f.own[i];if(!o)return'';return yr(o.b||(i===0?
 function prob(f){return f&&f.probs?f.probs[sel[f.n]||0]:null}
 function pick(n,i){sel[n]=i;hide();render()}
 function cycle(n){const f=forkAt(n);if(f)pick(n,((sel[n]||0)+1)%f.labels.length)}
-function hashSave(){const q=[];if(root>1)q.push('n='+root);if(view!=='fan')q.push('v='+view);history.replaceState(null,'',q.length?'#'+q.join('&'):location.pathname+location.search)}
+function hashSave(){if(APP)return;const q=[];if(root>1)q.push('n='+root);if(view!=='fan')q.push('v='+view);history.replaceState(null,'',q.length?'#'+q.join('&'):location.pathname+location.search)}
 function go(n){root=n;hide();render();try{hashSave()}catch(e){}}
 function forks(){document.getElementById('forks').innerHTML=live.map(f=>`<div class="fork"><span>${esc(T.forkOf(f.who))}</span>${f.labels.map((l,i)=>{const b=ownB(f,i);return`<button class="${(sel[f.n]||0)===i?'on':''}" onclick="pick(${f.n},${i})">${b?esc(T.born)+' '+b+' · ':''}${esc(l)}${f.probs&&f.probs[i]?' · '+pc(f.probs[i].p):''}</button>`}).join('')}</div>`).join('')}
 function head(){const r=by[root],G=Math.max(...V.map(v=>v.g)),f=by[root*2],m=by[root*2+1];
@@ -109,8 +114,6 @@ document.getElementById('ttl').textContent=(TITLE||T.title)+': '+r.name;
 document.getElementById('sub').textContent=(view==='sq'?T.subSq:T.sub)(DATE,r.name,G?T.gen.slice(1,G+1).join(', '):'',f?f.name:'',m?m.name:'');
 const path=[];for(let k=root;k>=1;k=Math.floor(k/2))path.unshift(k);
 document.getElementById('nav').innerHTML=root===1?`<span>${esc(T.navHint)}</span>`:`<button onclick="go(1)" title="${esc(T.home)}">⌂ ${esc(by[1].name)}</button>`+path.slice(1).map(k=>'<span>›</span>'+(k===root?`<span style="color:var(--ink)">${esc(by[k].name)}</span>`:`<button class="crumb" onclick="go(${k})">${esc(by[k].name)}</button>`)).join('')}
-const LV=T.levels;
-const ST=T.states;
 const dark=matchMedia('(prefers-color-scheme: dark)').matches;
 // Palette of predok.ai: confirmed deep green, probable teal, conjecture pale blue; lightness is monotonic, so the
 // order reads without colour. A conflict and an ambiguity have their own warm colours, which replace the level colour.
@@ -195,6 +198,7 @@ document.getElementById('kpis').innerHTML=KG?[3,2,1].map(k=>`<div class="kp"><b>
 function legend(){const sw=c=>`<span style="width:12px;height:12px;border-radius:2px;background:${c}"></span>`;document.getElementById('leg').innerHTML=[3,2,1].map(k=>`<span>${sw(PAL[k][0])}${LV[k]}</span>`).join('')+['disputed','ambiguous'].map(k=>`<span>${sw(PAL[k][0])}${ST[k]}</span>`).join('')+(KG?`<span>${esc(T.counters)} — ${T.gen[KG]}</span>`:'')}
 function setView(v){view=v;document.getElementById('vFan').classList.toggle('on',v==='fan');document.getElementById('vSq').classList.toggle('on',v==='sq');hide();render();try{hashSave()}catch(e){}}
 function setMode(m){mode=m;document.getElementById('bChain').classList.toggle('on',m==='chain');document.getElementById('bLink').classList.toggle('on',m==='link');render()}
+function boot(){
 document.title=TITLE||T.title;
 document.getElementById('vFan').textContent=T.viewFan;
 document.getElementById('vSq').textContent=T.viewSq;
@@ -203,8 +207,12 @@ document.getElementById('bChain').textContent=T.modeChain;
 document.getElementById('bLink').textContent=T.modeLink;
 document.getElementById('foot').textContent=(HAS_SRC?T.footSrc:'')+T.foot;
 if(HAS_SRC)document.getElementById('layout').classList.add('src');else document.querySelector('main').style.maxWidth='760px';
-try{const h=/n=(\d+)/.exec(location.hash);if(h)root=+h[1];if(/v=sq/.test(location.hash))view='sq'}catch(e){}
-setView(view);
+if(!APP)try{const h=/n=(\d+)/.exec(location.hash);if(h)root=+h[1];if(/v=sq/.test(location.hash))view='sq'}catch(e){}
+setView(view)}
+if(APP){document.documentElement.classList.add('app');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a){e.preventDefault();APP.openLink(a.href)}});
+document.getElementById('ttl').className='wait';document.getElementById('ttl').textContent=APP.waiting;
+APP.onData(d=>{root=1;mode='chain';view='fan';evF='all';for(const k in sel)delete sel[k];document.getElementById('ttl').className='';load({rows:d.data.rows,forks:d.data.forks,src:d.data.src,cit:d.data.cit,show:d.show||5,date:d.date||new Date().toLocaleDateString('sv-SE'),lang:d.lang||'uk',title:d.title});document.documentElement.lang=d.lang||'uk';boot()})}
+else{load({rows:__DATA__,forks:__FORKS__,src:__SRC__,cit:__CIT__,show:__SHOW__,date:'__DATE__',lang:'__LANG__',title:__TITLE__});boot()}
 </script>
 </body>
 </html>

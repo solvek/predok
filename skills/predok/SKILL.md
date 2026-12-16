@@ -131,8 +131,20 @@ the manual, `references/principles/proof-standard.md`, section
   parent links with level and state; it does not need GLX. Build the data from
   whatever the folder holds (GLX, GEDCOM, a table, Markdown notes).
 
+- **Two ways to show it.** If the client shows apps (web ChatGPT, Claude on the
+  web, desktop or mobile: the `predok` server then lists the tool `fan_chart`)
+  and you cannot write files, or the user is in a chat and not in a folder,
+  call the tool `fan_chart` with the chart data (`data`, `lang`, `title`): the
+  chart appears in the conversation, and the answer gives a link to the same
+  page for a browser (private, expires in 24 hours; tell the user so, and do
+  not repeat it in other places). The tool reads nothing and costs no units;
+  it needs the same data as `render.mjs`, so build it first. Where you can run
+  Node and write files (a coding agent in the research folder), prefer the
+  script below: the page is a file the user keeps, with no expiry. If neither
+  works, give the data and say so.
+
 Scripts, in `scripts/fan-chart/` next to this file (Node 20 or newer, no install
-for the first one):
+for the first one; they and `scripts/kit/` are generated from the Predok site, do not edit them):
 
 | Script | What it does |
 |--------|--------------|
