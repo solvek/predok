@@ -15,6 +15,18 @@ see: [online/people-search.md, archives/find-case.md, units.md]
 
 You can work with Predok in three ways: talk to it in the [chat on the site](https://predok.ai/en/help/chat), connect it as a [connector to an AI assistant](https://predok.ai/en/help/connector) (ChatGPT, Claude, Gemini and others), or install the [plugin for agents](https://predok.ai/en/help/agents) (Claude Code, Codex, OpenCode and others). What to choose is on the page [How to work with Predok](https://predok.ai/en/help). After connecting, ask in ordinary words; the assistant will turn to Predok itself and show cards with sources. Requests are counted in units — [rules of units](units.md).
 
+The simplest way is to give your AI a ready prompt; the instruction at `https://predok.ai/install` is the same for both. To an agent in a terminal or editor (Claude Code, Codex, Gemini CLI, Cursor…):
+
+```
+Install Predok by the instructions at https://predok.ai/install
+```
+
+And in ChatGPT, Claude, Gemini and other chats:
+
+```
+Walk me through connecting Predok to this chat, step by step. Instructions: https://predok.ai/install
+```
+
 ## Plugin for AI agents
 
 For agent environments (Claude Code, Gemini CLI, Cursor, Codex and others) there is the open plugin [predok-plugin](https://github.com/solvek/predok): a family-history research skill with this manual inside it, and the Predok MCP server, in one package. In Claude Code:
