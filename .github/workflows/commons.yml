@@ -1,13 +1,15 @@
-# Brings the shared report scripts (skills/predok/scripts/kit and fan-chart) up to the newest version tag
-# of the public repository named in commons.json (github.com/solvek/predok-commons): once a day and when
-# started by hand. When a newer tag exists, scripts/commons.sh --latest raises `source.ref`, rewrites the
-# copy, and this workflow commits it and starts the Skill workflow (a push made with GITHUB_TOKEN does not
-# start workflows, a workflow_dispatch does). It needs no token of another repository: the source is public.
+# Brings what the plugin takes from the public repository named in commons.json (github.com/solvek/predok-commons)
+# up to its newest version tag: the shared report scripts (skills/predok/scripts/kit and fan-chart) and the manual of
+# the skill (skills/predok/references, the English knowledge base written by its tools/manual.mjs). It runs every
+# hour, so an edited article reaches the skill within the hour of its tag, and when started by hand. When a newer
+# tag exists, scripts/commons.sh --latest raises `source.ref` and rewrites both, and this workflow commits it and
+# starts the Skill workflow (a push made with GITHUB_TOKEN does not start workflows, a workflow_dispatch does).
+# It needs no token of another repository: the source is public and the commit goes to this repository.
 name: Commons
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,21 +26,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Copy the newest tag of the shared scripts
+      - name: Take the newest tag of the shared scripts and the manual
         run: ./scripts/commons.sh --latest
 
       - name: Commit and start the Skill workflow when the copy changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A commons.json skills/predok/scripts
+          git add -A commons.json skills/predok/scripts skills/predok/references
           if git diff --cached --quiet; then
-            echo "The shared scripts are up to date."
+            echo "The shared scripts and the manual are up to date."
             exit 0
           fi
           ref="$(node -p 'require("./commons.json").source.ref')"
           git config user.name "predok-commons[bot]"
           git config user.email "support@predok.ai"
-          git commit -m "Skill: shared report scripts from predok-commons ${ref}"
+          git commit -m "Skill: shared scripts and the manual from predok-commons ${ref}"
           git push
           gh workflow run skill.yml --repo "$GITHUB_REPOSITORY" --ref main

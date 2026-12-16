@@ -25,6 +25,7 @@ reaches the other places. Change the module in `predok-commons` and take a new t
 | `html.mjs`            | `esc`: escape text for an HTML text node or a double-quoted attribute.                                                                            | Predok site, Imennyk (Gortach) |
 | `reports/kit/`        | HTML reports: embedding data in a page (`embed.mjs`), the bridge of an MCP App (`app-bridge.js`), the registry of report kinds (`registry.mjs`).  | Predok server, plugin scripts  |
 | `reports/fan-chart/`  | The report kind «confidence fan chart»: template, strings, data check, summary, and the `render.mjs` / `from-glx.mjs` / `weigh.mjs` of the skill. | Predok server, plugin scripts  |
+| `manual/`             | The knowledge base as a graph (front matter, facets, backlinks) and the manual of the Predok skill built from it (`tools/manual.mjs`).            | Plugin `solvek/predok`         |
 
 ## How to add a module
 
