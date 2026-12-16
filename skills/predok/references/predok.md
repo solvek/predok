@@ -15,17 +15,13 @@ see: [online/people-search.md, archives/find-case.md, units.md]
 
 You can work with Predok in three ways: talk to it in the [chat on the site](https://predok.ai/en/help/chat), connect it as a [connector to an AI assistant](https://predok.ai/en/help/connector) (ChatGPT, Claude, Gemini and others), or install the [plugin for agents](https://predok.ai/en/help/agents) (Claude Code, Codex, OpenCode and others). What to choose is on the page [How to work with Predok](https://predok.ai/en/help). After connecting, ask in ordinary words; the assistant will turn to Predok itself and show cards with sources. Requests are counted in units — [rules of units](units.md).
 
-The simplest way is to give your AI a ready prompt; the instruction at `https://predok.ai/install` is the same for both. To an agent in a terminal or editor (Claude Code, Codex, Gemini CLI, Cursor…):
+The simplest way is to give your AI a ready prompt:
 
 ```
 Install Predok by the instructions at https://predok.ai/install
 ```
 
-And in ChatGPT, Claude, Gemini and other chats:
-
-```
-Walk me through connecting Predok to this chat, step by step. Instructions: https://predok.ai/install
-```
+It works both in an agent environment (Claude Code, Codex, Gemini CLI, Cursor…: the agent installs everything itself) and in ChatGPT, Claude, Gemini and other chats (the assistant leads you through the steps).
 
 ## Plugin for AI agents
 
