@@ -1,8 +1,8 @@
-# Releases the skill from main, on every push that changes the skill or the plugin manifests:
+# Releases the skill from main, on every push to main:
 #
-# 1. The rolling release `skill`: the zip is rebuilt, the tag `skill` moves to this commit and the
+# 1. The rolling release `skill`: both zips are rebuilt (predok-skill.zip, and predok-skill-openai.zip for OpenAI's skill upload), the tag `skill` moves to this commit and the
 #    release is published anew (so its date is the date of the change). The stable link
-#    https://github.com/solvek/predok/releases/download/skill/predok-skill.zip always gives the skill
+#    https://github.com/solvek/predok/releases/download/skill/predok-skill.zip (and predok-skill-openai.zip) always gives the skill
 #    as it is on main; predok.ai serves it over MCP from there.
 # 2. The version release: when the version in the manifests (scripts/check-versions.sh) has no tag
 #    yet, the tag is set on this commit and a release of that version is created and marked latest.
@@ -14,17 +14,6 @@ name: Skill
 on:
   push:
     branches: [main]
-    paths:
-      - "skills/**"
-      - "plugin.json"
-      - "gemini-extension.json"
-      - ".claude-plugin/**"
-      - ".antigravity-plugin/**"
-      - ".mcp.json"
-      - "assets/**"
-      - "scripts/build-skill-zip.sh"
-      - "scripts/check-versions.sh"
-      - ".github/workflows/skill.yml"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build the skill zip
+      - name: Build the skill zips
         run: ./scripts/build-skill-zip.sh
 
       - name: Move the tag `skill` to this commit
@@ -52,11 +41,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          notes="The skill as it is on main, commit ${GITHUB_SHA}. Rebuilt on every change of the skill."
+          notes="The skill as it is on main, commit ${GITHUB_SHA}. Rebuilt on every push to main."
           if gh release view skill --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release delete skill --repo "$GITHUB_REPOSITORY" --yes
           fi
-          gh release create skill dist/predok-skill.zip --repo "$GITHUB_REPOSITORY" \
+          gh release create skill dist/predok-skill.zip dist/predok-skill-openai.zip --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "Skill (main)" --notes "$notes" --latest=false
 
       - name: Release the version when it has no tag yet
@@ -71,5 +60,5 @@ jobs:
           fi
           git tag "$version" "$GITHUB_SHA"
           git push origin "refs/tags/${version}"
-          gh release create "$version" dist/predok-skill.zip --repo "$GITHUB_REPOSITORY" \
+          gh release create "$version" dist/predok-skill.zip dist/predok-skill-openai.zip --repo "$GITHUB_REPOSITORY" \
             --verify-tag --title "$version" --generate-notes --latest

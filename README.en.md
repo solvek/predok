@@ -15,6 +15,14 @@ who lived in what is now Ukraine and neighbouring regions.
 
 ## Installation
 
+The simplest way: give your AI assistant (an agent in a terminal, or a chat in ChatGPT, Claude or Gemini) this prompt, and it installs everything itself or leads you step by step:
+
+```
+Install Predok by the instructions at https://predok.ai/install
+```
+
+Signing in with Google is up to you: the assistant tells you what to do. The same steps by hand are below.
+
 ### Claude Code
 
 In a Claude Code session:
@@ -49,8 +57,10 @@ Claude Code), otherwise `/mcp` will not show it.
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/solvek/predok
+gemini extensions install https://github.com/solvek/predok --consent
 ```
+
+The `--consent` flag skips the confirmation prompt.
 
 ### Codex
 
@@ -59,9 +69,10 @@ together.
 
 ```bash
 codex plugin marketplace add solvek/predok
+codex plugin add predok-plugin@predok
 ```
 
-Then open the plugin directory (**Plugins**) in Codex, choose the **Predok**
+Or open the plugin directory (**Plugins**) in Codex, choose the **Predok**
 marketplace and install **predok-plugin**. To enable or disable the plugin for
 a single repository, add to its `.codex/config.toml`:
 
@@ -195,7 +206,7 @@ reading are counted in units; the rules are at <https://predok.ai/en/w/units>.
 
 If you forget, the skill tells you what to do when the server asks you to sign in.
 
-After signing in, just tell the agent what you know about your ancestors: the first real request is the connection check. (An agent that installs the plugin by the [guide](https://predok.ai/help/agents.md) reminds you to sign in, makes no trial requests to the database and asks where to start the research.)
+After signing in, just tell the agent what you know about your ancestors: the first real request is the connection check. (An agent that installs the plugin by the [instructions](INSTALL.md) reminds you to sign in, makes no trial requests to the database and asks where to start the research.)
 
 ## Usage
 
@@ -226,13 +237,14 @@ skills/predok/assets/AGENTS.md  instructions template for a researcher's folder 
 skills/predok/scripts/fan-chart/  scripts of the confidence fan chart (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  script that shows the scan region behind a citation (Node: `region.mjs`)
 docs/                internal documents
-scripts/build-skill-zip.sh  builds dist/predok-skill.zip with the skill for Claude.ai
+scripts/build-skill-zip.sh  builds dist/predok-skill.zip with the skill for Claude.ai and dist/predok-skill-openai.zip for OpenAI's skill upload
 .github/workflows/   release.yml — release on a version tag; skill.yml — rolling release `skill`
 ```
 
-Every change of the skill on `main` updates the release `skill`: the archive
-`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` always
-matches `main`. The predok.ai MCP server takes it from there. When the version in `plugin.json` has no
+Every push to `main` updates the release `skill`: the archives
+`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` and `predok-skill-openai.zip` (without the page about
+the Chrome browser, which OpenAI's scan rejects) always
+match `main`. The predok.ai MCP server takes it from there. When the version in `plugin.json` has no
 tag yet, the same workflow tags the commit and creates a release of that version (Latest): to release a
 version, bump it in the manifests (`scripts/check-versions.sh`) and push to `main`.
 

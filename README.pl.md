@@ -15,6 +15,14 @@ przodków żyjących na terenie dzisiejszej Ukrainy i regionów sąsiednich.
 
 ## Instalacja
 
+Najprościej: daj swojemu asystentowi AI (agentowi w terminalu albo czatowi w ChatGPT, Claude, Gemini) ten prompt, a sam zainstaluje wszystko albo poprowadzi cię krok po kroku:
+
+```
+Zainstaluj Predok według instrukcji na https://predok.ai/install
+```
+
+Logowanie kontem Google należy do ciebie: asystent podpowie, co zrobić. Te same kroki ręcznie są poniżej.
+
 ### Claude Code
 
 W sesji Claude Code:
@@ -50,8 +58,10 @@ uruchom Claude Code ponownie), inaczej `/mcp` go nie pokaże.
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/solvek/predok
+gemini extensions install https://github.com/solvek/predok --consent
 ```
+
+Flaga `--consent` pomija pytanie o potwierdzenie.
 
 ### Codex
 
@@ -59,9 +69,10 @@ Repozytorium jest też pluginem Codex: skill i serwer MCP instalują się razem.
 
 ```bash
 codex plugin marketplace add solvek/predok
+codex plugin add predok-plugin@predok
 ```
 
-Następnie otwórz katalog pluginów (**Plugins**) w Codex, wybierz marketplace
+Albo otwórz katalog pluginów (**Plugins**) w Codex, wybierz marketplace
 **Predok** i zainstaluj **predok-plugin**. Aby włączyć lub wyłączyć plugin
 tylko dla jednego repozytorium, dodaj do jego `.codex/config.toml`:
 
@@ -224,13 +235,14 @@ skills/predok/assets/AGENTS.md  szablon instrukcji dla folderu badacza (skill pr
 skills/predok/scripts/fan-chart/  skrypty wykresu wachlarzowego wiarygodności (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  skrypt pokazujący fragment skanu za cytowaniem (Node: `region.mjs`)
 docs/                dokumenty wewnętrzne
-scripts/build-skill-zip.sh  buduje dist/predok-skill.zip ze skillem dla Claude.ai
+scripts/build-skill-zip.sh  buduje dist/predok-skill.zip ze skillem dla Claude.ai i dist/predok-skill-openai.zip do wgrywania skilli w OpenAI
 .github/workflows/   release.yml — wydanie na tag wersji; skill.yml — ruchome wydanie `skill`
 ```
 
-Każda zmiana skilla w `main` aktualizuje wydanie `skill`: archiwum
-`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` zawsze
-odpowiada `main`. Serwer MCP predok.ai pobiera je stamtąd. Gdy wersja z `plugin.json` nie ma jeszcze
+Każdy push do `main` aktualizuje wydanie `skill`: archiwa
+`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` i `predok-skill-openai.zip` (bez strony o
+przeglądarce Chrome, którą odrzuca skan OpenAI) zawsze
+odpowiadają `main`. Serwer MCP predok.ai pobiera je stamtąd. Gdy wersja z `plugin.json` nie ma jeszcze
 tagu, ten sam workflow taguje commit i tworzy wydanie tej wersji (Latest): aby wydać wersję, wystarczy
 podnieść ją w manifestach (`scripts/check-versions.sh`) i wypchnąć do `main`.
 

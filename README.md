@@ -15,6 +15,14 @@
 
 ## Встановлення
 
+Найпростіше: віддай ШІ-асистентові (агенту в терміналі чи чату в ChatGPT, Claude, Gemini) цей промпт, і він сам встановить усе потрібне або крок за кроком проведе тебе:
+
+```
+Встанови Predok за інструкцією на https://predok.ai/install
+```
+
+Увійти через Google має ти сам: асистент підкаже, що зробити. Нижче ті самі кроки вручну.
+
 ### Claude Code
 
 У сесії Claude Code:
@@ -50,8 +58,10 @@ claude plugin install predok-plugin@predok --scope local
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/solvek/predok
+gemini extensions install https://github.com/solvek/predok --consent
 ```
+
+Прапорець `--consent` пропускає запит підтвердження.
 
 ### Codex
 
@@ -59,9 +69,10 @@ gemini extensions install https://github.com/solvek/predok
 
 ```bash
 codex plugin marketplace add solvek/predok
+codex plugin add predok-plugin@predok
 ```
 
-Потім відкрий каталог плагінів (**Plugins**) у Codex, обери маркетплейс
+Або відкрий каталог плагінів (**Plugins**) у Codex, обери маркетплейс
 **Predok** і встанови **predok-plugin**. Щоб увімкнути чи вимкнути плагін лише
 для одного репозиторію, додай у його `.codex/config.toml`:
 
@@ -194,7 +205,7 @@ MCP-сервер використовує OAuth: вхід через облік�
 
 Якщо забудеш — скіл сам підкаже, що робити, коли сервер попросить вхід.
 
-Після входу просто опиши агенту, що знаєш про своїх предків: перший справжній запит і є перевіркою підключення. (Агент, який встановлює плагін за [інструкцією](https://predok.ai/help/agents.md), сам нагадає про вхід, не робитиме пробних запитів до бази й спитає, з чого почати дослідження.)
+Після входу просто опиши агенту, що знаєш про своїх предків: перший справжній запит і є перевіркою підключення. (Агент, який встановлює плагін за [інструкцією](INSTALL.md), сам нагадає про вхід, не робитиме пробних запитів до бази й спитає, з чого почати дослідження.)
 
 ## Використання
 
@@ -224,13 +235,14 @@ skills/predok/assets/AGENTS.md  шаблон інструкцій для тек�
 skills/predok/scripts/fan-chart/  скрипти віялової діаграми достовірності (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  скрипт, що показує фрагмент скана за цитуванням (Node: `region.mjs`)
 docs/                службові документи
-scripts/build-skill-zip.sh  збирає dist/predok-skill.zip зі скілом для Claude.ai
+scripts/build-skill-zip.sh  збирає dist/predok-skill.zip зі скілом для Claude.ai і dist/predok-skill-openai.zip для завантаження скілів в OpenAI
 .github/workflows/   release.yml — реліз на тег версії; skill.yml — рухомий реліз `skill`
 ```
 
-Кожна зміна скіла в `main` оновлює реліз `skill`: архів
-`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` завжди
-відповідає `main`. Звідти його бере MCP-сервер predok.ai. Якщо у версії з `plugin.json` ще немає тегу,
+Кожен пуш у `main` оновлює реліз `skill`: архіви
+`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` і `predok-skill-openai.zip` (без сторінки про
+браузер Chrome, яку відхиляє перевірка OpenAI) завжди
+відповідають `main`. Звідти його бере MCP-сервер predok.ai. Якщо у версії з `plugin.json` ще немає тегу,
 той самий workflow ставить тег на коміт і створює реліз цієї версії (Latest): щоб випустити версію,
 досить підняти її в маніфестах (`scripts/check-versions.sh`) і запушити в `main`.
 
