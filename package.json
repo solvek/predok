@@ -1,6 +1,6 @@
 {
   "name": "opencode-predok",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Predok (predok.ai) for OpenCode: the Predok MCP server and the genealogy research skill for Ukraine.",
   "type": "module",
   "exports": {

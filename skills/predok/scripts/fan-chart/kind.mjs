@@ -193,17 +193,31 @@ export const fanChartKind = {
   dataSchema: {
     type: "object",
     description:
-      "Chart data. Format: rows (the people by Sosa–Stradonitz sector n: 1 is the root, 2n the father, 2n+1 the mother), optional forks, src, cit. See the skill section Confidence fan chart.",
+      "Chart data: the ancestors of one root person, each placed in a sector of the fan, with the confidence of every parent link. " +
+      "Build it from what the research found (Predok answers, the user's own facts): a person with no record still gets a row, with l = 0 or 1.",
     properties: {
       rows: {
         type: "array",
         description:
-          "People: { n, id?, name, b?, d?, l?, s?, t?, alt?, skip?, fk? }. l is the level of the link to the child: 3 confirmed, 2 probable, 1 conjecture, 0 none; s is disputed or ambiguous; b and d are dates such as 1836-04-02 or ABT 1836.",
+          "One row per person: { n, name, id?, b?, d?, l?, s?, t?, alt?, skip?, fk? }. " +
+          "n is the sector by Sosa–Stradonitz, counted from the root: 1 the root, 2n the father of n, 2n+1 the mother of n. " +
+          "name is a short name; b and d are birth and death dates such as 1836-04-02, ABT 1836, BET 1867 AND 1868. " +
+          "id is the person's id (a Predok id such as I123 works), the key into src. " +
+          "l is the confidence of the link to the child (sector n/2 rounded down): 3 confirmed by a document, 2 probable, 1 conjecture, 0 no assertion; the root has none. " +
+          "s marks the link disputed or ambiguous. t is a short note on what the link rests on; alt a line about other candidates. " +
+          "skip: in a common ancestor, the sector of the ambiguous link it goes around; fk: 1 when s is doubt about who the person is (a fork on her).",
         items: {
           type: "object",
           properties: {
             n: { type: "integer", minimum: 1 },
             name: { type: "string" },
+            id: { type: "string" },
+            b: { type: "string" },
+            d: { type: "string" },
+            l: { type: "integer", minimum: 0, maximum: 3 },
+            s: { type: "string", enum: ["disputed", "ambiguous"] },
+            t: { type: "string" },
+            alt: { type: "string" },
           },
           required: ["n", "name"],
         },
@@ -211,18 +225,24 @@ export const fanChartKind = {
       forks: {
         type: "array",
         description:
-          "Doubt about who a person is: { n, who, labels[], probs?[], own?[], alts: rows[][] }.",
+          "Optional. Doubt about who a person is, when several candidates fit and no document decides: " +
+          "{ n, who, labels, probs?, own?, alts }. n is the sector of the person in doubt; labels[0] names the main version, labels[i] the i-th alternative; " +
+          "probs[i] is { p, lo, hi } or null (never a probability without its range); own[i] is { b?, d? }, the candidate's own dates; " +
+          "alts[i] is the list of rows that replace everything above the person for the i-th alternative.",
         items: { type: "object" },
       },
       src: {
         type: "object",
         description:
-          "Sources of a person by id: { [id]: [{ cid, own: [], kid: [] }] }.",
+          "Optional, with cit: the citations of each person, by row id: { [id]: [{ cid, own, kid }] }. " +
+          "own lists her own records it holds (labels such as birth 1822, parentage, name); kid the names of children whose records name her as a parent.",
       },
       cit: {
         type: "object",
         description:
-          "Citations by cid: { src, loc?, links: [[label, url, scan 1|0]], note, d? }; url is http(s) or empty.",
+          "Optional, with src: the citations by cid: { src, loc?, links, note, d? }. src is the source title, loc the locator, " +
+          "links a list of [label, url, 1 | 0] (1 marks a scan; url is http(s), or empty for a scan not online), note the text, d the record date for sorting. " +
+          "Without src and cit the page has no Sources panel.",
       },
     },
     required: ["rows"],
