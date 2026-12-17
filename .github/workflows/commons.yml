@@ -4,6 +4,10 @@
 # hour, so an edited article reaches the skill within the hour of its tag, and when started by hand. When a newer
 # tag exists, scripts/commons.sh --latest raises `source.ref` and rewrites both, and this workflow commits it and
 # starts the Skill workflow (a push made with GITHUB_TOKEN does not start workflows, a workflow_dispatch does).
+# All Predok projects carry one version, held by predok-commons (its README, «One version for all Predok projects»):
+# when the copied scripts or the manual changed, the plugin takes the version of the new tag (scripts/set-version.sh),
+# and the Skill workflow releases it. A new tag that changes nothing the plugin carries only raises `source.ref`; the
+# plugin keeps its version.
 # It needs no token of another repository: the source is public and the commit goes to this repository.
 name: Commons
 
@@ -39,8 +43,21 @@ jobs:
             exit 0
           fi
           ref="$(node -p 'require("./commons.json").source.ref')"
+          message="Skill: shared scripts and the manual from predok-commons ${ref}"
+          if ! git diff --cached --quiet -- skills/predok/scripts skills/predok/references; then
+            version="${ref#v}"
+            current="$(node -p 'require("./plugin.json").version')"
+            if [ "$(printf '%s\n%s\n' "$current" "$version" | sort -V | tail -1)" = "$current" ]; then
+              echo "predok-commons ${ref} changes the skill, but the plugin is already at ${current}:" \
+                "raise the version in predok-commons (a new tag) and run this workflow again." >&2
+              exit 1
+            fi
+            ./scripts/set-version.sh "$version"
+            git add plugin.json package.json gemini-extension.json .claude-plugin .antigravity-plugin
+            message="${message}; version ${version}"
+          fi
           git config user.name "predok-commons[bot]"
           git config user.email "support@predok.ai"
-          git commit -m "Skill: shared scripts and the manual from predok-commons ${ref}"
+          git commit -m "$message"
           git push
           gh workflow run skill.yml --repo "$GITHUB_REPOSITORY" --ref main
