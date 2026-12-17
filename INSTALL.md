@@ -148,25 +148,24 @@ needs web access.
 
 ### ChatGPT (web only, not the mobile app)
 
-Per OpenAI's help (checked 2026-12-16): adding your own MCP server is for **Business, Enterprise and Edu**
-workspaces, on the web; an administrator may have to allow it. It is not offered on personal Free, Go,
-Plus or Pro plans.
+Works on personal plans too, no developer mode needed (added by the owner of Predok on a personal account,
+2026-12-17). In a Business, Enterprise or Edu workspace an administrator may have to allow it. Do not
+tell the user their plan cannot do it.
 
-1. Open https://chatgpt.com/plugins. If Predok appears in the plugin directory, install it from there and
+1. Open **Settings → Plugins → Browse catalog** (or go straight to https://chatgpt.com/plugins). If Predok appears in the plugin directory, install it from there and
    skip to step 4.
-2. Otherwise, with a plan that allows it: **+** → **Add custom MCP server**. Name `Predok`, server URL
-   `https://api.predok.ai/mcp`, authentication **OAuth**. Tick the box that confirms you understand, then
-   **Create as a plugin**.
+2. Otherwise press **Add** (top right) → **Add custom MCP server**. Name `Predok`, connection
+   **Server URL** `https://api.predok.ai/mcp`, authentication **OAuth**; the icon and description are
+   optional. Tick the box that confirms you understand, then **Create as a plugin**.
 3. Predok's sign-in page opens: sign in with Google and allow Predok to read. Then install the plugin.
 4. In a conversation type **@** and choose Predok.
 
-If the user's plan or workspace has no such option, say so plainly and send them to the chat on the site,
-https://predok.ai/chat (works without any assistant subscription), or let them ask the workspace
-administrator.
+If the user does not see **Add custom MCP server** (the mobile app, or a workspace where an administrator
+turned it off), say so and send them to the chat on the site, https://predok.ai/chat (works without any
+assistant subscription), or let them ask the workspace administrator.
 
-Optional skill (Business, Enterprise, Healthcare and Edu only): download
-https://github.com/solvek/predok/releases/download/skill/predok-skill-openai.zip and upload it where
-ChatGPT offers skills; use this file, not `predok-skill.zip`.
+Optional skill: download https://github.com/solvek/predok/releases/download/skill/predok-skill-openai.zip
+and upload it in **Plugins → Skills → Add**; use this file, not `predok-skill.zip`.
 
 ### Gemini (web)
 
