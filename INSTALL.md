@@ -6,13 +6,16 @@ files with call numbers and scans, each fact tied to its source. It comes as two
 - the **MCP server** `https://api.predok.ai/mcp` (name `Predok`, sign-in by OAuth with Google): the data;
 - the **skill** `predok` (this repository, `skills/predok/`): the research method, which reads the manual.
 
-The user asked you to set Predok up. Talk to the user in their language. First work out where you run,
-then follow **A** or **B**, then **Common rules**.
+The user asked you to set Predok up **in the assistant you are**. Talk to the user in their language.
+You know what you are: do not ask the user where to install it, do not list other assistants or tools, and
+do not explain what you cannot do. Go straight to the one part below that is about you, then
+**Common rules**.
 
 - **A. You can run shell commands on the user's machine** (Claude Code, Codex, Gemini CLI, OpenCode,
   Cursor agent, other coding agents): you install everything yourself.
-- **B. You are a chat assistant on the web or in an app** (ChatGPT, Claude.ai, Gemini, others): you cannot
-  install anything. You lead the user through the steps.
+- **B. You are a chat assistant on the web or in an app** (ChatGPT, Claude.ai, Gemini, others): the user
+  adds Predok to this very chat, and you lead them through the steps of your own product. Never mention
+  terminals, shells, local machines or the harnesses of part A.
 
 ## A. You can run commands
 
@@ -122,8 +125,10 @@ custom connector / custom MCP server" and enter the same three things:
 - server address: `https://api.predok.ai/mcp`
 - authentication: OAuth (the sign-in page of Predok opens; the user signs in with Google)
 
-First ask which assistant and which plan they use, then follow the matching part. Be honest about what the
-plan allows; do not promise what you are unsure of.
+Your first reply is step 1 of your own product (ChatGPT follows "ChatGPT", Claude follows "Claude.ai",
+Gemini follows "Gemini"), with no preamble and no question about which assistant it is. If the plan
+matters, say in one sentence which plans have the feature, and still give the steps: the user knows their
+plan better than you. Do not promise what you are unsure of.
 
 ### Claude.ai
 
