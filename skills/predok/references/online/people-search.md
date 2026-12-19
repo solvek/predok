@@ -3,7 +3,7 @@ title: "Searching for ancestors in databases"
 description: "Where to search for a specific person by name: Predok first, then Ukrainian indexes, databases of the repressed, of the fallen in the First and Second World Wars, of refugees, Polish and Belarusian resources, surname maps, communities."
 lang: en
 url: https://predok.ai/en/w/online/people-search
-updated: 2026-12-02
+updated: 2026-12-19
 see: [../predok.md, ../sources/other-documents.md, ../sources/military.md]
 ---
 
@@ -40,7 +40,6 @@ Search with several forms of the name and surname: Ukrainian, Russian, Polish, L
 | --- | --- |
 | [National Bank of the Repressed](https://www.reabit.org.ua/nbr/) | the database of the repressed of the "Rehabilitated by History" project |
 | [Open List](https://ru.openlist.wiki/) | open list of victims of political repression in the USSR, over 3.3 million records (interface in Russian) |
-| [Ukrainian Martyrology](https://martyrology.org.ua/) | the repressed and victims of the Second World War |
 | [Neskorena Bukovyna](https://neskorena-bukovyna.com.ua) | documents on repression in Bukovyna: lists of criminal cases with numbers |
 
 The file of a repressed person (criminal or filtration file) often contains a questionnaire with the place of birth, the composition of the family, an address — a valuable source for the 20th century ([other documents](../sources/other-documents.md)).
@@ -52,6 +51,7 @@ The file of a repressed person (criminal or filtration file) often contains a qu
 | [Arolsen Archives](https://collections.arolsen-archives.org/en/search) | documents of people persecuted by the Nazis, forced labourers (Ostarbeiters), displaced persons after the war |
 | [Straty.pl](https://straty.pl/szukaj-osoby.php) | a Polish database of victims of the German occupation of 1939–1945 among citizens of interwar Poland, including those from the lands of present-day Western Ukraine |
 | [Pamiat naroda](https://pamyat-naroda.ru/heroes) | killed, missing and decorated soldiers of the Red Army; a Russian state resource; from Ukraine it opens only through a [VPN](index.md#sites-closed-to-ukraine) |
+| [Ukrainian Martyrology](https://martyrology.org.ua/) | Soviet servicemen from Ukraine killed or missing, and those buried on its territory: over 700 thousand records from 13 regions (the rest in progress), scans of death notices, alphabetical books of military registration offices and the volumes of the "Book of Memory of Ukraine"; a portal of the National Museum of the History of Ukraine in the Second World War |
 
 ## The First World War
 
@@ -62,6 +62,12 @@ The file of a repressed person (criminal or filtration file) often contains a qu
 | [Participants of the First World War (gwar.mil.ru)](https://gwar.mil.ru/heroes/) | losses and awards in the army of the Russian Empire; a Russian state resource; from Ukraine it opens only through a [VPN](index.md#sites-closed-to-ukraine) |
 
 More on military records — [military records](../sources/military.md). A man from Galicia or Bukovyna born about 1865–1900 most likely served in the Austro-Hungarian army, not the Russian one. The basic military record sheets (Grundbuchblätter) of Galician and Bukovynian soldiers born from 1865 on are kept at CSHAL, f. 780; an alphabetical index to them is the [Wojak](https://wojak.genealodzy.pl/index.php) project ([explanation by the Vienna War Archive](https://www.statearchives.gv.at/tasks-and-organisation/kriegsarchiv-information-in-brief/tips-for-researchers1/Researching-in-the-Kriegsarchiv/I-am-looking-for-an-officer-an-NCO-or-a-private-soldier-from-the-period-18681918-after-the-introduction-of-conscription.html)).
+
+## The struggle for independence, 1917–1924
+
+| Resource | What is there |
+| --- | --- |
+| [Names of Independent Ukraine](https://db.geroika.org.ua/en/home.html) | soldiers of the armies of the Central Rada, the Ukrainian State, the UNR and the UHA; only those whose service is confirmed by archival documents (lists, award recommendations, personnel files); search by name; a project of the Heroika foundation |
 
 ## Refugees of 1915–1918
 
@@ -94,7 +100,7 @@ More — [Poland](../countries/poland.md).
 
 A rare surname is often "tied" to a few villages. Its distribution suggests where to search.
 
-- [Liudy Ukrainy](http://ludy.pp.ua/) — where a surname or a set of ancestral surnames is most common; you can enter several family surnames at once.
+- [Liudy Ukrainy](http://ludy.pp.ua/) — its strength is the search by a **combination of ancestral surnames**. Enter several family surnames (from the father's and the mother's lines), and it shows the districts and villages where these surnames occur together: that is where the family most likely came from. The rarer the surnames and the more of them, the better the estimate; one common surname gives a blurred picture.
 - [ridni.org](http://ridni.org/) — distribution of a surname in Ukraine.
 - [Distribution of surnames in Poland](http://nlp.actaforte.pl:8080/Nomina/Ndistr).
 - [AtlasDNA](https://atlasdna.app/uk) — haplogroups on a map ([genetic genealogy](../genetics/index.md)).

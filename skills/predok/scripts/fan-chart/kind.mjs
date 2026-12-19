@@ -152,6 +152,20 @@ const TEXT = {
     forks: (n) => ` Forks (several versions of a person): ${n}.`,
     cits: (n) => ` Sources in the panel: ${n}.`,
   },
+  pl: {
+    title: "Wachlarzowy wykres wiarygodności",
+    line: (root, up, levels, flags, forks, cits) =>
+      `${root}: przodków na wykresie: ${up}. Związki: ${levels}.${flags}${forks}${cits}`,
+    levels: {
+      3: "potwierdzone",
+      2: "prawdopodobne",
+      1: "przypuszczenie",
+      0: "bez twierdzenia",
+    },
+    flags: (d, a) => ` Sprzeczności: ${d}, niejednoznaczności: ${a}.`,
+    forks: (n) => ` Rozwidleń (kilka wersji osoby): ${n}.`,
+    cits: (n) => ` Źródeł w panelu: ${n}.`,
+  },
 };
 
 /** A short text for a client that cannot show the page: who is at the centre and how sure the links are. */
@@ -188,7 +202,7 @@ function render(data, options = {}) {
 
 export const fanChartKind = {
   id: "fan-chart",
-  titles: { uk: TEXT.uk.title, en: TEXT.en.title },
+  titles: { uk: TEXT.uk.title, en: TEXT.en.title, pl: TEXT.pl.title },
   /** JSON Schema of `data`, as the tool shows it to a client; `validate` is the full check. */
   dataSchema: {
     type: "object",

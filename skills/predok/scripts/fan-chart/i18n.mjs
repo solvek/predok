@@ -1,6 +1,6 @@
 // Texts of the fan chart page (`chart`), of the data builder (`build`) and of the weighing report (`report`).
 // The page functions are serialised into the HTML with `serialise`, so they must be self-contained.
-// Add a language by adding a key to each of the three tables; `uk` and `en` exist.
+// Add a language by adding a key to each of the three tables; `uk`, `en` and `pl` exist.
 
 export const chart = {
   uk: {
@@ -166,6 +166,91 @@ export const chart = {
         n ? `${n} citations, ${sc} with a scan` : "no citations",
     },
   },
+  pl: {
+    title: "Wiarygodność rodowodu",
+    aria: "Wachlarzowy wykres wiarygodności gałęzi rodowodu",
+    ariaSq: "Kwadratowy wykres wiarygodności gałęzi rodowodu",
+    viewGroup: "Widok wykresu",
+    viewFan: "Wachlarz",
+    viewSq: "Kwadrat",
+    colRoot: "Środek",
+    modeChain: "Łańcuch do środka",
+    modeLink: "Pojedynczy związek",
+    gen: [
+      "",
+      "rodzice",
+      "dziadkowie",
+      "pradziadkowie",
+      "prapradziadkowie",
+      "3× pradziadkowie",
+    ],
+    levels: {
+      3: "potwierdzone",
+      2: "prawdopodobne",
+      1: "przypuszczenie",
+      0: "brak twierdzenia",
+    },
+    states: { disputed: "sprzeczność", ambiguous: "niejednoznaczność" },
+    counters: "liczniki",
+    about: "ok.",
+    born: "ur.",
+    died: "zm.",
+    navHint: "Kliknięcie osoby czyni ją środkiem wykresu.",
+    home: "Wróć do osoby głównej",
+    mainPerson: "Osoba główna badania",
+    centre: "Środek wykresu",
+    linkToChild: "Związek z dzieckiem",
+    weakestLink: "Najsłabsze ogniwo",
+    allConfirmed: "wszystkie ogniwa potwierdzone",
+    probability: "Prawdopodobieństwo tej wersji",
+    range: "przedział",
+    weighed: "ważenie",
+    switchedBy: "przełącza znaczek ⇄",
+    clickCentre: "Kliknij, aby uczynić środkiem wykresu",
+    switchLabel: "Przełącz kandydata",
+    clickSources: "Kliknij, aby przenieść do środka i pokazać źródła",
+    srcTitle: "Źródła",
+    srcAll: "Wszystkie",
+    srcScans: "Tylko ze skanami",
+    srcOwn: "O samej osobie",
+    srcKid: "We wpisach dzieci",
+    srcNone: "Drzewo nie ma cytowań przypisanych do tej osoby.",
+    kidChip: "dziecko",
+    kidTitle: "Wpis dziecka, w którym ta osoba jest ojcem lub matką",
+    sheet: "k.",
+    expand: "Kliknij, aby rozwinąć",
+    footSrc:
+      "Panel „Źródła” pokazuje wszystkie cytowania o osobie w środku wykresu: jej własne wpisy (urodzenie, ślub, zgon, imię, pochodzenie) " +
+      "i wpisy dzieci, w których nazwano ją ojcem lub matką, z linkami do karty wpisu i do skanów. ",
+    foot:
+      "Widok można przełączyć: wachlarz albo kwadrat (pokolenia w kolumnach od lewej do prawej). " +
+      "Kliknięcie osoby czyni ją środkiem wykresu; kliknięcie środka — o pokolenie w dół; przycisk „⌂” wraca do osoby głównej. " +
+      "Lata życia pochodzą ze zdarzeń urodzenia i zgonu; „~” to rok przybliżony, brak lat — brak danych. " +
+      "Poziomy: potwierdzone (dwa niezależne dokumenty), prawdopodobne, przypuszczenie. Pomarańczowy — sprzeczność wpisów; " +
+      "żółty — niejednoznaczność (kilku kandydatów); kolor stanu zastępuje kolor poziomu, a poziom widać wtedy w podpowiedzi. " +
+      "Kandydatów przełącza znaczek ⇄ na rozwidleniu lub przyciski nad wykresem. " +
+      "Odsetki to prawdopodobieństwo wersji według zważonych argumentów; to subiektywna ocena z szerokim przedziałem, a nie dowód.",
+    fn: {
+      forkOf: (who) => `Rozwidlenie — która to „${who}”:`,
+      sub: (date, name, gens, f, m) =>
+        `Stan na ${date}. Środek — ${name}` +
+        (gens
+          ? `; na zewnątrz — ${gens}. Lewa połowa to linia ojca${f ? " (" + f + ")" : ""}, prawa — linia matki${m ? " (" + m + ")" : ""}.`
+          : "; drzewo nie ma przodków tej osoby."),
+      subSq: (date, name, gens, f, m) =>
+        `Stan na ${date}. Środek — ${name}` +
+        (gens
+          ? `; po prawej — ${gens}. Górna połowa to linia ojca${f ? " (" + f + ")" : ""}, dolna — linia matki${m ? " (" + m + ")" : ""}.`
+          : "; drzewo nie ma przodków tej osoby."),
+      switchTitle: (who) =>
+        `Przełącz kandydata: która to „${who}” (z innymi rodzicami i datami)`,
+      clickDown: (name) => `Kliknij, aby zejść o pokolenie w dół (${name})`,
+      weakest: (name) => `${name} → rodzice`,
+      chainTo: (name) => `Łańcuch do środka (${name})`,
+      srcCount: (n, sc) =>
+        n ? `cytowań: ${n}, ze skanem: ${sc}` : "brak cytowań",
+    },
+  },
 };
 
 export const build = {
@@ -211,6 +296,29 @@ export const build = {
       predok: "Predok",
       agad: "AGAD scan",
       scan: "Scan",
+      fs: "FamilySearch",
+      other: "Link",
+    },
+  },
+  pl: {
+    noAssertion: "Brak twierdzenia",
+    alt: "Alternatywa: ",
+    doubtful:
+      "Osoba budzi wątpliwości: jest kilku kandydatów (rozwidlenie na tej osobie). ",
+    shared: (label, note) =>
+      `Wspólny przodek gałęzi pokazanej i alternatywnej (${label}), więc niejednoznaczność go nie dotyczy; poziom to słabsza z dwóch ścieżek. ${note}`,
+    summary: (rows, forks, cits, out) =>
+      `osób: ${rows}, rozwidleń: ${forks}, cytowań: ${cits} -> ${out}`,
+    events: { birth: "urodzenie", death: "zgon", marriage: "ślub" },
+    props: { name: "imię", date: "data", type: "związek", place: "miejsce" },
+    claim: "twierdzenie",
+    origin: "pochodzenie",
+    relation: "związek",
+    note: "uwaga",
+    links: {
+      predok: "Predok",
+      agad: "Skan AGAD",
+      scan: "Skan",
       fs: "FamilySearch",
       other: "Link",
     },
@@ -265,6 +373,30 @@ export const report = {
       low: "low (conjecture)",
     },
     why: "Reasons for the weights",
+  },
+  pl: {
+    title: (q) => `Ważenie: ${q}`,
+    note: (file, date) =>
+      `Wygenerowano przez \`weigh.mjs\` z \`${file}\` (${date}). Liczby to subiektywne oceny; wartość leży w jawnych argumentach i we wrażliwości, a nie w dokładności.`,
+    hypotheses: "Hipotezy",
+    prior: "a priori",
+    ach: "Tabela ACH (C — zgodne, N — neutralne, I — sprzeczne)",
+    argument: "Argument",
+    kind: "Rodzaj",
+    range: "przedział",
+    inconsistencies: (a, b, s1, s2) =>
+      `Suma sprzeczności (mniej — lepiej): ${a} ${s1}, ${b} ${s2}.`,
+    bayes: "Ocena bayesowska",
+    sensitivity: (h, lo, hi) =>
+      `Wrażliwość (wszystkie argumenty na dolnej / górnej granicy): P(${h}) od ${lo} do ${hi}`,
+    levelFor: (h, l) => `Poziom dla ${h}: **${l}**`,
+    levelOf: (h, l) => `dla ${h}: ${l}`,
+    levels: {
+      high: "high (potwierdzone) — tylko przy dwóch niezależnych dokumentach",
+      medium: "medium (prawdopodobne)",
+      low: "low (przypuszczenie)",
+    },
+    why: "Uzasadnienie wag",
   },
 };
 

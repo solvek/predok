@@ -3,7 +3,7 @@ title: "Search strategies by situation"
 description: "Search routes for typical situations: only a name is known, only a village, a renamed village, an unknown religion, only a military unit, only an approximate year, only family lore, conflicting sources, lost documents, a change of place or surname."
 lang: en
 url: https://predok.ai/en/w/principles/strategies
-updated: 2026-11-26
+updated: 2026-12-19
 see: [../places.md, identity.md, ../online/people-search.md]
 ---
 
@@ -55,7 +55,7 @@ Books were kept separately by religion ([metric books](../sources/metric-books.m
 
 1. Ask [Predok](../predok.md) about the surname: where and when it occurred, in which spellings.
 2. Search for the person in other databases ([searching people](../online/people-search.md)): indexes of metric books, databases of the repressed, the fallen, Ostarbeiters.
-3. Assess the distribution of the surname by place ([Liudy Ukrainy](http://ludy.pp.ua/), [ridni.org](http://ridni.org/)): a rare surname may point to a few villages.
+3. Assess the distribution of the surname by place ([Liudy Ukrainy](http://ludy.pp.ua/), [ridni.org](http://ridni.org/)): a rare surname may point to a few villages, and several family surnames together in Liudy Ukrainy narrow the search to a few districts.
 4. Look for later family documents that name the place of birth: Soviet passports and military cards, work record books, death certificates, emigration documents.
 5. Do not attribute the first namesake found: [identifying persons](identity.md).
 

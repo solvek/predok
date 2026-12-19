@@ -2,7 +2,7 @@
 // Weigh two competing genealogical hypotheses: an ACH matrix plus Bayesian odds with a sensitivity range.
 // Needs the `yaml` package: run `npm install yaml@2.9.1` in the research folder.
 //
-//   node weigh.mjs hypotheses/<name>.yaml   ->  writes hypotheses/<name>.report.md   [--lang uk|en]
+//   node weigh.mjs hypotheses/<name>.yaml   ->  writes hypotheses/<name>.report.md   [--lang uk|en|pl]
 //
 // YAML format:
 //   question: text            date: 'YYYY-MM-DD'
@@ -48,7 +48,7 @@ async function main() {
   const R = report[lang];
   if (!file || !R) {
     console.error(
-      "Usage: node weigh.mjs hypotheses/<name>.yaml [--lang uk|en]",
+      "Usage: node weigh.mjs hypotheses/<name>.yaml [--lang uk|en|pl]",
     );
     process.exit(2);
   }

@@ -3,7 +3,7 @@ title: "Online resources for tracing ancestors in Ukraine"
 description: "Where to find digitized files and records about people online: Predok, Duck Inspector, ARCHIUM, FamilySearch, Wikisource, thematic databases, parish catalogues, sites closed to Ukraine (VPN) — and in which order to go through them."
 lang: en
 url: https://predok.ai/en/w/online
-updated: 2026-11-23
+updated: 2026-12-19
 see: [familysearch.md, people-search.md, openheritage.md, ../archives/find-case.md]
 ---
 
@@ -44,7 +44,7 @@ The resources are listed in the order in which it is worth going through them.
 | Jewish families | [JewishGen Ukraine](https://www.jewishgen.org/ukraine/), [JewishGen databases](https://www.jewishgen.org/databases/), [JRI-Poland](https://jri-poland.org/) |
 | Polish archives and indexes | [Poland](../countries/poland.md) |
 | Trees | [Rodovid](https://www.rodovid.org), [Geni](https://www.geni.com), [WikiTree](https://www.wikitree.com), [MyHeritage](https://www.myheritage.com.ua), [FamilySearch](familysearch.md#family-tree) — only as hints ([evaluating evidence](../principles/evidence.md)) |
-| Surnames | [Liudy Ukrainy](http://ludy.pp.ua/) — where a surname or a set of surnames is most common; [ridni.org](http://ridni.org/) — distribution of a surname in Ukraine |
+| Surnames | [Liudy Ukrainy](http://ludy.pp.ua/) — where a family most likely came from, by a combination of several of its surnames; [ridni.org](http://ridni.org/) — distribution of a surname in Ukraine |
 | DNA | [genetic genealogy](../genetics/index.md) |
 | Places, maps, gazetteers | [places](../places.md) |
 | Other countries | [genealogy of other countries](../countries/index.md) |

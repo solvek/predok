@@ -2,7 +2,7 @@
 // Chart data from a GLX archive (the format of the `glx` program, see the wiki page tools/glx).
 // Needs the `yaml` package: run `npm install yaml@2.9.1` in the research folder (see SKILL.md).
 //
-//   node from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk|en] [--out data.json]
+//   node from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk|en|pl] [--out data.json]
 //
 // Prints the JSON that render.mjs takes (to --out, or to stdout); it carries the root id, so render.mjs names the page
 // after the root person (`confidence-<id without "person-">.html`) and reports for different persons do not collide. Conventions of the research folder:
@@ -437,7 +437,7 @@ async function main() {
   const [treeArg] = args;
   if (!treeArg || !root) {
     console.error(
-      "Usage: node from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk|en] [--out data.json]",
+      "Usage: node from-glx.mjs <tree_dir> --root <person-id> [--depth 10] [--hypotheses <dir>] [--lang uk|en|pl] [--out data.json]",
     );
     process.exit(2);
   }
