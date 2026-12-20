@@ -285,6 +285,39 @@ cannot run, give the plain words from stdout (or compose them from the fields:
 citation, frame, `of`, kind, box, transcription, links). Anyone may use another
 tool to cut the box, if it follows the rules above.
 
+### The whole scan with its markup
+
+A citation whose page is marked up has, in the text of the `citations` reply,
+"scan with markup <link>" (`viewer` in `structuredContent`): the viewer of the
+whole page on predok.ai, with every record, line and word outlined and the
+people, events and ties read in each, with keys to walk through them. Give
+that link when the person wants to see the page; a citation without it has
+only the link to the scan. FamilySearch shows its scans only on its own site
+to a signed-in user, so on predok.ai such a page shows the markup on a blank
+sheet.
+
+When you can run commands on the person's computer and they want the real
+scan under the markup, make the page there (Node 22 or newer, no install):
+
+```
+node <skill>/scripts/viewer/scan-viewer/local.mjs C2119033 --out reports/scan-c2119033 --lang uk
+```
+
+It reads the markup of the citation from predok.ai and, for a FamilySearch
+scan, downloads the scan through the person's own Chrome: Chrome must be
+started with `--remote-debugging-port=9222` (another port: `--chrome
+http://127.0.0.1:<port>`) and signed in to FamilySearch. The tiles are loaded
+inside a FamilySearch tab and read through the DevTools protocol, so the
+person's sign-in never leaves the browser; never ask for their FamilySearch
+password. A scan an archive gives by an open address is not downloaded: the
+page loads it from there. It writes `index.html` (and `tiles/` for
+FamilySearch) into the folder and prints one line of JSON with `page`,
+`picture` (`familysearch`, `archive` or `none`) and, when something did not
+work, `note` (no Chrome, nobody signed in): the page then still shows the
+markup on a blank sheet; tell the person the note in plain words and what to
+do. Tell them where the page is and to open it in their browser. One citation
+per run, on demand; do not download every scan of a list.
+
 Never ask for or mention database tables, markup ids or segment ids: the
 reply has none, and the person does not need them.
 

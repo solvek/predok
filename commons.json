@@ -1,9 +1,12 @@
 {
-  "source": { "repo": "solvek/predok-commons", "ref": "v0.8.7" },
+  "source": { "repo": "solvek/predok-commons", "ref": "v0.8.9" },
   "types": false,
   "readme": "skills/predok/scripts/kit/README.md",
   "copy": [
     { "from": "src/reports/kit", "to": "skills/predok/scripts/kit" },
-    { "from": "src/reports/fan-chart", "to": "skills/predok/scripts/fan-chart" }
+    { "from": "src/reports/fan-chart", "to": "skills/predok/scripts/fan-chart" },
+    { "from": "src/scan-viewer", "to": "skills/predok/scripts/viewer/scan-viewer" },
+    { "from": "src/html.mjs", "to": "skills/predok/scripts/viewer/html.mjs" },
+    { "from": "src/reports/kit/embed.mjs", "to": "skills/predok/scripts/viewer/reports/kit/embed.mjs" }
   ]
 }
