@@ -28,7 +28,7 @@ Until 1917 — the Russian Empire: governorates (Volyn, partly Kyiv and Podolia)
 
 | Archive | What it holds |
 | --- | --- |
-| State Archives of Volyn Region (Lutsk) | fond 35 "Volyn Spiritual Consistory"; published a catalogue of metric books (2009) and a [supplement to it](https://volyn.archives.gov.ua/Publicat/Dopovnennya_Kat_metr.pdf) |
+| State Archives of Volyn Region (Lutsk) | fond 35 "Volyn Spiritual Consistory"; published a catalogue of metric books (2009) and a [supplement to it](https://resource.history.org.ua/item/0015585) |
 | State Archives of Rivne Region | [catalogue of metric books (2024)](https://rv.archives.gov.ua/upload/2024/September/azlMc2F2czFBeHZicWc9PQ.docx) by the Lutsk, Kremenets, Dubno, Ostroh uyezds and consistory books; an unofficial [map of metric books](https://daro-metric-map.pages.dev/) |
 | State Archives of Zhytomyr Region | books of Zhytomyr region; [FamilySearch collection "Zhytomyr, 1795–1916"](https://www.familysearch.org/search/collection/5000561) |
 | CSHAL (Lviv) | part of the Catholic and Orthodox books ([fonds](../archives/index.md#where-metric-books-are-kept)) |

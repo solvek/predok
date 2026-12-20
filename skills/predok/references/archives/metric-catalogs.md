@@ -52,8 +52,8 @@ The Chernihiv volumes cover not only metric books: vol. 10, book 1 is mostly lis
 | State Archives of Odesa Region | Consolidated catalogue of metric books, issue 1 (1797–1939): churches of the city of Odesa | 2011 | [PDF](https://archive.od.gov.ua/wp-content/uploads/2024/09/2011_katalog-1.pdf) |
 | State Archives of Odesa Region | Issue 2: Orthodox parishes (1852–1922) | 2015 | [PDF](https://archive.od.gov.ua/wp-content/old-files/PUBLIC/books/2015_katalog-2.pdf) |
 | State Archives of Odesa Region | Issue 3 (1869–1944): parishes and primării | 2026 | [PDF](https://archive.od.gov.ua/wp-content/uploads/2026/04/zvedenyj-katalog_vyp.-3.pdf) |
-| State Archives of Volyn Region | Catalogue of metric books (1600–1933) | 2009 | [PDF](https://volyn.archives.gov.ua/Publicat/Kat_metr.pdf) |
-| State Archives of Volyn Region | Supplement: accessions of 2010–2020, mostly books of 1934–1943 | about 2021 | [PDF](https://volyn.archives.gov.ua/Publicat/Dopovnennya_Kat_metr.pdf) |
+| State Archives of Volyn Region | Catalogue of metric books (1600–1933) | 2009 | [PDF](https://resource.history.org.ua/item/0008866) |
+| State Archives of Volyn Region | Supplement: accessions of 2010–2020, mostly books of 1934–1943 | about 2021 | [PDF](https://resource.history.org.ua/item/0015585) |
 
 CSHAL updates its catalogues almost every year: before working, check the [archive's site](https://tsdial.archives.gov.ua) for a newer edition. For the Odesa region the archive's own catalogues are newer than vol. 4 of the Consolidated Catalogue; for the Volyn region the archive's catalogue with its supplement is newer than vol. 1.
 
