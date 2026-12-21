@@ -23,7 +23,7 @@ button.on{background:var(--chip);border-color:var(--accent);color:var(--accent)}
 .leg span{display:flex;align-items:center;gap:5px}
 #wrap{position:relative;overflow-x:auto}
 #wrap svg{display:block}
-.seg{display:flex}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}.seg button:last-child{border-radius:0 8px 8px 0}
 #tip{position:absolute;display:none;max-width:300px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;pointer-events:none;z-index:2;color:var(--ink)}
 .w{cursor:pointer}.w:hover path{opacity:.85}
 .forks{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
@@ -67,7 +67,7 @@ html.app #ev{position:static;max-height:none}
 <div class="nav" id="nav"></div>
 <div class="layout" id="layout"><div>
 <div class="bar">
-<div class="seg" role="group" id="views"><button class="on" id="vFan" onclick="setView('fan')"></button><button id="vSq" onclick="setView('sq')"></button></div>
+<div class="seg" role="group" id="views"><button class="on" id="vFan" onclick="setView('fan')"></button><button id="vTree" onclick="setView('tree')"></button><button id="vSq" onclick="setView('sq')"></button></div>
 <button class="on" id="bChain" onclick="setMode('chain')"></button>
 <button id="bLink" onclick="setMode('link')"></button>
 <div class="kpis" id="kpis"></div>
@@ -76,7 +76,7 @@ html.app #ev{position:static;max-height:none}
 <div class="leg" id="leg"></div>
 <div id="wrap">
 <svg width="100%" viewBox="0 0 680 600" role="img" id="svg">
-<g id="fan"></g><g id="sq"></g></svg>
+<g id="fan"></g><g id="sq"></g><g id="tree"></g></svg>
 <div id="tip"></div>
 </div>
 </div>
@@ -111,7 +111,7 @@ function go(n){root=n;hide();render();try{hashSave()}catch(e){}}
 function forks(){document.getElementById('forks').innerHTML=live.map(f=>`<div class="fork"><span>${esc(T.forkOf(f.who))}</span>${f.labels.map((l,i)=>{const b=ownB(f,i);return`<button class="${(sel[f.n]||0)===i?'on':''}" onclick="pick(${f.n},${i})">${b?esc(T.born)+' '+b+' · ':''}${esc(l)}${f.probs&&f.probs[i]?' · '+pc(f.probs[i].p):''}</button>`}).join('')}</div>`).join('')}
 function head(){const r=by[root],G=Math.max(...V.map(v=>v.g)),f=by[root*2],m=by[root*2+1];
 document.getElementById('ttl').textContent=(TITLE||T.title)+': '+r.name;
-document.getElementById('sub').textContent=(view==='sq'?T.subSq:T.sub)(DATE,r.name,G?T.gen.slice(1,G+1).join(', '):'',f?f.name:'',m?m.name:'');
+document.getElementById('sub').textContent=(view==='fan'?T.sub:T.subSq)(DATE,r.name,G?T.gen.slice(1,G+1).join(', '):'',f?f.name:'',m?m.name:'');
 const path=[];for(let k=root;k>=1;k=Math.floor(k/2))path.unshift(k);
 document.getElementById('nav').innerHTML=root===1?`<span>${esc(T.navHint)}</span>`:`<button onclick="go(1)" title="${esc(T.home)}">⌂ ${esc(by[1].name)}</button>`+path.slice(1).map(k=>'<span>›</span>'+(k===root?`<span style="color:var(--ink)">${esc(by[k].name)}</span>`:`<button class="crumb" onclick="go(${k})">${esc(by[k].name)}</button>`)).join('')}
 const dark=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -133,13 +133,15 @@ function yr(s){if(!s)return'';const m=String(s).match(/\d{4}/);return m?(/^\d/.t
 function years(p){const b=yr(p.b),d=yr(p.d);return b||d?(b||'?')+'–'+d:''}
 function dmy(s){s=String(s);if(/^\d/.test(s))return s.split('-').reverse().join('.');const y=s.match(/\d{4}/g)||[];return T.about+' '+y.join('/')}
 function label(par,x,y,rot,lines,size,ink,w,sub){const g=el('g',{transform:`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})`},par);const h=size+2,n=lines.length+(sub?1:0),o=-(n-1)*h/2;lines.forEach((s,i)=>{const t=el('text',{x:0,y:o+i*h,'text-anchor':'middle','dominant-baseline':'central',style:`fill:${ink};font-size:${size}px;font-weight:${w}`},g);t.textContent=s});if(sub){const t=el('text',{x:0,y:o+lines.length*h,'text-anchor':'middle','dominant-baseline':'central',style:`fill:${ink};font-size:${size-2}px;font-weight:400;opacity:.8;font-variant-numeric:tabular-nums`},g);t.textContent=sub}}
-function render(){build();document.getElementById('fan').innerHTML='';document.getElementById('sq').innerHTML='';
-if(view==='sq')renderSq();else renderFan();
+// `sq` is the rectangle: the id was kept when it was renamed from the square, so old links still open it.
+const VIEWS={fan:'vFan',tree:'vTree',sq:'vSq'};
+function render(){build();for(const v in VIEWS)document.getElementById(v).innerHTML='';
+if(view==='sq')renderSq();else if(view==='tree')renderTree();else renderFan();
 head();kpis();legend();forks();evidence()}
 function hook(c,p){c.addEventListener('mousemove',e=>show(e,p));c.addEventListener('mouseleave',hide);c.addEventListener('click',()=>{if(p.n!==root)go(p.n);else if(root>1)go(Math.floor(root/2))})}
 function badge(par,f,x,y){const b=el('g',{class:'sw',role:'button','aria-label':T.switchLabel},par);el('title',{},b).textContent=T.switchTitle(f.who);
 el('circle',{cx:x,cy:y,r:10},b);const t=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central'},b);t.textContent='⇄';b.addEventListener('click',e=>{e.stopPropagation();cycle(f.n)})}
-function svgBox(w,h,aria){const v=document.getElementById('svg');v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.setAttribute('aria-label',aria);v.style.minWidth=view==='sq'?'640px':''}
+function svgBox(w,h,aria){const v=document.getElementById('svg');v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.setAttribute('aria-label',aria);v.style.minWidth=view==='fan'?'':'640px'}
 function renderFan(){const g=document.getElementById('fan');svgBox(680,600,T.aria);
 const top=Math.max(...V.map(v=>v.g)),k=Math.min(1.7,R[SHOW][1]/R[top][1]);g.setAttribute('transform',`translate(${CX},${CY}) scale(${k.toFixed(3)}) translate(${-CX},${-CY})`);
 V.forEach(({p,g:gn,m})=>{const v=lvl(p);const C=v?colr(v):null,fill=C?C[0]:'var(--chip)',ink=C?C[1]:'var(--ink)';
@@ -167,6 +169,28 @@ const size=fit(lines.reduce((a,b)=>a.length>b.length?a:b),gn<=2?12:11,W);
 label(c,x+W/2,y+h/2,0,lines,size,ink,gn<=3?500:400,sub);
 hook(c,p)});
 live.forEach(f=>{const v=V.find(x=>x.p.n===f.n);if(!v)return;const rows=2**(G-v.g);badge(g,f,v.g*W+W,HD+(v.m-2**v.g)*rows*H+11)})}
+// The pedigree chart: a box per person, generations in columns, each child joined to its parents by a bracket. The box
+// has the colour of the level as in the other views; the line to a parent shows the link to the child by itself:
+// solid when confirmed or probable, dashed for a conjecture, dotted with no assertion, a state colour for a state.
+function linkLine(p){if(p.s)return{stroke:PAL[p.s][0],dash:'',w:2};return{stroke:'var(--muted)',dash:p.l===1?'5 3':p.l===0||p.l===undefined?'1.5 3':'',w:p.l===3?2:1.25}}
+function renderTree(){const g=document.getElementById('tree');
+const G=Math.max(...V.map(v=>v.g)),cols=G+1,GAP=26,W=Math.min(150,Math.max(100,Math.floor((860-G*GAP)/cols))),SH=34,HD=22;
+svgBox(cols*W+G*GAP+4,HD+(2**G)*SH,T.ariaTree);
+const hdr=[T.colRoot,...T.gen.slice(1)];
+for(let c=0;c<cols;c++){const t=el('text',{x:c*(W+GAP)+W/2,y:HD/2,'text-anchor':'middle','dominant-baseline':'central',style:'fill:var(--muted);font-size:11px'},g);t.textContent=hdr[c]}
+const box={};V.forEach(({p,g:gn,m})=>{const rows=2**(G-gn),h=Math.min(rows*SH-6,48);box[p.n]={x:gn*(W+GAP),yc:HD+(m-2**gn+.5)*rows*SH,h,rows,gn}});
+const lines=el('g',{},g);
+V.forEach(({p})=>{const b=box[p.n];if(p.n===root)return;const c=box[Math.floor(p.n/2)];if(!c)return;const L=linkLine(p),mx=c.x+W+GAP/2;
+el('path',{d:`M${c.x+W},${c.yc}H${mx}V${b.yc}H${b.x}`,fill:'none',class:'ln','data-n':p.n,style:`stroke:${L.stroke};stroke-width:${L.w};stroke-dasharray:${L.dash||'none'}`},lines)});
+V.forEach(({p})=>{const b=box[p.n],v=lvl(p);const C=v?colr(v):null,fill=C?C[0]:'var(--chip)',ink=C?C[1]:'var(--ink)';
+const c=el('g',{class:'w','data-n':p.n},g);const parts=p.name.split(' ');
+el('rect',{x:b.x,y:b.yc-b.h/2,width:W,height:b.h,rx:6,style:`fill:${fill};stroke:var(--border)`},c);
+const pr=prob(forkAt(Math.floor(p.n/2)));const sub=[years(p),pr?pc(pr.p):''].filter(Boolean).join(' · ');
+const ls=b.rows>1||b.gn===0?[parts[0],parts.slice(1).join(' ')]:[p.name];
+const size=fit(ls.reduce((a,z)=>a.length>z.length?a:z),b.gn<=2?12:11,W);
+label(c,b.x+W/2,b.yc,0,ls,size,ink,b.gn<=3?500:400,sub);
+hook(c,p)});
+live.forEach(f=>{const b=box[f.n];if(b)badge(g,f,b.x+W,b.yc-b.h/2)})}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function show(e,p){const t=document.getElementById('tip'),wr=document.getElementById('wrap').getBoundingClientRect();
 const life=[p.b?T.born+' '+dmy(p.b):'',p.d?T.died+' '+dmy(p.d):''].filter(Boolean).join(', ');const lf=life?'<br><span style="color:var(--ink2)">'+life+'</span>':'';
@@ -196,18 +220,19 @@ let KG=0;
 function kpis(){KG=Math.max(...V.map(v=>v.g));const cnt={3:0,2:0,1:0,0:0};if(KG)V.filter(v=>v.g===KG).forEach(v=>cnt[lvl(v.p).c]++);
 document.getElementById('kpis').innerHTML=KG?[3,2,1].map(k=>`<div class="kp"><b>${cnt[k]}<span style="font-size:12px"> / ${2**KG}</span></b><span>${LV[k]}</span></div>`).join(''):''}
 function legend(){const sw=c=>`<span style="width:12px;height:12px;border-radius:2px;background:${c}"></span>`;document.getElementById('leg').innerHTML=[3,2,1].map(k=>`<span>${sw(PAL[k][0])}${LV[k]}</span>`).join('')+['disputed','ambiguous'].map(k=>`<span>${sw(PAL[k][0])}${ST[k]}</span>`).join('')+(KG?`<span>${esc(T.counters)} — ${T.gen[KG]}</span>`:'')}
-function setView(v){view=v;document.getElementById('vFan').classList.toggle('on',v==='fan');document.getElementById('vSq').classList.toggle('on',v==='sq');hide();render();try{hashSave()}catch(e){}}
+function setView(v){view=VIEWS[v]?v:'fan';for(const k in VIEWS)document.getElementById(VIEWS[k]).classList.toggle('on',k===view);hide();render();try{hashSave()}catch(e){}}
 function setMode(m){mode=m;document.getElementById('bChain').classList.toggle('on',m==='chain');document.getElementById('bLink').classList.toggle('on',m==='link');render()}
 function boot(){
 document.title=TITLE||T.title;
 document.getElementById('vFan').textContent=T.viewFan;
 document.getElementById('vSq').textContent=T.viewSq;
+document.getElementById('vTree').textContent=T.viewTree;
 document.getElementById('views').setAttribute('aria-label',T.viewGroup);
 document.getElementById('bChain').textContent=T.modeChain;
 document.getElementById('bLink').textContent=T.modeLink;
 document.getElementById('foot').textContent=(HAS_SRC?T.footSrc:'')+T.foot;
 if(HAS_SRC)document.getElementById('layout').classList.add('src');else document.querySelector('main').style.maxWidth='760px';
-if(!APP)try{const h=/n=(\d+)/.exec(location.hash);if(h)root=+h[1];if(/v=sq/.test(location.hash))view='sq'}catch(e){}
+if(!APP)try{const h=/n=(\d+)/.exec(location.hash);if(h)root=+h[1];const w=/v=(sq|tree)\b/.exec(location.hash);if(w)view=w[1]}catch(e){}
 setView(view)}
 if(APP){document.documentElement.classList.add('app');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a){e.preventDefault();APP.openLink(a.href)}});
 document.getElementById('ttl').className='wait';document.getElementById('ttl').textContent=APP.waiting;

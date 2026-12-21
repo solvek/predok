@@ -6,10 +6,12 @@ export const chart = {
   uk: {
     title: "Достовірність родоводу",
     aria: "Віялова діаграма достовірності гілок родоводу",
-    ariaSq: "Квадратна діаграма достовірності гілок родоводу",
+    ariaSq: "Прямокутна діаграма достовірності гілок родоводу",
+    ariaTree: "Дерево предків із достовірністю гілок родоводу",
     viewGroup: "Вигляд діаграми",
     viewFan: "Віяло",
-    viewSq: "Квадрат",
+    viewSq: "Прямокутник",
+    viewTree: "Дерево",
     colRoot: "Центр",
     modeChain: "Ланцюг до центру",
     modeLink: "Окремий зв'язок",
@@ -53,7 +55,8 @@ export const chart = {
       "Панель «Джерела» показує всі цитати про людину в центрі діаграми: її власні записи (народження, шлюб, смерть, ім'я, походження) " +
       "і записи дітей, де вона названа батьком чи матір'ю, з посиланнями на картку запису й скани. ",
     foot:
-      "Вигляд перемикається: віяло або квадрат (покоління колонками зліва направо). " +
+      "Вигляд перемикається: віяло, дерево предків (рамки, з'єднані лініями від дитини до батьків) або прямокутник (покоління колонками зліва направо). " +
+      "У дереві лінія показує сам зв'язок з дитиною: суцільна — підтверджено чи ймовірно, штрихова — припущення, крапкова — немає твердження. " +
       "Клік по людині робить її центром діаграми; клік по центру — на покоління вниз; кнопка «⌂» повертає до основної особи. " +
       "Роки життя — з подій народження й смерті; «~» — приблизний рік, без років — даних немає. " +
       "Рівні: підтверджено (два незалежні документи), ймовірно, припущення. Оранжевий — суперечність записів; " +
@@ -84,10 +87,14 @@ export const chart = {
   en: {
     title: "Confidence of the family tree",
     aria: "Fan chart of the confidence of the branches of the family tree",
-    ariaSq: "Square chart of the confidence of the branches of the family tree",
+    ariaSq:
+      "Rectangular chart of the confidence of the branches of the family tree",
+    ariaTree:
+      "Pedigree chart of the confidence of the branches of the family tree",
     viewGroup: "Chart view",
     viewFan: "Fan",
-    viewSq: "Square",
+    viewSq: "Rectangle",
+    viewTree: "Pedigree",
     colRoot: "Centre",
     modeChain: "Chain to the centre",
     modeLink: "Single link",
@@ -138,7 +145,8 @@ export const chart = {
       "The “Sources” panel lists every citation about the person in the centre: their own records (birth, marriage, death, name, parentage) " +
       "and the children's records naming them as a parent, with links to the record card and the scans. ",
     foot:
-      "Switch the view: a fan or a square (generations in columns from left to right). " +
+      "Switch the view: a fan, a pedigree (boxes joined by lines from a child to the parents) or a rectangle (generations in columns from left to right). " +
+      "In the pedigree a line shows the link to the child by itself: solid when confirmed or probable, dashed for a conjecture, dotted with no assertion. " +
       "Click a person to make them the centre; click the centre to go one generation down; the “⌂” button returns to the main person. " +
       "Life years come from birth and death events; “~” is an approximate year, no years means no data. " +
       "Levels: confirmed (two independent documents), probable, conjecture. Orange marks a conflict between records; " +
@@ -169,10 +177,12 @@ export const chart = {
   pl: {
     title: "Wiarygodność rodowodu",
     aria: "Wachlarzowy wykres wiarygodności gałęzi rodowodu",
-    ariaSq: "Kwadratowy wykres wiarygodności gałęzi rodowodu",
+    ariaSq: "Prostokątny wykres wiarygodności gałęzi rodowodu",
+    ariaTree: "Drzewo przodków z wiarygodnością gałęzi rodowodu",
     viewGroup: "Widok wykresu",
     viewFan: "Wachlarz",
-    viewSq: "Kwadrat",
+    viewSq: "Prostokąt",
+    viewTree: "Drzewo",
     colRoot: "Środek",
     modeChain: "Łańcuch do środka",
     modeLink: "Pojedynczy związek",
@@ -223,7 +233,8 @@ export const chart = {
       "Panel „Źródła” pokazuje wszystkie cytowania o osobie w środku wykresu: jej własne wpisy (urodzenie, ślub, zgon, imię, pochodzenie) " +
       "i wpisy dzieci, w których nazwano ją ojcem lub matką, z linkami do karty wpisu i do skanów. ",
     foot:
-      "Widok można przełączyć: wachlarz albo kwadrat (pokolenia w kolumnach od lewej do prawej). " +
+      "Widok można przełączyć: wachlarz, drzewo przodków (ramki połączone liniami od dziecka do rodziców) albo prostokąt (pokolenia w kolumnach od lewej do prawej). " +
+      "W drzewie linia pokazuje samo powiązanie z dzieckiem: ciągła — potwierdzone lub prawdopodobne, kreskowana — przypuszczenie, kropkowana — brak twierdzenia. " +
       "Kliknięcie osoby czyni ją środkiem wykresu; kliknięcie środka — o pokolenie w dół; przycisk „⌂” wraca do osoby głównej. " +
       "Lata życia pochodzą ze zdarzeń urodzenia i zgonu; „~” to rok przybliżony, brak lat — brak danych. " +
       "Poziomy: potwierdzone (dwa niezależne dokumenty), prawdopodobne, przypuszczenie. Pomarańczowy — sprzeczność wpisów; " +

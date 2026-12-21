@@ -3,7 +3,7 @@ title: "Confidence fan chart"
 description: "How to see on one chart which branches of a family tree are proved and which are weak: what the fan chart shows, its rules, the data it needs and its limits."
 lang: en
 url: https://predok.ai/en/w/principles/proof-standard/confidence-chart
-updated: 2026-12-11
+updated: 2026-12-21
 see: [../evidence.md, index.md]
 ---
 
@@ -26,7 +26,7 @@ Levels and states are written in separate assertions, but text and tables do not
 3. **Probability of a version.** If the versions are weighed, the percentage stands on the candidate's button, in the sectors of their parents and in the tooltip, with the range and the date of the weighing ("64% (range 26–90%), weighed 2026-11-27"). The colour stays the colour of the level: the percentage does not raise it.
 4. **Life years** under the name, full dates in the tooltip. An approximate year is marked "~".
 5. **Navigation.** A click on a person makes them the centre: the chart is redrawn from them, and chains and counters are recalculated. Five generations from the centre are shown; the centre and the view are written into the page address, so a person can be linked to directly.
-6. **Two views.** The fan gives the picture of the whole tree at a glance. In deep generations its sectors are narrow and the text is turned, so there is a second view, the **square**: generations in columns from left to right, the father's line at the top, the mother's at the bottom, a name and life years in each cell. It suits the fifth generation and beyond and long names better; everything else (centre, forks, percentages, tooltips, counters) works the same.
+6. **Three views.** The fan gives the picture of the whole tree at a glance. In deep generations its sectors are narrow and the text is turned, so there are two more views with the generations in columns from left to right, the father's line at the top, the mother's at the bottom. The **pedigree** (pedigree chart): each person is a box of their own with a name and life years, joined by lines to the child. The colour of the box is the level, as in the other views, while the line to a father or mother shows the link to the child by itself: solid when confirmed or probable (thicker when confirmed), dashed for a conjecture, dotted with no assertion, the colour of a state for a conflict or an ambiguity. So in the "chain to the centre" mode it shows at once the weakest link of the path (the box) and the person's own link (the line). The **rectangle** has the same columns as solid cells without lines, the densest view. The pedigree and the rectangle suit the fifth generation and beyond and long names better; everything else (centre, forks, percentages, tooltips, counters) works the same in every view.
 7. **Sector tooltip**: a shortened note of the assertion (what the link rests on), the level and the state, the weakest link of the chain, the other candidates.
 
 ## Rules
@@ -57,7 +57,7 @@ Ready scripts (Node) are in the [plugin for agents](https://github.com/solvek/pr
 - A fork inside an alternative branch is not expanded: that branch shows only its main version. The same pair of ancestors in two branches is drawn as two separate sectors with no mark that they are the same people.
 - The colour of a state replaces the colour of the level: a "conjecture" with a conflict looks the same as a "probable" with a conflict, and the difference shows only in the tooltip.
 - A candidate's own date is now tied only to the first alternative of the person; three or more candidates with different dates need an explicit tie of the date to the option.
-- The square was tried on five to six columns; from the seventh generation on it is tall, and the page has to be scrolled.
+- The pedigree and the rectangle were tried on five to six columns; from the seventh generation on they are tall, and the page has to be scrolled.
 - The palette was not checked against a colour-blindness simulation: telling the levels apart rests only on the lightness changing in one direction.
 - Tried on one tree (Galician metric books, up to seven generations) and two forks of two candidates each.
 

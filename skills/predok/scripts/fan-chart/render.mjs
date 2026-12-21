@@ -3,8 +3,8 @@
 //
 //   node render.mjs <data.json> [out.html | --out out.html] [--lang uk|en|pl] [--show 5] [--title "…"] [--date YYYY-MM-DD]
 //
-// The page has two views, a fan and a square (generations in columns), switched above the chart and kept in the address
-// (`#v=sq`, with the centre `#n=`). The default output is `confidence-<root without "person-">.html` when the data has
+// The page has three views, a fan, a pedigree (boxes joined child to parents) and a rectangle (generations in columns),
+// switched above the chart and kept in the address (`#v=tree`, `#v=sq` for the rectangle, with the centre `#n=`). The default output is `confidence-<root without "person-">.html` when the data has
 // `root`, so reports for different persons do not overwrite each other; else `confidence-fan.html`.
 //
 // data.json: { "root"?: string, "rows": Row[], "forks"?: Fork[], "src"?: {[id]: Why[]}, "cit"?: {[cid]: Cit} }
