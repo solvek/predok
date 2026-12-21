@@ -161,9 +161,10 @@ the manual, `references/principles/proof-standard.md`, section
   user the chart. Keep one file per root person, named after it
   (`reports/confidence-<root id without "person-">.html`, which `render.mjs`
   uses by default), and overwrite it each time; do not make dated copies:
-  earlier states stay in version history. The page has two views, a fan and a
-  square (generations in columns), which reads better from the fifth
-  generation on and for long names.
+  earlier states stay in version history. The page has three views: a fan, a
+  pedigree (boxes in generation columns, the line to each parent showing that
+  link by itself) and a rectangle (the same columns as solid cells); the last
+  two read better from the fifth generation on and for long names.
 - **Candidates are separate links.** When several candidates fit and no
   document decides, write each as its own parent link with its own level, not
   only as a note on the main one, so the chart can show both versions. The
