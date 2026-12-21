@@ -48,17 +48,6 @@ A family is assembled piece by piece from different documents: metric books, con
 
 ## Sections
 
-1. [Interviewing relatives and home documents](interviews.md)
-2. [Research method](principles/index.md): [genealogical proof standard](principles/proof-standard/index.md) · [evaluating evidence and confidence levels](principles/evidence.md) · [namesakes and identifying persons](principles/identity.md) · [hypotheses and conflicts](principles/hypotheses.md) · [research log and negative results](principles/research-log.md) · [search strategies by situation](principles/strategies.md) · [example: an ancestor's parents](principles/case-parents.md) · [example: namesakes in one parish](principles/case-namesakes.md)
-3. [Sources](sources/index.md): [metric books](sources/metric-books.md) · [confession lists](sources/confession-lists.md) · [revision lists](sources/revision-lists.md) · [clergy returns](sources/clergy-registers.md) · [censuses and lists of residents](sources/censuses.md) · [military records](sources/military.md) · [property and court records](sources/property-court.md) · [periodicals, schematisms, address books](sources/periodicals-schematisms.md) · [civil registration](sources/civil-registration.md) · [other documents](sources/other-documents.md)
-4. [Archives, call numbers and requests](archives/index.md): [finding files for a village, parish, church](archives/find-case.md) · [catalogues of metric books](archives/metric-catalogs.md)
-5. [Online resources](online/index.md): [FamilySearch](online/familysearch.md) · [OpenHeritage: places, maps, register coverage](online/openheritage.md) · [searching people in databases](online/people-search.md) · [reading handwritten scans with AI](reading-scans.md)
-6. [Places, settlements, border changes](places.md) · [regional overviews](regions/index.md): [Volyn](regions/volyn.md), [Galicia](regions/galicia.md), [Bukovyna](regions/bukovyna.md), [Zakarpattia](regions/zakarpattia.md), [Bessarabia](regions/bessarabia.md), [Centre and South](regions/center-south.md) · [genealogical areas](areas/index.md): [Volodymyr povit](areas/volodymyr-povit.md), [Kamianka Voloska](areas/kamianka-voloska.md)
-7. [Genealogy of other countries](countries/index.md): [Poland](countries/poland.md) · [emigrants: finding the home village](countries/emigrants.md)
-8. [Genetic genealogy](genetics/index.md): [matches and segments](genetics/matches.md)
-9. [How Predok helps](predok.md) · [how to index a case for Predok](indexing.md)
-10. [Researcher's tools](tools/index.md): [the Chrome browser for agents](tools/chrome.md) · [GLX — a family archive in files](tools/glx.md) · [git and GitHub to keep research](tools/git.md)
-
 ## Section tree
 
 Every page of the manual, as files next to this one. The description says when to read the page.
