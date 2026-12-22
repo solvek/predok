@@ -235,14 +235,14 @@ skills/predok/assets/AGENTS.md  шаблон інструкцій для тек�
 skills/predok/scripts/fan-chart/  скрипти віялової діаграми достовірності (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  скрипт, що показує фрагмент скана за цитуванням (Node: `region.mjs`)
 docs/                службові документи
-scripts/build-skill-zip.sh  збирає dist/predok-skill.zip зі скілом для Claude.ai і dist/predok-skill-openai.zip для завантаження скілів в OpenAI
-.github/workflows/   release.yml — реліз на тег версії; skill.yml — рухомий реліз `skill`
+scripts/build-skill-zip.sh  збирає dist/predok-skill.zip зі скілом для Claude.ai та MCP і dist/predok-plugin-openai.zip із цілим плагіном для каталогу OpenAI
+.github/workflows/   package.yml — пакування архівів і рухомий реліз `skill`; release.yml — реліз на тег версії
 ```
 
 Кожен пуш у `main` оновлює реліз `skill`: архіви
-`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` і `predok-skill-openai.zip` (без сторінки про
-браузер Chrome, яку відхиляє перевірка OpenAI) завжди
-відповідають `main`. Звідти його бере MCP-сервер predok.ai. Якщо у версії з `plugin.json` ще немає тегу,
+`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` (скіл) і `predok-plugin-openai.zip`
+(цілий плагін зі скілом без сторінки про браузер Chrome, яку відхиляє перевірка OpenAI, і з MCP) завжди
+відповідають `main`. Скіл звідти бере MCP-сервер predok.ai, плагін — каталог плагінів OpenAI. Якщо у версії з `plugin.json` ще немає тегу,
 той самий workflow ставить тег на коміт і створює реліз цієї версії (Latest): щоб випустити версію,
 досить підняти її в маніфестах (`scripts/check-versions.sh`) і запушити в `main`.
 

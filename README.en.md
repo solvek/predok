@@ -237,14 +237,14 @@ skills/predok/assets/AGENTS.md  instructions template for a researcher's folder 
 skills/predok/scripts/fan-chart/  scripts of the confidence fan chart (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  script that shows the scan region behind a citation (Node: `region.mjs`)
 docs/                internal documents
-scripts/build-skill-zip.sh  builds dist/predok-skill.zip with the skill for Claude.ai and dist/predok-skill-openai.zip for OpenAI's skill upload
-.github/workflows/   release.yml — release on a version tag; skill.yml — rolling release `skill`
+scripts/build-skill-zip.sh  builds dist/predok-skill.zip with the skill for Claude.ai and MCP, and dist/predok-plugin-openai.zip with the whole plugin for the OpenAI plugin directory
+.github/workflows/   package.yml — builds the zips and rolling release `skill`; release.yml — release on a version tag
 ```
 
 Every push to `main` updates the release `skill`: the archives
-`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` and `predok-skill-openai.zip` (without the page about
-the Chrome browser, which OpenAI's scan rejects) always
-match `main`. The predok.ai MCP server takes it from there. When the version in `plugin.json` has no
+`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` (the skill) and `predok-plugin-openai.zip`
+(the whole plugin with the skill without the page about the Chrome browser, which OpenAI's scan rejects, and with the MCP
+server) always match `main`. The predok.ai MCP server takes the skill from there, the OpenAI plugin directory takes the plugin. When the version in `plugin.json` has no
 tag yet, the same workflow tags the commit and creates a release of that version (Latest): to release a
 version, bump it in the manifests (`scripts/check-versions.sh`) and push to `main`.
 

@@ -235,14 +235,14 @@ skills/predok/assets/AGENTS.md  szablon instrukcji dla folderu badacza (skill pr
 skills/predok/scripts/fan-chart/  skrypty wykresu wachlarzowego wiarygodności (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  skrypt pokazujący fragment skanu za cytowaniem (Node: `region.mjs`)
 docs/                dokumenty wewnętrzne
-scripts/build-skill-zip.sh  buduje dist/predok-skill.zip ze skillem dla Claude.ai i dist/predok-skill-openai.zip do wgrywania skilli w OpenAI
-.github/workflows/   release.yml — wydanie na tag wersji; skill.yml — ruchome wydanie `skill`
+scripts/build-skill-zip.sh  buduje dist/predok-skill.zip ze skillem dla Claude.ai i MCP oraz dist/predok-plugin-openai.zip z całym pluginem dla katalogu OpenAI
+.github/workflows/   package.yml — budowanie archiwów i ruchome wydanie `skill`; release.yml — wydanie na tag wersji
 ```
 
 Każdy push do `main` aktualizuje wydanie `skill`: archiwa
-`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` i `predok-skill-openai.zip` (bez strony o
-przeglądarce Chrome, którą odrzuca skan OpenAI) zawsze
-odpowiadają `main`. Serwer MCP predok.ai pobiera je stamtąd. Gdy wersja z `plugin.json` nie ma jeszcze
+`https://github.com/solvek/predok/releases/download/skill/predok-skill.zip` (skill) i `predok-plugin-openai.zip`
+(cały plugin ze skillem bez strony o przeglądarce Chrome, którą odrzuca skan OpenAI, i z serwerem MCP) zawsze
+odpowiadają `main`. Serwer MCP predok.ai pobiera stamtąd skill, katalog pluginów OpenAI — plugin. Gdy wersja z `plugin.json` nie ma jeszcze
 tagu, ten sam workflow taguje commit i tworzy wydanie tej wersji (Latest): aby wydać wersję, wystarczy
 podnieść ją w manifestach (`scripts/check-versions.sh`) i wypchnąć do `main`.
 

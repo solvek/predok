@@ -136,11 +136,14 @@ Sign in with a Predok account.
 - Токен перевірки домену: дашборд дасть рядок; його треба віддавати простим текстом за адресою
   `https://api.predok.ai/.well-known/openai-apps-challenge` (у grapa — змінна `OPENAI_APPS_CHALLENGE`).
 
-ZIP для завантаження — вміст репо без `.git`:
+ZIP для завантаження — `predok-plugin-openai.zip` із рухомого релізу `skill`:
+вміст репо без `.git` і `dist` (маніфести, `mcp.json`, `skills/predok/`, `assets/` тощо),
+де `scripts/openai-variant.mjs` прибрав зі скіла сторінку про Chrome та посилання на неї,
+бо її відхиляє сканер OpenAI:
 
-```bash
-git archive --format=zip -o predok-plugin.zip HEAD
-```
+https://github.com/solvek/predok/releases/download/skill/predok-plugin-openai.zip
+
+Локально той самий архів збирає `./scripts/build-skill-zip.sh` → `dist/predok-plugin-openai.zip`.
 
 ### Сценарій відео (2–3 хв)
 

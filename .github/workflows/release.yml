@@ -1,7 +1,9 @@
-# Creates a GitHub release when a version tag (0.1, 0.2.1, …) is pushed, with the skill zips (predok-skill.zip for
-# Claude.ai, predok-skill-openai.zip for OpenAI) attached. The stable link https://github.com/solvek/predok/releases/latest/download/predok-skill.zip
-# always leads to the newest version release. The skill as it is on main is the rolling release
-# `skill` (skill.yml), which predok.ai serves over MCP.
+# Creates a GitHub release when a version tag (0.1, 0.2.1, …) is pushed, with the skill zip
+# (predok-skill.zip for Claude.ai and the predok.ai MCP server) and the plugin zip for the
+# ChatGPT/Codex plugin directory (predok-plugin-openai.zip) attached. The stable link
+# https://github.com/solvek/predok/releases/latest/download/predok-skill.zip always leads to the
+# newest version release. The skill as it is on main is the rolling release `skill` (skill.yml),
+# which predok.ai serves over MCP.
 name: Release
 
 on:
@@ -26,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" dist/predok-skill.zip dist/predok-skill-openai.zip \
+          gh release create "$TAG" dist/predok-skill.zip dist/predok-plugin-openai.zip \
             --repo "$GITHUB_REPOSITORY" \
             --title "$TAG" \
             --generate-notes

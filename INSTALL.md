@@ -169,9 +169,6 @@ If the user does not see **Add custom MCP server** (the mobile app, or a workspa
 turned it off), say so and send them to the chat on the site, https://predok.ai/chat (works without any
 assistant subscription), or let them ask the workspace administrator.
 
-Optional skill: download https://github.com/solvek/predok/releases/download/skill/predok-skill-openai.zip
-and upload it in **Plugins → Skills → Add**; use this file, not `predok-skill.zip`.
-
 ### Gemini (web)
 
 Custom connectors exist only in the web app https://gemini.google.com, for a personal Google account with
