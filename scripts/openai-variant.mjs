@@ -15,6 +15,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const blocksDir = path.join(here, "openai");
 // The fan-chart scripts as they were in 0.7.4. OpenAI's automatic check rejected every package with the newer ones
 // (with and without scripts/kit/app-bridge.js) and accepted the same skill with these; it gives no reason.
+// The trials and what is still unknown: docs/directory-listing.md, «Автоматична перевірка скіла».
 export const frozenFanChart = path.join(blocksDir, "fan-chart");
 
 function walk(d) {
