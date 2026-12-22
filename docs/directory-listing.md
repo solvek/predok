@@ -136,10 +136,18 @@ Sign in with a Predok account.
 - Токен перевірки домену: дашборд дасть рядок; його треба віддавати простим текстом за адресою
   `https://api.predok.ai/.well-known/openai-apps-challenge` (у grapa — змінна `OPENAI_APPS_CHALLENGE`).
 
-ZIP для завантаження — `predok-plugin-openai.zip` із рухомого релізу `skill`:
-вміст репо без `.git` і `dist` (маніфести, `mcp.json`, `skills/predok/`, `assets/` тощо),
-де `scripts/openai-variant.mjs` прибрав зі скіла сторінку про Chrome та посилання на неї,
-бо її відхиляє сканер OpenAI:
+ZIP для завантаження — `predok-plugin-openai.zip` із рухомого релізу `skill`. У ньому лише
+`plugin.json`, `mcp.json`, `LICENSE`, `assets/` і ChatGPT-варіант `skills/predok/`
+(`scripts/openai/package-files.txt`). `scripts/openai-variant.mjs` прибирає зі скіла те, що не годиться
+для плагіна ChatGPT: сторінку про Chrome і локальний scan-viewer, роботу агента в браузері користувача,
+інші MCP-сервери (зокрема неофіційний FamilySearch MCP) і промпт «Install Predok…» з віддаленої сторінки.
+Блоки `SKILL.md` між `<!-- openai:<назва> -->` і `<!-- /openai -->` замінюються файлами
+`scripts/openai/<назва>.md`. Тести: `node --test scripts/*.test.mjs`.
+
+Переклади лістингу — `extensions.com.openai.publication.translations` у `plugin.json`: `uk-UA` і `pl-PL`
+(`subtitle` до 30 символів, `description` до 4000). Англійська лишається в основних полях. За документацією
+OpenAI (грудень 2026) переклади перевіряються й зберігаються, але каталог їх поки не показує. `defaultPrompt`
+перекладів не має.
 
 https://github.com/solvek/predok/releases/download/skill/predok-plugin-openai.zip
 

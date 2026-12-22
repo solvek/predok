@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "predok-plugin",
-  "version": "0.8.14",
+  "version": "0.8.15",
   "description": "Genealogy research in Ukraine with Predok (predok.ai): the research method as a skill and the Predok MCP server with people, parishes, places and archival files with call numbers and scans, each fact tied to its source.",
   "author": {
     "name": "Predok",
@@ -101,7 +101,17 @@
         }
       },
       "publication": {
-        "release_notes": "First public release of Predok: search Ukrainian genealogical records (people, places, parishes and archival files with call numbers and scans), relatives and trees from the records, citations down to the scan, leads from other genealogy services, and the predok research-method skill."
+        "release_notes": "Predok: search Ukrainian genealogical records (people, places, parishes and archival files with call numbers and scans), relatives and trees from the records, citations down to the scan, leads from other genealogy services, and the predok research-method skill. This version adds Ukrainian and Polish listing text; the skill points to other genealogy services and sites by link.",
+        "translations": {
+          "uk-UA": {
+            "subtitle": "Генеалогічні пошуки в Україні",
+            "description": "Предок — база генеалогічних записів України. Кожна особа, подія й місце в ній спираються на джерело: метричну книгу, сповідний розпис, ревізьку казку, перепис чи іншу архівну справу, з архівом, шифром, аркушем і, де є, посиланням на скан.\n\nЗ цим плагіном ви можете:\n- шукати людей за ім'ям і прізвищем та бачити запис, з якого походить кожна згадка;\n- відкрити село, місто чи парафію й побачити, куди вони належали в кожен період (парафія, волость, повіт, губернія), їхні інші назви й сусідів;\n- переглянути архівні справи місця з роками, шифрами й посиланнями на скани, а також прогалини в роках;\n- побачити батьків, подружжя, дітей, хресних та інших свідків особи в записах і родовідні дерева, складені з них;\n- дослідити прізвище: його написання, де й у яких записах воно трапляється;\n- відкрити цитату аж до аркуша й місця на скані;\n- коли в Предку мало знахідок, пошукати в інших генеалогічних сервісах і отримати підказки, показані окремо від записів Предка;\n- запропонувати відсутній запис або виправлення з опублікованого джерела.\n\nСкіл predok додає методику дослідження: як спланувати пошук, які джерела є для яких років і регіонів, як їх читати і як писати запит до архіву. Він містить саму методичку й оновлюється з кожною зміною бази знань Предка.\n\nВхід — з акаунтом Предка (через Google). Предок лише читає для вас записи, крім випадків, коли ви просите запропонувати нові відомості."
+          },
+          "pl-PL": {
+            "subtitle": "Genealogia ukraińska",
+            "description": "Predok to baza zapisów genealogicznych z Ukrainy. Każda osoba, zdarzenie i miejsce opiera się na źródle: księdze metrykalnej, spisie spowiadających się, rewizji dusz, spisie ludności lub innej jednostce archiwalnej, z archiwum, sygnaturą, kartą i, jeśli jest, linkiem do skanu.\n\nZ tą wtyczką możesz:\n- szukać osób po imieniu i nazwisku i widzieć zapis, z którego pochodzi każda wzmianka;\n- otworzyć wieś, miasto lub parafię i zobaczyć, do czego należały w każdym okresie (parafia, wołość, powiat, gubernia), ich inne nazwy i sąsiadów;\n- przejrzeć jednostki archiwalne miejsca z latami, sygnaturami i linkami do skanów oraz luki w latach;\n- zobaczyć rodziców, małżonków, dzieci i świadków osoby w zapisach oraz drzewa rodzinne zbudowane z nich;\n- zbadać nazwisko: jego zapisy, gdzie i w jakich zapisach występuje;\n- otworzyć cytat aż do karty i miejsca na skanie;\n- gdy Predok ma niewiele, poszukać w innych serwisach genealogicznych i dostać wskazówki, pokazane osobno od zapisów Predoka;\n- zaproponować brakujący zapis lub poprawkę z opublikowanego źródła.\n\nSkill predok dodaje metodę badań: jak zaplanować poszukiwania, jakie źródła istnieją dla jakich lat i regionów, jak je czytać i jak napisać zapytanie do archiwum. Zawiera sam podręcznik, aktualizowany przy każdej zmianie bazy wiedzy Predoka.\n\nLogowanie kontem Predoka (przez Google). Predok tylko odczytuje dla ciebie zapisy, chyba że poprosisz o zaproponowanie nowych informacji."
+          }
+        }
       }
     }
   }

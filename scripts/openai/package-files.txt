@@ -1,0 +1,5 @@
+plugin.json
+mcp.json
+LICENSE
+assets
+skills/predok
