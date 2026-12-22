@@ -3,9 +3,8 @@
 // local scan-viewer, instructions to work in the user's signed-in browser, other MCP servers to connect (unofficial
 // connectors to third-party services among them) and a prompt that installs from a remote page. Blocks of SKILL.md
 // between `<!-- openai:<name> -->` and `<!-- /openai -->` are replaced by scripts/openai/<name>.md.
-// The scripts are the frozen set of the package that passed the automatic check on 2026-12-22 (see freezeScripts).
 // Then it fails when any relative Markdown link points to a file that is not there, or when a forbidden phrase is
-// left.
+// left. What OpenAI's automatic check accepts and rejects: docs/directory-listing.md, «Автоматична перевірка скіла».
 // Usage: node scripts/openai-variant.mjs <staged skill folder>   (never run on the repo's own folder)
 import fs from "node:fs";
 import path from "node:path";
@@ -13,10 +12,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const blocksDir = path.join(here, "openai");
-// The fan-chart scripts as they were in 0.7.4. OpenAI's automatic check rejected every package with the newer ones
-// (with and without scripts/kit/app-bridge.js) and accepted the same skill with these; it gives no reason.
-// The trials and what is still unknown: docs/directory-listing.md, «Автоматична перевірка скіла».
-export const frozenFanChart = path.join(blocksDir, "fan-chart");
 
 function walk(d) {
   return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
@@ -129,21 +124,12 @@ export function problems(dir) {
   return found;
 }
 
-// Leaves only scan-region/ of the skill's scripts and puts the frozen fan-chart/ next to it. Everything else (kit/,
-// viewer/ with the local scan-viewer that drives the person's Chrome, whatever is copied from predok-commons later)
-// stays out of the OpenAI package until it is tried against the check.
-export function freezeScripts(dir) {
-  const scripts = path.join(dir, "scripts");
-  for (const name of fs.existsSync(scripts) ? fs.readdirSync(scripts) : [])
-    if (name !== "scan-region") fs.rmSync(path.join(scripts, name), { recursive: true, force: true });
-  fs.cpSync(frozenFanChart, path.join(scripts, "fan-chart"), { recursive: true });
-}
-
 // Makes the variant in place in a staged skill folder; returns the list of problems (empty when it is fine).
 export function makeVariant(dir, blocks = blocksDir) {
   if (!fs.existsSync(path.join(dir, "SKILL.md"))) throw new Error(`Not a skill folder: ${dir}`);
   fs.rmSync(path.join(dir, "references", "tools", "chrome.md"), { force: true });
-  freezeScripts(dir);
+  // The local scan-viewer drives the person's Chrome through remote debugging: not in the OpenAI package.
+  fs.rmSync(path.join(dir, "scripts", "viewer", "scan-viewer"), { recursive: true, force: true });
   for (const file of walk(dir).filter((f) => f.endsWith(".md"))) {
     const before = fs.readFileSync(file, "utf8");
     const text = rewrite(applyBlocks(before, blocks));

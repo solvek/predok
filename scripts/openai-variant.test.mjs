@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { applyBlocks, rewrite, makeVariant, problems, forbidden, frozenFanChart } from "./openai-variant.mjs";
+import { applyBlocks, rewrite, makeVariant, problems, forbidden } from "./openai-variant.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "openai-variant-"));
@@ -80,29 +80,6 @@ test("the variant of the real skill is clean, and the Claude skill keeps its tex
   assert.match(claude, /familysearch-mcp/);
   assert.match(claude, /remote-debugging-port/);
   assert.ok(fs.existsSync(path.join(root, "skills", "predok", "scripts", "viewer", "scan-viewer")));
-});
-
-test("the OpenAI variant carries the frozen fan-chart scripts and scan-region, and the chart renders", () => {
-  const dir = path.join(tmp(), "predok");
-  fs.cpSync(path.join(root, "skills", "predok"), dir, { recursive: true });
-  fs.mkdirSync(path.join(dir, "scripts", "something-new"));
-  makeVariant(dir);
-  assert.deepEqual(fs.readdirSync(path.join(dir, "scripts")).sort(), ["fan-chart", "scan-region"]);
-  const files = ["from-glx.mjs", "i18n.mjs", "render.mjs", "template.html", "weigh.mjs"];
-  assert.deepEqual(fs.readdirSync(path.join(dir, "scripts", "fan-chart")).sort(), files);
-  for (const f of files)
-    assert.equal(fs.readFileSync(path.join(dir, "scripts", "fan-chart", f), "utf8"), fs.readFileSync(path.join(frozenFanChart, f), "utf8"));
-  assert.equal(fs.readFileSync(path.join(dir, "scripts", "scan-region", "region.mjs"), "utf8"),
-    fs.readFileSync(path.join(root, "skills", "predok", "scripts", "scan-region", "region.mjs"), "utf8"));
-
-  const data = path.join(dir, "data.json");
-  const out = path.join(dir, "out.html");
-  fs.writeFileSync(data, JSON.stringify({ rows: [{ n: 1, name: "Ivan Test", id: "p1" }, { n: 2, name: "Petro Test", id: "p2", l: 3 }] }));
-  execFileSync("node", [path.join(dir, "scripts", "fan-chart", "render.mjs"), data, "--out", out, "--lang", "en"], { stdio: "pipe" });
-  assert.match(fs.readFileSync(out, "utf8"), /Petro Test/);
-
-  // The Claude skill keeps the current scripts.
-  assert.ok(fs.existsSync(path.join(root, "skills", "predok", "scripts", "fan-chart", "kind.mjs")));
 });
 
 test("the OpenAI package holds only the plugin files, with listing translations", () => {
