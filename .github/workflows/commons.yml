@@ -60,4 +60,4 @@ jobs:
           git config user.email "support@predok.ai"
           git commit -m "$message"
           git push
-          gh workflow run skill.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run package.yml --repo "$GITHUB_REPOSITORY" --ref main
