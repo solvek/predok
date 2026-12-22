@@ -17,7 +17,7 @@
 | Підтримка (URL) | https://predok.ai/report |
 | Політика приватності | https://predok.ai/privacy |
 | Умови | https://predok.ai/terms |
-| Іконка | `assets/icon.png`, PNG 512×512 |
+| Іконка | `assets/icon.png`, PNG 1024×1024 (та сама `.claude-plugin/icon.png`) |
 | Автентифікація | OAuth 2.1: DCR (`/oauth/register`), PKCE S256, refresh token; метадані `https://predok.ai/.well-known/oauth-authorization-server` |
 
 `https://predok.ai/report` стоїть за перевіркою Cloudflare («Just a moment…», 403 для скриптів). Людина
