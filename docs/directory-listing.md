@@ -220,13 +220,36 @@ https://github.com/solvek/predok/releases/download/skill/predok-plugin-openai.zi
   [marketplace](https://antigravity.google/docs/marketplace)): плагін ставиться прямо з GitHub
   (`agy plugin install https://github.com/solvek/predok`); маніфест `.antigravity-plugin/plugin.json`,
   MCP у `mcp_config.json`. Курований маркетплейс — через партнерську форму
-  https://forms.gle/2EX5RFYPoJe1UgxR9.
+  https://forms.gle/2EX5RFYPoJe1UgxR9 (поля нижче).
 - **Gemini Connected Apps** ([огляд](https://developers.google.com/connected-apps)) — прев'ю для
   застосунку Gemini, вхід через форму інтересу https://connected.google.com/console/help/?apply.
 - Gemini Enterprise і Google Cloud Marketplace не підходять: перше — налаштування адміном організації з
   confidential-клієнтом, друге — під A2A-агентів і корпоративні продажі.
 
-Перевірка: `agy plugin validate .` (4 попередження про файли інших середовищ — очікувані).
+Перевірка: `agy plugin validate .` (4 попередження про файли інших середовищ — очікувані: `.mcp.json`, `mcp.json`,
+`AGENTS.md`, кореневий `plugin.json`; документація Google їх дозволяє, `--strict` не потрібен). П'яте попередження,
+про розмір `SKILL.md`, означає обрізаний скіл: виправити до подачі.
+
+### Форма Antigravity Marketplace (поля на 2026-12-23, усі обов'язкові)
+
+| Поле | Значення |
+|---|---|
+| Email, Primary Contact Name, Primary Contact Email | власник вписує сам |
+| Company Name | Predok |
+| Company Primary Website (Domain) | https://predok.ai |
+| Public support email or helpdesk URL | support@predok.ai |
+| Plugin Description | текст нижче |
+| Documentation URL | https://github.com/solvek/predok/blob/main/README.en.md |
+| Plugin Commitments | погоджується власник: без прихованого збору даних, без підміни локальних налаштувань віддаленими інструкціями, без прихованих змін на комп'ютері |
+
+Поля для репозиторію у формі немає, тому посилання стоїть в описі:
+
+```text
+Predok helps people trace ancestors in Ukraine. The plugin bundles a hosted MCP server (OAuth sign-in) that searches genealogical records: people, parishes, places and archival files with call numbers and scans, each fact tied to its source. It also includes skills with the research method. No hooks or sidecars. Plugin repository: https://github.com/solvek/predok (manifest: .antigravity-plugin/plugin.json).
+```
+
+Після схвалення: `agy plugin install predok-plugin@antigravity-plugins-partners`, посилання на картку —
+`antigravity://plugin/predok-plugin?marketplace=antigravity-plugins-partners`.
 
 ## Вхід рецензентів
 

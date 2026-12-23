@@ -64,6 +64,15 @@ gemini extensions install https://github.com/solvek/predok --consent
 
 Flaga `--consent` pomija pytanie o potwierdzenie.
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/solvek/predok
+```
+
+Polecenie instaluje skille i serwer MCP razem, dla Antigravity CLI i aplikacji
+Antigravity.
+
 ### Codex
 
 Repozytorium jest też pluginem Codex: skill i serwer MCP instalują się razem.
@@ -166,8 +175,8 @@ Bez wtyczki (oraz w OpenCode V1):
    ```
 
 2. Skill — dodaj treść `skills/predok/SKILL.md` jako regułę w
-   `.cursor/rules/` projektu, a folder `skills/predok/references/` (metodykę)
-   połóż obok, aby ścieżki `references/…` prowadziły do plików.
+   `.cursor/rules/` projektu, a foldery `references/` (metodykę), `guides/` i
+   `scripts/` z `skills/predok/` połóż obok, aby ścieżki prowadziły do plików.
 
 ### Claude (aplikacja i claude.ai)
 
@@ -191,7 +200,7 @@ URL `https://api.predok.ai/mcp`. Instrukcja krok po kroku (po angielsku):
 
 2. Dodaj [`skills/predok/SKILL.md`](skills/predok/SKILL.md) jako
    skill, regułę lub instrukcję systemową, jeśli środowisko to obsługuje, razem
-   z folderem `skills/predok/references/` (metodyka) obok.
+   z folderami `references/` (metodyka), `guides/` i `scripts/` z `skills/predok/` obok.
 
 ## Logowanie do Predok
 
@@ -202,6 +211,8 @@ jednostkach (units); zasady: <https://predok.ai/en/w/units>.
   serwer dodano bezpośrednio) → **Authenticate**, zaloguj się w przeglądarce i
   wróć do terminala.
 - **Gemini CLI:** `/mcp auth predok`.
+- **Antigravity:** w CLI `/mcp` → `predok-plugin_predok` → **Authenticate**; w
+  aplikacji logowanie otworzy się w przeglądarce, gdy plugin pierwszy raz połączy się z serwerem.
 - **Codex:** `codex mcp login predok`.
 - **OpenCode:** `/mcps` → `predok` lub `opencode mcp auth predok`.
 - **Inne środowiska:** [instrukcja podłączenia](https://predok.ai/en/help/agents) (po angielsku).
@@ -231,11 +242,14 @@ Aby agent sam rozbudowywał całe drzewo, a nie odpowiadał na jedno pytanie, pr
   marketplace.json   marketplace dla /plugin marketplace add
 .mcp.json            konfiguracja serwera MCP predok.ai
 gemini-extension.json  manifest rozszerzenia Gemini CLI
+.antigravity-plugin/  manifest pluginu Antigravity i README dla jego marketplace
+mcp_config.json      konfiguracja serwera MCP dla Antigravity
 plugin.json, mcp.json  manifest pluginu Codex (Agent Plugins)
 .agents/plugins/
   marketplace.json   marketplace dla codex plugin marketplace add
 skills/predok/SKILL.md  skill: jak pracować
 skills/predok/references/  metodyka (angielska baza wiedzy predok.ai); generowana, nie edytować ręcznie
+skills/predok/guides/  zasady, które skill otwiera w razie potrzeby (`fan-chart.md`: wykres wiarygodności)
 skills/predok/assets/AGENTS.md  szablon instrukcji dla folderu badacza (skill proponuje go w nowym projekcie)
 skills/predok/scripts/fan-chart/  skrypty wykresu wachlarzowego wiarygodności (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  skrypt pokazujący fragment skanu za cytowaniem (Node: `region.mjs`)

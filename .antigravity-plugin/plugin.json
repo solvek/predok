@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "predok-plugin",
   "displayName": "Predok",
-  "description": "Genealogy research in Ukraine with Predok (predok.ai): the research method as a skill and the Predok MCP server with people, parishes, places and archival files with call numbers and scans, each fact tied to its source.",
-  "version": "0.8.17",
+  "description": "Trace ancestors in Ukraine: search people, parishes, places and archival files with call numbers and scans in Predok, each fact tied to its source.",
+  "version": "0.8.18",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "My great-grandfather was born about 1890 in a village in Volhynia. Where do I start?",
@@ -17,5 +17,12 @@
   },
   "homepage": "https://predok.ai",
   "repository": "https://github.com/solvek/predok",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "genealogy",
+    "family-tree",
+    "ancestors",
+    "ukraine",
+    "archives"
+  ]
 }

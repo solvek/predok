@@ -64,6 +64,15 @@ gemini extensions install https://github.com/solvek/predok --consent
 
 Прапорець `--consent` пропускає запит підтвердження.
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/solvek/predok
+```
+
+Команда ставить скіли й MCP-сервер разом для Antigravity CLI і застосунку
+Antigravity.
+
 ### Codex
 
 Репозиторій — це також плагін Codex: скіл і MCP-сервер ставляться разом.
@@ -164,8 +173,8 @@ opencode plugin add github:solvek/predok
    ```
 
 2. Скіл — додай вміст `skills/predok/SKILL.md` як правило в
-   `.cursor/rules/` проєкту, а теку `skills/predok/references/` (методичку)
-   поклади поруч, щоб посилання `references/…` з нього вели на файли.
+   `.cursor/rules/` проєкту, а теки `references/` (методичку), `guides/` і
+   `scripts/` зі `skills/predok/` поклади поруч, щоб шляхи з нього вели на файли.
 
 ### Claude (застосунок і claude.ai)
 
@@ -189,7 +198,7 @@ URL `https://api.predok.ai/mcp`. Покрокова інструкція —
 
 2. Підключи [`skills/predok/SKILL.md`](skills/predok/SKILL.md) як
    скіл, правило або системну інструкцію, якщо харнес таке підтримує, разом
-   із текою `skills/predok/references/` (методичка) поруч.
+   із теками `references/` (методичка), `guides/` і `scripts/` зі `skills/predok/` поруч.
 
 ## Вхід до Предка
 
@@ -200,6 +209,8 @@ MCP-сервер використовує OAuth: вхід через облік�
   сервер додано напряму) → **Authenticate**, увійти в браузері й повернутися в
   термінал.
 - **Gemini CLI:** `/mcp auth predok`.
+- **Antigravity:** у CLI `/mcp` → `predok-plugin_predok` → **Authenticate**; у
+  застосунку вхід відкриється в браузері, коли плагін уперше звернеться до сервера.
 - **Codex:** `codex mcp login predok`.
 - **OpenCode:** `/mcps` → `predok` або `opencode mcp auth predok`.
 - **Інші середовища:** [інструкція з підключення](https://predok.ai/uk/help/agents).
@@ -231,11 +242,14 @@ MCP-сервер використовує OAuth: вхід через облік�
   marketplace.json   маркетплейс для /plugin marketplace add
 .mcp.json            підключення MCP-сервера predok.ai
 gemini-extension.json  маніфест розширення Gemini CLI
+.antigravity-plugin/  маніфест плагіна Antigravity і README для його маркетплейсу
+mcp_config.json      підключення MCP-сервера для Antigravity
 plugin.json, mcp.json  маніфест плагіна Codex (Agent Plugins)
 .agents/plugins/
   marketplace.json   маркетплейс для codex plugin marketplace add
 skills/predok/SKILL.md  скіл: як працювати
 skills/predok/references/  методичка (англійська база знань predok.ai); генерується, руками не правити
+skills/predok/guides/  правила, які скіл відкриває за потреби (`fan-chart.md` — діаграма достовірності)
 skills/predok/assets/AGENTS.md  шаблон інструкцій для теки дослідника (скіл пропонує його в новому проєкті)
 skills/predok/scripts/fan-chart/  скрипти віялової діаграми достовірності (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  скрипт, що показує фрагмент скана за цитуванням (Node: `region.mjs`)

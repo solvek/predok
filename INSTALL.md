@@ -13,7 +13,7 @@ You know what you are: do not ask the user where to install it, do not list othe
 do not explain what you cannot do. Go straight to the one part below that is about you, then
 **Common rules**.
 
-- **A. You can run shell commands on the user's machine** (Claude Code, Codex, Gemini CLI, OpenCode,
+- **A. You can run shell commands on the user's machine** (Claude Code, Codex, Antigravity, Gemini CLI, OpenCode,
   Cursor agent, other coding agents): you install everything yourself.
 - **B. You are a chat assistant on the web or in an app** (ChatGPT, Claude.ai, Gemini, others): the user
   adds Predok to this very chat, and you lead them through the steps of your own product. Never mention
@@ -68,6 +68,16 @@ Predok both ways: one copy is enough. Sign-in: the plugin asks for it on install
 server added by hand, `codex mcp login predok` (the user completes it in the browser). A new session
 picks the plugin up.
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/solvek/predok
+```
+
+Installs the skills and the server together, for the CLI and the app; check with `agy plugin list`. Sign-in:
+in the CLI, `/mcp` → `predok-plugin_predok` → **Authenticate**; in the app, the browser opens when the plugin
+first calls the server. A new session picks the plugin up.
+
 ### Gemini CLI
 
 ```bash
@@ -103,8 +113,8 @@ rest of the file:
 { "mcpServers": { "predok": { "url": "https://api.predok.ai/mcp" } } }
 ```
 
-Skill: copy `skills/predok/SKILL.md` into `.cursor/rules/` as a rule and put the folder
-`skills/predok/references/` next to it. Sign-in: Cursor shows a **Connect** / **Needs login** button for
+Skill: copy `skills/predok/SKILL.md` into `.cursor/rules/` as a rule and put the folders `references/`,
+`guides/` and `scripts/` of `skills/predok/` next to it. Sign-in: Cursor shows a **Connect** / **Needs login** button for
 the server in its MCP settings; the user presses it.
 
 ### Any other harness

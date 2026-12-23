@@ -133,8 +133,7 @@ not, one folder per root person, with file names in the person's language:
 
 The chart: `../predok/scripts/fan-chart/render.mjs` makes a page the person
 keeps; without files call the Predok tool `fan_chart`, whose link expires. The
-format of the data and when to use which: "Confidence fan chart" in the
-`predok` skill.
+format of the data and when to use which: `../predok/guides/fan-chart.md`.
 
 A spreadsheet somebody sent (`.xlsx`) is easier to read as text together with
 the links of its cells, one `.tsv` per tab (Node 20 or newer, no install):

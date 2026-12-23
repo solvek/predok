@@ -63,6 +63,15 @@ gemini extensions install https://github.com/solvek/predok --consent
 
 The `--consent` flag skips the confirmation prompt.
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/solvek/predok
+```
+
+The command installs the skills and the MCP server together, for both the
+Antigravity CLI and the Antigravity app.
+
 ### Codex
 
 The repository is also a Codex plugin: the skill and the MCP server install
@@ -165,8 +174,9 @@ Without the plugin (and in OpenCode V1):
    ```
 
 2. Skill — add the contents of `skills/predok/SKILL.md` as a rule in the
-   project's `.cursor/rules/`, and put the folder `skills/predok/references/`
-   (the methodology) next to it, so its `references/…` paths lead to the files.
+   project's `.cursor/rules/`, and put the folders `references/` (the
+   methodology), `guides/` and `scripts/` of `skills/predok/` next to it, so its
+   paths lead to the files.
 
 ### Claude (app and claude.ai)
 
@@ -190,7 +200,8 @@ URL `https://api.predok.ai/mcp`. Step-by-step guide:
 
 2. Add [`skills/predok/SKILL.md`](skills/predok/SKILL.md) as a
    skill, rule or system instruction if your harness supports it, together
-   with the folder `skills/predok/references/` (the methodology) next to it.
+   with the folders `references/` (the methodology), `guides/` and `scripts/` of
+   `skills/predok/` next to it.
 
 ## Signing in to Predok
 
@@ -201,6 +212,8 @@ reading are counted in units; the rules are at <https://predok.ai/en/w/units>.
   added the server directly) → **Authenticate**, sign in in the browser and
   return to the terminal.
 - **Gemini CLI:** `/mcp auth predok`.
+- **Antigravity:** in the CLI, `/mcp` → `predok-plugin_predok` → **Authenticate**; in
+  the app, the sign-in opens in the browser when the plugin first calls the server.
 - **Codex:** `codex mcp login predok`.
 - **OpenCode:** `/mcps` → `predok` or `opencode mcp auth predok`.
 - **Other harnesses:** [connection guide](https://predok.ai/en/help/agents).
@@ -233,11 +246,14 @@ To have the agent extend the whole tree on its own rather than answer one questi
   marketplace.json   marketplace for /plugin marketplace add
 .mcp.json            predok.ai MCP server configuration
 gemini-extension.json  Gemini CLI extension manifest
+.antigravity-plugin/  Antigravity plugin manifest and the README for its marketplace
+mcp_config.json      MCP server configuration for Antigravity
 plugin.json, mcp.json  Codex plugin manifest (Agent Plugins)
 .agents/plugins/
   marketplace.json   marketplace for codex plugin marketplace add
 skills/predok/SKILL.md  the skill: how to work
 skills/predok/references/  the methodology (the English predok.ai knowledge base); generated, do not edit by hand
+skills/predok/guides/  rules the skill opens when needed (`fan-chart.md`: the confidence fan chart)
 skills/predok/assets/AGENTS.md  instructions template for a researcher's folder (the skill offers it in a new project)
 skills/predok/scripts/fan-chart/  scripts of the confidence fan chart (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  script that shows the scan region behind a citation (Node: `region.mjs`)
