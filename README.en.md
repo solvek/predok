@@ -11,6 +11,7 @@ who lived in what is now Ukraine and neighbouring regions.
 | Component | What it does |
 |-----------|--------------|
 | **Skill `predok`** | Genealogy research methodology. The methodology lives inside the skill (`skills/predok/references/`, in English) and is updated automatically with every change of the predok.ai knowledge base ([English](https://predok.ai/en/w/), [Ukrainian](https://predok.ai/uk/w/)). |
+| **Skill `auto-rodovid`** (Auto-rodovid) | Builds the fullest possible tree of a person's ancestors from Ukrainian lands, branch by branch and generation by generation. Searches Predok, works out which archival files are needed, takes texts already read from Supriaha or reads scans with [Nyshporka](https://predok.ai/en/w/reading-scans), writes the finds into an [Imennyk](https://github.com/solvek/imennyk) bank and marks how certain each link is. Also looks for common ancestors of two people. Nyshporka and Imennyk are separate programs; the skill works without them too, but reads handwriting more slowly. |
 | **MCP server `predok`** | The `https://api.predok.ai/mcp` server, installed together with the plugin, gives the agent access to the Predok database: people, events, places, surnames, archival sources with call numbers and scans. The agent looks for records there. |
 
 ## Installation
@@ -220,6 +221,10 @@ The agent reads the relevant sections of the methodology, drafts a research
 plan, and suggests sources, archives and online resources with links to
 predok.ai.
 
+To have the agent extend the whole tree on its own rather than answer one question, call the skill `auto-rodovid`:
+
+> Build my family tree with the auto-rodovid method. Here is what I already know: …
+
 ## Repository layout
 
 ```
@@ -236,6 +241,7 @@ skills/predok/references/  the methodology (the English predok.ai knowledge base
 skills/predok/assets/AGENTS.md  instructions template for a researcher's folder (the skill offers it in a new project)
 skills/predok/scripts/fan-chart/  scripts of the confidence fan chart (Node: `render.mjs`, `from-glx.mjs`, `weigh.mjs`)
 skills/predok/scripts/scan-region/  script that shows the scan region behind a citation (Node: `region.mjs`)
+skills/auto-rodovid/  the auto-rodovid skill: how to work, nuances (`references/nuances.md`), an .xlsx table as text (`scripts/xlsx-dump.mjs`), the icon
 docs/                internal documents
 scripts/build-skill-zip.sh  builds dist/predok-skill.zip with the skill for Claude.ai and MCP, and dist/predok-plugin-openai.zip with the whole plugin for the OpenAI plugin directory
 .github/workflows/   package.yml — builds the zips and rolling release `skill`; release.yml — release on a version tag

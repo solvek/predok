@@ -1,0 +1,7 @@
+interface:
+  display_name: "Auto-rodovid"
+  short_description: "Build a full ancestor tree for Ukraine"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#24a63c"
+  default_prompt: "Use $auto-rodovid: добудуй дерево моїх предків. Ось що я вже знаю:"

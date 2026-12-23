@@ -4,7 +4,9 @@ Predok (https://predok.ai) is a genealogy database of Ukraine: people, places, p
 files with call numbers and scans, each fact tied to its source. It comes as two things:
 
 - the **MCP server** `https://api.predok.ai/mcp` (name `Predok`, sign-in by OAuth with Google): the data;
-- the **skill** `predok` (this repository, `skills/predok/`): the research method, which reads the manual.
+- the **skill** `predok` (this repository, `skills/predok/`): the research method, which reads the manual. Next to it
+  is the skill `auto-rodovid` (`skills/auto-rodovid/`), which builds a whole tree of ancestors in a loop; it works
+  only together with `predok` and is meant for an assistant that keeps files on the user's machine (part A).
 
 The user asked you to set Predok up **in the assistant you are**. Talk to the user in their language.
 You know what you are: do not ask the user where to install it, do not list other assistants or tools, and
@@ -109,10 +111,11 @@ harness starts the sign-in.
 ```bash
 git clone --depth 1 https://github.com/solvek/predok /tmp/predok-src
 cp -r /tmp/predok-src/skills/predok <skills directory of the harness>/predok
+cp -r /tmp/predok-src/skills/auto-rodovid <skills directory of the harness>/auto-rodovid
 ```
 
 or download https://github.com/solvek/predok/releases/download/skill/predok-skill.zip and unzip it (it
-holds the folder `predok/`).
+holds the folder `predok/` only, without `auto-rodovid`).
 
 ## B. You are a chat assistant (web or app)
 
