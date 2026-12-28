@@ -268,6 +268,17 @@ Predok helps people trace ancestors in Ukraine. The plugin bundles a hosted MCP 
 Після схвалення: `agy plugin install predok-plugin@antigravity-plugins-partners`, посилання на картку —
 `antigravity://plugin/predok-plugin?marketplace=antigravity-plugins-partners`.
 
+### Gemini Connected Apps (Google Connected Console)
+
+| Поле | Значення |
+|---|---|
+| Connected app name | Predok |
+| Connection type | MCP server (не змінюється після створення) |
+| MCP endpoint | `https://api.predok.ai/mcp` |
+| Domain verification | `https://api.predok.ai/.well-known/google-connected-apps` (JSON-токен, HTTP 200 без редиректів) |
+| Icon | PNG/JPEG 512×512 (зменшити `assets/icon.png`) |
+| Description (до 30 слів) | `Search Ukrainian genealogical records: people, parishes, places, and archival files with call numbers and scans, each fact tied to its source.` (22 слова) |
+
 ## Вхід рецензентів
 
 OpenAI вимагає логін і пароль без MFA, кодів і magic links
