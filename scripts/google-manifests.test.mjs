@@ -53,7 +53,8 @@ test("Antigravity mcp_config.json points to hosted HTTPS MCP server", () => {
   const cfg = readJson("mcp_config.json");
   const predok = cfg.mcpServers?.predok;
   assert.ok(predok, "missing mcpServers.predok");
-  assert.match(predok.serverUrl || predok.url || "", /^https:\/\//);
+  assert.equal(predok.serverUrl, undefined, "serverUrl is legacy in Antigravity; use url");
+  assert.match(predok.url || "", /^https:\/\//);
 });
 
 test("Gemini CLI manifest uses non-deprecated url + type: http", () => {

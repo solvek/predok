@@ -29,7 +29,19 @@ zip_dir() {
   if command -v zip >/dev/null; then
     (cd "$dir" && zip -q -@ "$out" < "$stage/files")
   else
-    (cd "$dir" && python3 -m zipfile -c "$out" $(cat "$stage/files"))
+    python3 - "$out" "$dir" "$stage/files" <<'PY'
+import os, sys, zipfile
+out, base, list_path = sys.argv[1:4]
+with open(list_path, encoding="utf-8") as f:
+    entries = [line.rstrip("\n") for line in f if line.strip()]
+with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    for rel in entries:
+        full = os.path.join(base, rel)
+        if os.path.isdir(full):
+            zf.writestr(rel.rstrip("/") + "/", "")
+        else:
+            zf.write(full, rel)
+PY
   fi
   echo "$out"
 }
