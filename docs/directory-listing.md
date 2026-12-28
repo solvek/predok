@@ -209,26 +209,43 @@ https://github.com/solvek/predok/releases/download/skill/predok-plugin-openai.zi
 
 ## Google
 
-Офіційної верифікації MCP-серверів для широкого кола немає. Що є:
+Офіційної верифікації MCP-серверів для широкого кола немає. Що є (перевірено 2026-12-28):
 
 - **Галерея розширень Gemini CLI** ([releasing](https://geminicli.com/docs/extensions/releasing/)):
-  публічне репо, `gemini-extension.json` у корені й GitHub-топік `gemini-cli-extension`; обхід раз на
-  добу, без заявки. Gemini CLI з 2026-06-18 замінено на Antigravity CLI
+  **уже проіндексовано** як `@solvek/predok-plugin` у `https://geminicli.com/extensions.json` (публічне репо,
+  `gemini-extension.json` у корені, GitHub-топік `gemini-cli-extension`, `hasMCP: true`, `hasSkills: true`).
+  Перевірка `npx @google/gemini-cli extensions validate .` проходить без попереджень (`url` + `type: "http"`
+  замість застарілого `httpUrl`). Gemini CLI з 2026-06-18 замінено на Antigravity CLI
   ([блог Google](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)),
   тож аудиторія галереї меншає.
 - **Antigravity** ([build plugins](https://antigravity.google/docs/build-plugins),
   [marketplace](https://antigravity.google/docs/marketplace)): плагін ставиться прямо з GitHub
   (`agy plugin install https://github.com/solvek/predok`); маніфест `.antigravity-plugin/plugin.json`,
-  MCP у `mcp_config.json`. Курований маркетплейс — через партнерську форму
-  https://forms.gle/2EX5RFYPoJe1UgxR9 (поля нижче).
-- **Gemini Connected Apps** ([огляд](https://developers.google.com/connected-apps)) — прев'ю для
-  застосунку Gemini, вхід через форму інтересу https://connected.google.com/console/help/?apply.
+  MCP у `mcp_config.json`. OAuth DCR + PKCE S256 працює для обох callback-адрес Antigravity: локальної
+  (`https://antigravity.google/oauth-callback`) і Remote Agents (`https://antigravity.google.com/oauth/callback`).
+  Курований маркетплейс — через партнерську форму https://forms.gle/2EX5RFYPoJe1UgxR9 (поля нижче).
+  Незалежні розробники допускаються під особистим брендом без реєстрації юрособи й оплати (у `Company Name`
+  пишеться назва бренду, `Plugin Commitments` приймаються особисто).
+- **Gemini Connected Apps** ([огляд](https://developers.google.com/connected-apps),
+  [передумови](https://developers.google.com/connected-apps/gpc/prerequisites)) — прев'ю для застосунку
+  Gemini й Пошуку, вхід через форму інтересу https://connected.google.com/console/help/?apply. Після доступу
+  до Google Connected Console потрібні: файл верифікації домену
+  `https://api.predok.ai/.well-known/google-connected-apps` (JSON-токен, HTTP 200 без редиректів), пропуск
+  IP-діапазонів Google через Cloudflare WAF, іконка 512×512 PNG/JPEG і опис до 30 слів.
 - Gemini Enterprise і Google Cloud Marketplace не підходять: перше — налаштування адміном організації з
   confidential-клієнтом, друге — під A2A-агентів і корпоративні продажі.
 
-Перевірка: `agy plugin validate .` (4 попередження про файли інших середовищ — очікувані: `.mcp.json`, `mcp.json`,
-`AGENTS.md`, кореневий `plugin.json`; документація Google їх дозволяє, `--strict` не потрібен). П'яте попередження,
-про розмір `SKILL.md`, означає обрізаний скіл: виправити до подачі.
+**Блокер на боці сервера (`api.predok.ai`, репозиторій `grapa`):** на неавторизований `POST https://api.predok.ai/mcp`
+сервер віддає заголовок `WWW-Authenticate: Bearer resource_metadata="https://predok.ai/.well-known/oauth-protected-resource"`
+(базовий домен замість піддомену `api.predok.ai`), хоча `https://api.predok.ai/.well-known/oauth-protected-resource`
+уже працює і віддає правильний JSON. Gemini CLI (із PR #30454) перевіряє точний збіг origin між MCP-сервером і
+`resource_metadata` та відкидає `https://predok.ai/...` з `OAuthSecurityError`; документація Gemini Connected Apps
+також прямо забороняє розбіжність піддомену. Потрібно змінити `resource_metadata` у `WWW-Authenticate` на
+`https://api.predok.ai/.well-known/oauth-protected-resource`.
+
+Перевірка Antigravity: `agy plugin validate .` (4 попередження про файли інших середовищ — очікувані: `.mcp.json`,
+`mcp.json`, `AGENTS.md`, кореневий `plugin.json`; документація Google їх дозволяє, `--strict` не потрібен). П'яте
+попередження, про розмір `SKILL.md`, означає обрізаний скіл: його стереже `scripts/skill-size.test.mjs`.
 
 ### Форма Antigravity Marketplace (поля на 2026-12-23, усі обов'язкові)
 
