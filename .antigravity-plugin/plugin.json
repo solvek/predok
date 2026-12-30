@@ -3,7 +3,7 @@
   "name": "predok-plugin",
   "displayName": "Predok",
   "description": "Trace ancestors in Ukraine: search people, parishes, places and archival files with call numbers and scans in Predok, each fact tied to its source.",
-  "version": "0.8.22",
+  "version": "0.8.23",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "My great-grandfather was born about 1890 in a village in Volhynia. Where do I start?",

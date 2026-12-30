@@ -4,7 +4,7 @@ description: "Two ways to index an archival case and send it to Predok: by hand 
 lang: en
 url: https://predok.ai/en/w/indexing
 updated: 2026-12-14
-see: [reading-scans.md, sources/metric-books.md, sources/confession-lists.md, units.md]
+see: [reading-scans.md, sources/metric-books.md, sources/confession-lists.md]
 ---
 
 # How to index a case for Predok
